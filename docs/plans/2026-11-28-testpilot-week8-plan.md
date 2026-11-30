@@ -164,7 +164,7 @@
 
 ### Task 4: Prepare reproducible release artifacts and external Action guide
 
-**Status:** Partial. Local wheel/CLI builds and smoke checks passed; external Action guidance and a non-publishing candidate workflow are in place. The multi-platform CI workflow has not run, and PyPI publisher ownership/configuration cannot be verified while the public project URL returns 404. See `docs/measurements/week8/release-readiness.md`.
+**Status:** Partial. Local wheel/CLI builds, external Action guidance, and the non-publishing candidate workflow passed CI on PR #11 head `587ff0ca383dcf6696ee1083fcff509fe6428d1f` (runs `46464464486`, `46464465192`, and site run `46464464466`). Linux x86_64, macOS arm64, and Windows x86_64 artifacts were produced and checksummed. PyPI publisher ownership/configuration cannot be verified while the public project URL returns 404. See `docs/measurements/week8/release-readiness.md`.
 
 **Files:**
 - Modify: `python/pytest-testpilot/pyproject.toml` only if version/build metadata needs a reviewed correction
@@ -175,7 +175,7 @@
 
 **Estimate:** 1–2 engineering days.
 
-- [ ] Build the wheel and CLI artifacts in clean CI environments; record supported operating systems/architectures and checksums. Local macOS arm64 checksums and existing Ubuntu CI evidence are recorded; the new Linux/macOS/Windows workflow still needs a GitHub run.
+- [x] Build the wheel and CLI artifacts in clean CI environments; record supported operating systems/architectures and checksums. GitHub Actions matrix passed for Linux x86_64, macOS arm64, and Windows x86_64; checksums are in `docs/measurements/week8/release-readiness.md`.
 - [x] Smoke-install the wheel in a clean environment and exercise the CLI and pytest plugin.
 - [x] Document using the composite Action from another repository without vendoring, including model/binary inputs, permissions, and version pinning.
 - [ ] Add release notes and confirm package name, version, ownership, and PyPI trusted-publisher configuration from authoritative live sources at execution time. `CHANGELOG.md` and source metadata are recorded; the project URL returns 404, so publisher account settings remain unverified.

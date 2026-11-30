@@ -1,6 +1,6 @@
 # Week 8 release readiness
 
-**Status: partial; no public release.** Checked 2026-11-30 on `feat/week8`, based on `9816d677f646f209cf272b407948e31a60e761df`. The package wheel and a native CLI were built and smoke-tested locally. Existing main-branch CI covers the Linux wheel and CLI build. A new manually runnable candidate workflow covers Linux x86_64, macOS arm64, and Windows x86_64 and retains checksummed artifacts for 14 days, but that workflow has not run because this branch has not been pushed. Do not describe all three platforms as verified yet.
+**Status: partial; no public release.** Checked 2026-11-30 on `feat/week8`, based on `9816d677f646f209cf272b407948e31a60e761df`. The package wheel and native CLI matrix were built and smoke-tested in GitHub Actions. Main CI and the candidate workflow both passed on head `587ff0ca383dcf6696ee1083fcff509fe6428d1f`; the candidate workflow covers Linux x86_64, macOS arm64, and Windows x86_64 and retains checksummed artifacts for 14 days. PyPI ownership/trusted-publisher configuration remains unverified, so no public release was made.
 
 ## Artifact checks completed
 
@@ -31,7 +31,9 @@ python3.13 -m venv /tmp/testpilot-week8-wheel-smoke
 
 The smoke then copied `tests/fixtures/sample_project/.` to a temporary directory, ran `git init -b main`, configured a temporary Git identity, committed the fixture, and ran `COVERAGE_CORE=ctrace /tmp/testpilot-week8-wheel-smoke/bin/python -m pytest --testpilot -q`. Result: **2 passed, 1 skipped**; the database check returned `{'runs': 1, 'results': 3}`. The CLI smoke used a separate temporary repository and database path and did not touch project data.
 
-The repository's existing CI run `46179945488` completed successfully for `9816d677f646f209cf272b407948e31a60e761df` on 2026-11-28. Its `python-wheel` job builds and smoke-installs the wheel on Ubuntu with Python 3.13; Rust e2e jobs compile the CLI on Ubuntu. Those jobs do not retain release artifacts or checksums. The new [release candidate workflow](../../../.github/workflows/release-candidate.yml) adds native matrix builds and checksums; run it from GitHub before claiming Linux/Windows/macOS support.
+The existing CI workflow completed successfully on PR #11 at head `587ff0ca383dcf6696ee1083fcff509fe6428d1f` (run `46464464486`): build, Rust, Python 3.10/3.13, no-xdist Python 3.10/3.13, wheel, e2e, safe-e2e, bootstrap-e2e, features-oracle, and train-oracle all passed. The site build also passed (run `46464464466`); deployment was skipped because this was a PR. The [release candidate workflow](../../../.github/workflows/release-candidate.yml) passed on the same head (run `46464465192`): Python wheel/smoke and native CLI builds for Linux x86_64, macOS arm64, and Windows x86_64 all passed.
+
+Downloaded GitHub Actions artifacts were inspected under `/tmp/testpilot-week8-gh-artifacts/`. Native archive SHA-256 values: Linux x86_64 `8ab87526d8589da0cb78a7cec27fc68fac5b3ff07dbb0db60515c8ae85c81258`, macOS arm64 `a05b42397b6c5a5f5bfd27ec685d3c707711862fea0649b7d33907dee0e549bf`, Windows x86_64 `e2dad4f00ad15bc282fada3bc461b98105869959cf29f779e5efde9d67f398bf`. The wheel artifact's `sha256sum -c SHA256SUMS.txt` passed for both wheel and sdist. The native archives contain the expected platform binary and build manifests; Unix binaries have mode `0755`.
 
 **Site validation:** `npm ci` completed. `npm run build` failed once with the host's Node `v24.22.3` and missing `rolldown` native binding. The repository's Pages workflow pins Node 22; rerunning with installed Node `v22.23.5` completed and built both English and Russian routes. No site source fix was needed.
 
@@ -53,6 +55,6 @@ The native-artifact packaging smoke placed the macOS CLI in the proposed tar arc
 
 ## Remaining before calling it release-ready
 
-1. Run the new candidate workflow from GitHub and save its Linux, macOS, and Windows artifact checksums/build manifests. Until then, only macOS arm64 was built in this session; Linux is covered by existing main CI without retained checksums; Windows is unverified.
+1. The candidate workflow passed and its checksums are recorded above. For release use, verify downloaded artifacts against these manifests and retain the workflow's artifact provenance.
 2. An account owner must confirm the intended PyPI project name is available and configure/verify the trusted publisher in PyPI. The current 404 means no publisher configuration was verifiable.
 3. Decide whether to create a GitHub Release and PyPI project. That is a separate publication decision and is outside this task.
