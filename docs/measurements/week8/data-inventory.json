@@ -69,7 +69,7 @@
   },
   "full_history_replay": {
     "user_approved": true,
-      "run_artifacts": "../../testpilot-week7/TestPilot/.cache/measurements/week7/pr-intermediate/full-history-run/",
+    "run_artifacts": "../../testpilot-week7/TestPilot/.cache/measurements/week7/pr-intermediate/full-history-run/",
     "candidate_heads_total": 1069,
     "unique_terminal_heads": 1048,
     "pending_heads": 21,
@@ -300,7 +300,7 @@
     "unique_terminal_heads": 972,
     "pending_heads": 0,
     "wall_seconds_sum": 15753.156,
-      "wall_seconds_sum_source": "../../testpilot-week7/TestPilot/.cache/measurements/week7/pr-intermediate/full-history-run/pairs.jsonl; deduplicated by (repo, head), summing wall_seconds",
+    "wall_seconds_sum_source": "../../testpilot-week7/TestPilot/.cache/measurements/week7/pr-intermediate/full-history-run/pairs.jsonl; deduplicated by (repo, head), summing wall_seconds",
     "by_repository": {
       "click": {
         "selected_heads": 285,
@@ -383,5 +383,29 @@
       "attrs": false,
       "jinja": false
     }
+  },
+  "jinja_supplemental_success_audit": {
+    "source": "saved full-history CI inventory and cached Jinja clone; no network fetch or live CI API query",
+    "selection": "all untested explicit-success heads outside the registered deterministic 10% success sample; exploratory only",
+    "unique_heads": 26,
+    "ci_status_contexts": {
+      "complete_status_pr": 23,
+      "mixed_status_pr": 3
+    },
+    "terminal_outcomes": {
+      "completed": 26
+    },
+    "new_raw_positive_heads": 0,
+    "new_unique_positive_changes": 0,
+    "positive_test_ids": 0,
+    "sum_pair_wall_seconds": 333.465,
+    "median_pair_wall_seconds": 12.3095,
+    "p90_pair_wall_seconds_nearest_rank": 14.476,
+    "artifact": "docs/measurements/week8/jinja-supplemental-ci-success.jsonl",
+    "does_not_replace_primary_counts": true,
+    "notes": [
+      "Three mixed-status PR successes are outside the registered success-sampling rule and included only as explicitly labeled exploration.",
+      "PR #2256 head a8db1e620a8ca227283219b2385ce8d314b135a4 is an already-recorded primary raw positive, not a new result; it remains uncertain and excluded from confirmed totals."
+    ]
   }
 }
