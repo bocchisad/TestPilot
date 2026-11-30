@@ -1,0 +1,53 @@
+# External-repository example. Replace TESTPILOT_SHA with the reviewed,
+# full 40-character commit SHA after the TestPilot change is merged.
+name: testpilot
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testpilot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # The action repository and this project are separate checkouts.
+      - uses: actions/checkout@v4
+        with:
+          repository: bocchisad/TestPilot
+          ref: TESTPILOT_SHA
+          path: .testpilot-src
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.85.0"
+
+      - name: Install plugin and build CLI
+        run: |
+          python -m pip install .testpilot-src/python/pytest-testpilot
+          cargo +1.85.0 build --release --locked \
+            --manifest-path .testpilot-src/Cargo.toml \
+            -p testpilot-cli
+
+      # Supply a compatible model directory in this repository or download it
+      # from a pinned artifact before this step.
+      - name: Run TestPilot Action
+        uses: bocchisad/TestPilot/.github/actions/testpilot@TESTPILOT_SHA
+        with:
+          model-dir: models/testpilot
+          testpilot-bin: .testpilot-src/target/release/testpilot
+          db-path: .testpilot/db.sqlite
+          budget-frac: "0.15"
+          safe: "true"
+          pytest-args: "-q"

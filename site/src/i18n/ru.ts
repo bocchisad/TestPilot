@@ -161,7 +161,7 @@ pytest --testpilot --testpilot-db=/abs/path/to/db.sqlite`,
     safe: 'true'
     pytest-args: '-q'`,
     actionNote:
-      "Composite action лежит в `.github/actions/testpilot`. Пример в репозитории запускает её из этого же репозитория. Push в default branch: полный pytest, затем `collect git`, затем `features dump`. Pull request: `--testpilot-select` и ровно один из `budget-frac`, `max-tests`, `time-budget`. В Marketplace её нет. В чужом репозитории этот файл соберёт `testpilot-cli`, только если там есть эти crates, и поставит `pytest-testpilot`, только если в workspace есть `python/pytest-testpilot/pyproject.toml`. Иначе ставятся pytest и coverage, без этого плагина. Свой бинарь передаётся через `testpilot-bin`.",
+      "Composite action лежит в `.github/actions/testpilot`. Пример в репозитории запускает её из этого же репозитория. Push в default branch: полный pytest, затем `collect git`, затем `features dump`. Pull request: `--testpilot-select` и ровно один из `budget-frac`, `max-tests`, `time-budget`. В Marketplace её нет. Во внешнем репозитории сначала отдельно checkout TestPilot, установите его pytest-плагин, соберите или передайте `testpilot-cli` и укажите совместимую директорию модели. Checkout и ссылку на Action закрепите на одном проверенном полном SHA коммита из 40 символов; пример — `docs/examples/testpilot-external-action.yml`. Сама Action не устанавливает плагин или бинарь из своего checkout.",
     trainNote:
       "Пакет `testpilot-train` 0.1.0 фиксирует lightgbm==4.5.0. То же правило: ставить из этого checkout, не из PyPI.",
     trainCommand: "pip install -e 'python/testpilot-train[dev]'",
