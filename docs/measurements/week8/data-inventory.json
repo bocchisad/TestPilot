@@ -5,7 +5,7 @@
     "pytest_replay_started": true,
     "network_fetch_performed": false,
     "credentialed_ci_api_query_performed": false,
-    "notes": "Inspected tracked reports and ignored local Week 7 cache; after explicit user approval, replayed 403 attrs heads, then corrected the CI prefilter to retain known failure commits in mixed-status PRs and ran 69 attrs plus 7 Jinja candidates in two sub-30-minute batches. No new fetch or live credentialed CI query was made."
+    "notes": "Inspected tracked reports and ignored local Week 7 cache; after explicit user approval, replayed 403 attrs heads, then corrected the CI prefilter to retain known failure commits in mixed-status PRs and ran 69 attrs plus 7 Jinja candidates in two sub-30-minute batches. No new fetch or live credentialed CI query was made. After explicit approval, replayed all 493 Jinja unavailable-status non-first heads as a separately labeled exploratory audit; it added no confirmed positives."
   },
   "sources": {
     "tracked": [
@@ -16,7 +16,9 @@
       "scripts/measurement_provenance.py",
       "scripts/measure_bootstrap_w6.sh",
       "scripts/aggregate_bootstrap_w6.py",
-      ".github/actions/testpilot/action.yml"
+      ".github/actions/testpilot/action.yml",
+      "docs/measurements/week8/jinja-unavailable-status-audit.jsonl",
+      "docs/measurements/week8/jinja-unavailable-status-audit-summary.json"
     ],
     "local_ignored_cache_root": "../../testpilot-week7/TestPilot/.cache/measurements/week7/pr-intermediate",
     "local_ignored_cache": [
@@ -28,7 +30,8 @@
       "real-features-audited/",
       "full-history-run/pairs.jsonl",
       "full-history-run/progress.json",
-      "full-history-run/work/pairs/*"
+      "full-history-run/work/pairs/*",
+      "jinja-unavailable-status-audit-clean/pairs.jsonl (input to the supplemental row-level artifact; collision rows excluded)"
     ]
   },
   "full_history_inventory": {
@@ -291,7 +294,7 @@
     "notes": "No separate exported production GitHub Actions run-result dataset was found in the inspected tracked files and local Week 7 cache. The cached inventory contains historical check-run conclusions used for prefiltering, not complete test outcomes. The composite Action records full default-branch runs in the target repository database, which is not among the local artifacts inspected here."
   },
   "decision": {
-    "next_action": "Keep confidence/model evaluation at data_insufficient. Jinja has 1 confirmed unique positive change and needs 9 more. The registered CI-failure and 10% success sample is exhausted; exhaustive replay of 493 unavailable-status nonfirst commits would cost roughly 1.64–2.67 hours and is not recommended without a policy change. Seek a separate auditable Jinja real-data source.",
+    "next_action": "Keep confidence/model evaluation at data_insufficient. Jinja has 1 confirmed unique positive change and needs 9 more. The registered sample and the separately approved exploratory replay of all 493 unavailable-status non-first commits are complete; the replay added 0 confirmed positives and left 1 unverified PR/test-set candidate. Seek another auditable real-data source or independently recover PR #2251 provenance before reconsidering that candidate.",
     "model_default": "cov_lines",
     "confidence_fallback": "not eligible while Jinja remains below the 10-positive minimum"
   },
@@ -407,5 +410,66 @@
       "Three mixed-status PR successes are outside the registered success-sampling rule and included only as explicitly labeled exploration.",
       "PR #2256 head a8db1e620a8ca227283219b2385ce8d314b135a4 is an already-recorded primary raw positive, not a new result; it remains uncertain and excluded from confirmed totals."
     ]
+  },
+  "jinja_unavailable_status_audit": {
+    "source_candidates": 493,
+    "terminal_unique_heads": 493,
+    "ci_status": {
+      "unavailable": 493
+    },
+    "outcome_counts": {
+      "base_source_invalid": 6,
+      "completed": 99,
+      "env_incompatible": 148,
+      "head_source_invalid": 2,
+      "pytest_exit_error": 60,
+      "pytest_interrupted": 114,
+      "test_collection_error": 64
+    },
+    "completed_positive_heads": 36,
+    "completed_no_positive_heads": 63,
+    "raw_positive_pr_test_sets": [
+      {
+        "pr_group": [
+          "2256"
+        ],
+        "positive_test_ids": [
+          "tests.test_loader.TestFileSystemLoader::test_caches_template_based_on_mtime",
+          "tests.test_loader.TestLoaders::test_limited_size_cache",
+          "tests.test_regression.TestBug::test_cached_extends[extends]",
+          "tests.test_regression.TestBug::test_cached_extends[include]"
+        ],
+        "head_count": 1,
+        "test_modified_in_head_counts": {
+          "false": 1
+        }
+      },
+      {
+        "pr_group": [
+          "2251"
+        ],
+        "positive_test_ids": [
+          "tests.test_loader::test_package_zip_list"
+        ],
+        "head_count": 35,
+        "test_modified_in_head_counts": {
+          "false": 35
+        }
+      }
+    ],
+    "confirmed_new_unique_positives": 0,
+    "candidate_unverified_unique_sets": 1,
+    "pair_wall_seconds_sum": 3513.013,
+    "pair_wall_seconds_median_nearest_rank": 7.186,
+    "pair_wall_seconds_p90_nearest_rank": 11.27,
+    "pair_wall_seconds_max": 18.829,
+    "runtime_scope_note": "Pair wall times are summed from terminal outcome rows; orchestration wall time was not recorded.",
+    "raw_artifact": "docs/measurements/week8/jinja-unavailable-status-audit.jsonl",
+    "summary_artifact": "docs/measurements/week8/jinja-unavailable-status-audit-summary.json",
+    "candidate_source": "saved full-history inventory plus saved CI snapshot, filtered to Jinja non-first heads with unavailable CI status",
+    "pair_timeout_seconds": 300,
+    "fetch_or_live_ci_query_performed": false,
+    "worktree_collision_rows_excluded": true,
+    "source_review": "PR #2251 REST lookup returned 404; associated-PR lookup for positive merge commit returned empty; candidate is unverified and excluded from confirmed positives."
   }
 }

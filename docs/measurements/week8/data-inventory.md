@@ -47,7 +47,7 @@ The selection is based on a saved historical CI conclusion snapshot, not complet
 
 Keep the real-only model and confidence gate **closed**: Jinja has 1 confirmed unique positive change against the required 10. Do not produce Jinja Δ, calibrate confidence, open held-out TEST, or add runtime fallback behavior. Attrs meets its local minimum at 10, click remains at 18. The model comparison still cannot pass its cross-repository gate, and `cov_lines` remains the default.
 
-Under the registered CI policy, Jinja's known failure heads are exhausted. The 26 explicit-success heads outside the registered 10% audit sample were initially untested: 23 came from PRs with complete status coverage, while 3 were in mixed-status PRs and were not eligible for registered success sampling. The separate supplemental audit below has now checked all 26. Other untested intermediate commits have unavailable CI status and are not eligible beyond the first-commit fallback. There were 129 selected first-commit fallbacks: 127 had unavailable status, one had explicit failure, and one had explicit success. That leaves 493 unavailable-status non-first commits. Exhaustively testing them would take roughly 1.64 hours at the measured median or 2.67 hours at p90, and would require an explicit policy change. Given the low observed yield and the lack of evidence that these old commits will close a nine-example gap, I do not recommend that replay. Filling Jinja's gap needs a new auditable real-data source or an explicit, separately reviewed sampling policy. The local cache contains no additional production-run export.
+The 26 explicit-success heads outside the registered 10% audit sample have all been checked; see the supplemental audit below. After explicit approval, the 493 unavailable-status non-first Jinja heads were also replayed as a separately labeled exploratory extension. The extension does not change the registered CI selection policy or confirmed count: one repeated PR/test-set candidate could not be independently verified as a real PR, and the PR #2256 finding remains excluded from confirmed positives. No additional production-run export was found in the local cache.
 
 ### Supplemental Jinja CI-success audit
 
@@ -55,9 +55,32 @@ After the inventory above, an exploratory audit ran all 26 untested Jinja heads 
 
 The audit used 333.465 summed pair-wall seconds (median 12.3095 s; nearest-rank p90 14.476 s). A first isolated invocation mistakenly used an empty result ledger and reran 23 heads already present in the primary artifact; it was stopped after 39 rows, before the 30-minute batch limit. The corrected run seeded a separate output directory from the primary ledger and retained the 16 unique supplemental heads already completed, then ran the remaining 10 in 134.07 s. The primary cached artifact was not modified. An already-recorded positive for Jinja PR #2256 (`a8db1e620a8ca227283219b2385ce8d314b135a4`) appeared during the exploratory invocation; it is not a new finding and remains uncertain/excluded under the semantic audit.
 
-The exploratory selection does not replace the registered sample or change the primary counts. No new fetch or live CI API query was performed. Further expansion to the 493 unavailable-status non-first commits remains outside this run and requires a separately approved policy/runtime change.
+The exploratory selection does not replace the registered sample or change the primary counts. No new fetch or live CI API query was performed.
 
 The README's Week 7 provenance TODO was also stale: `scripts/measure_bootstrap_w6.sh` captures script/blob and binary provenance through `scripts/measurement_provenance.py`, and `scripts/aggregate_bootstrap_w6.py` no longer has a `rerun12` branch. README now records that closeout.
+
+### Exploratory Jinja unavailable-status non-first audit
+
+After the user's explicit approval, all 493 unique Jinja non-first heads whose saved CI conclusion was unavailable were replayed, newest-first under the cached candidate order, with a 300-second pair timeout. This is an exploratory extension outside the registered CI prefilter policy; no pytest work was performed for other repositories. All 493 heads have terminal records. Outcomes: 99 completed (63 with no positive, 36 raw positive heads), 148 environment-incompatible, 114 interrupted, 64 test-collection errors, 60 pytest exit errors, 6 invalid base sources, and 2 invalid head sources. These 394 non-completed outcomes are exclusions, never negative labels. All 493 had CI status `unavailable`.
+
+Raw positives collapse to two PR/test-set identities: (a) one PR #2256 set, already known and still excluded as an uncertain/rejected-AI case; (b) one PR #2251 set, `tests.test_loader::test_package_zip_list`, repeated across 35 heads with `test_modified_in_head=false`. The PR #2251 source could not be independently verified: GitHub REST lookup for PR #2251 returned 404, and the commit-to-PR lookup returned no associated PR. Therefore it is recorded as one **unverified candidate set**, not as a confirmed real positive. This run adds **0 confirmed unique positives**; the confirmed Jinja count remains 1 of the required 10 (`data_insufficient`). No Jinja Δ or confidence evaluation is eligible.
+
+Run reconstruction note: the original shell history was not retained. The settings were Python 3.13, `--pair-timeout-s 300`, `--batch-timeout-s 1800`, sequential bounded batches of at most 85 new heads, and the cached clone. The clean run was seeded with prior terminal rows; the following is the equivalent runner invocation for the saved supplemental candidate inventory, not a byte-for-byte shell transcript:
+
+```sh
+CACHE="../../testpilot-week7/TestPilot/.cache/measurements/week7/pr-intermediate"
+python3 scripts/run_full_history_ci_pairs.py \
+  --inventory "$CACHE/full-history-inventory.json" \
+  --ci-inventory /tmp/testpilot-jinja-unavailable-ci-inventory.json \
+  --out-dir "$CACHE/jinja-unavailable-status-audit-clean" \
+  --only-repos jinja --max-new-per-repo 85 \
+  --pair-timeout-s 300 --batch-timeout-s 1800 --python python3.13 \
+  --repo-paths "jinja=$CACHE/feature-worktrees/jinja"
+```
+
+Source-provenance checks were `gh api repos/pallets/jinja/pulls/2251` (404 `Not Found`) and `gh api repos/pallets/jinja/commits/81a23847cdea186896131992d0096a249391da16/pulls` (empty array). These were metadata lookups only; no CI status or test results were fetched live.
+
+Summed pair-wall time was 3,513.013 seconds (58m 33s), median 7.186 s, nearest-rank p90 11.270 s; orchestration wall time was not retained, so these are pair-time totals, not a measured end-to-end duration. A first attempt had overlapping batches/worktree collisions; those rows were excluded. The corrected clean run excluded all collision rows and produced the 493 terminal records. The full row-level artifact is [`jinja-unavailable-status-audit.jsonl`](jinja-unavailable-status-audit.jsonl); aggregate counts are in [`jinja-unavailable-status-audit-summary.json`](jinja-unavailable-status-audit-summary.json). Neither the primary cache nor registered selection was changed.
 
 ## Commands and verification
 
