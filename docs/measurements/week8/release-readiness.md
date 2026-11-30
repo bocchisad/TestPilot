@@ -4,7 +4,7 @@
 
 ## Artifact checks completed
 
-The commands below use a clean Cargo target directory and isolated Python virtual environments. Output artifacts are in `/tmp/testpilot-week8-artifacts/` on the machine that ran the checks; they are not committed or published.
+The commands below use a clean Cargo target directory and isolated Python virtual environments. Output artifacts are in `/tmp/testpilot-week8-artifacts/` on the machine that ran the checks; they are not committed or published. The candidate workflow bundles each native CLI and its manifests in a tar archive because GitHub Actions artifacts do not preserve Unix executable permissions on raw files. It generates wheel checksums from inside `dist/`, so the manifest verifies after artifact download.
 
 | Artifact | Build/validation | Smoke result | SHA-256 |
 |---|---|---|---|
@@ -39,7 +39,9 @@ The repository's existing CI run `46179945488` completed successfully for `9816d
 
 [`docs/examples/testpilot-external-action.yml`](../../examples/testpilot-external-action.yml) shows a separate checkout of this repository and a remote composite Action reference; it does not vendor the action. Replace `TESTPILOT_SHA` in both places with the same reviewed, full 40-character commit SHA after the changes are merged. The caller installs `pytest-testpilot`, builds or downloads `testpilot-cli`, and provides a compatible model directory. Set `contents: read`; no repository secret is needed by the Action itself. The action's database cache uses the GitHub Actions cache service. The action is not listed on Marketplace.
 
-GitHub documents the `{owner}/{repo}/{path}@{ref}` form for a public action in a repository subdirectory: [Workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) and [metadata syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax).
+GitHub documents the `{owner}/{repo}/{path}@{ref}` form for a public action in a repository subdirectory: [Workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) and [metadata syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax). The external example checks out TestPilot under `$RUNNER_TEMP`, outside the consumer's Git worktree. A fixture smoke using this layout completed with **2 passed, 1 skipped** and recorded `dirty=0` for the full run.
+
+The native-artifact packaging smoke placed the macOS CLI in the proposed tar archive, extracted it, confirmed mode `0755`, and ran `testpilot --version` successfully. The wheel manifest was generated from inside the artifact directory; `sha256sum -c SHA256SUMS.txt` passed for both the wheel and sdist after extraction.
 
 ## Package and publication checks
 

@@ -18,13 +18,6 @@ jobs:
         with:
           fetch-depth: 0
 
-      # The action repository and this project are separate checkouts.
-      - uses: actions/checkout@v4
-        with:
-          repository: bocchisad/TestPilot
-          ref: TESTPILOT_SHA
-          path: .testpilot-src
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
@@ -33,11 +26,20 @@ jobs:
         with:
           toolchain: "1.85.0"
 
+      # Keep the tool checkout outside GITHUB_WORKSPACE so it does not make
+      # this repository's full-run baseline dirty.
       - name: Install plugin and build CLI
+        env:
+          TESTPILOT_SHA: TESTPILOT_SHA
         run: |
-          python -m pip install .testpilot-src/python/pytest-testpilot
+          set -euo pipefail
+          git init "$RUNNER_TEMP/testpilot-src"
+          git -C "$RUNNER_TEMP/testpilot-src" remote add origin https://github.com/bocchisad/TestPilot.git
+          git -C "$RUNNER_TEMP/testpilot-src" fetch --depth=1 origin "$TESTPILOT_SHA"
+          git -C "$RUNNER_TEMP/testpilot-src" checkout --detach FETCH_HEAD
+          python -m pip install "$RUNNER_TEMP/testpilot-src/python/pytest-testpilot"
           cargo +1.85.0 build --release --locked \
-            --manifest-path .testpilot-src/Cargo.toml \
+            --manifest-path "$RUNNER_TEMP/testpilot-src/Cargo.toml" \
             -p testpilot-cli
 
       # Supply a compatible model directory in this repository or download it
@@ -46,7 +48,7 @@ jobs:
         uses: bocchisad/TestPilot/.github/actions/testpilot@TESTPILOT_SHA
         with:
           model-dir: models/testpilot
-          testpilot-bin: .testpilot-src/target/release/testpilot
+          testpilot-bin: ${{ runner.temp }}/testpilot-src/target/release/testpilot
           db-path: .testpilot/db.sqlite
           budget-frac: "0.15"
           safe: "true"

@@ -66,6 +66,7 @@ jobs:
           import os
           import shutil
           import subprocess
+          import tarfile
           from pathlib import Path
 
           source = Path("target/release") / ("testpilot.exe" if os.name == "nt" else "testpilot")
@@ -81,11 +82,15 @@ jobs:
               f"git_sha={os.environ['BUILD_SHA']}\nrunner={os.environ['RUNNER']}\n",
               encoding="utf-8",
           )
+          archive = Path("dist") / f"testpilot-{os.environ['ARTIFACT_LABEL']}.tar.gz"
+          with tarfile.open(archive, "w:gz") as bundle:
+              for path in (binary, out / "SHA256SUMS.txt", out / "RUSTC.txt", out / "BUILD.txt"):
+                  bundle.add(path, arcname=path.name)
           PY
       - uses: actions/upload-artifact@v4
         with:
           name: testpilot-${{ matrix.label }}
-          path: dist/testpilot-${{ matrix.label }}/
+          path: dist/testpilot-${{ matrix.label }}.tar.gz
           if-no-files-found: error
           retention-days: 14
 
@@ -129,7 +134,7 @@ jobs:
           print({"runs": runs, "results": results})
           PY
       - name: Checksums
-        run: sha256sum dist/* > dist/SHA256SUMS.txt
+        run: (cd dist && sha256sum pytest_testpilot-*.whl pytest_testpilot-*.tar.gz > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:
           name: pytest-testpilot-wheel

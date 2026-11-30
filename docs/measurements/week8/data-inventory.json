@@ -18,7 +18,7 @@
       "scripts/aggregate_bootstrap_w6.py",
       ".github/actions/testpilot/action.yml"
     ],
-    "local_ignored_cache_root": "../testpilot-week7/TestPilot/.cache/measurements/week7/pr-intermediate",
+    "local_ignored_cache_root": "../../testpilot-week7/TestPilot/.cache/measurements/week7/pr-intermediate",
     "local_ignored_cache": [
       "full-history-inventory.json",
       "full-history-ci-inventory.json",
@@ -69,7 +69,7 @@
   },
   "full_history_replay": {
     "user_approved": true,
-    "run_artifacts": "../testpilot-week7/TestPilot/.cache/measurements/week7/pr-intermediate/full-history-run/",
+      "run_artifacts": "../../testpilot-week7/TestPilot/.cache/measurements/week7/pr-intermediate/full-history-run/",
     "candidate_heads_total": 1069,
     "unique_terminal_heads": 1048,
     "pending_heads": 21,
@@ -268,8 +268,15 @@
     ],
     "remaining_jinja_candidates_by_current_policy": {
       "confirmed_ci_failure_candidates_processed": 55,
-      "selected_fallback_first_commits_processed": 127,
+      "selected_fallback_first_commits_processed": 129,
+      "selected_fallback_first_commit_status_counts": {
+        "unavailable": 127,
+        "failure": 1,
+        "success": 1
+      },
       "unselected_explicit_success_commits": 26,
+      "unselected_explicit_success_commits_in_complete_status_prs": 23,
+      "unselected_explicit_success_commits_in_mixed_status_prs": 3,
       "unselected_unavailable_nonfirst_commits": 493,
       "measured_pair_wall_median_seconds": 11.961,
       "measured_pair_wall_p90_seconds": 19.513,
@@ -293,7 +300,7 @@
     "unique_terminal_heads": 972,
     "pending_heads": 0,
     "wall_seconds_sum": 15753.156,
-    "wall_seconds_sum_source": "../testpilot-week7/TestPilot/.cache/measurements/week7/pr-intermediate/full-history-run/pairs.jsonl; deduplicated by (repo, head), summing wall_seconds",
+      "wall_seconds_sum_source": "../../testpilot-week7/TestPilot/.cache/measurements/week7/pr-intermediate/full-history-run/pairs.jsonl; deduplicated by (repo, head), summing wall_seconds",
     "by_repository": {
       "click": {
         "selected_heads": 285,
