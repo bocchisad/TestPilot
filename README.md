@@ -82,9 +82,9 @@ After more history or a larger N, re-run with `--force`.
 | Click | 0.407 | 0.428 | −0.021 | `use_baseline` (`insufficient_test_C`, n_C=5) |
 | Jinja | 0.868 | 0.870 | −0.002 | `use_model` (n_C=11) |
 
-Conclusion: the model is approximately tied with `cov_lines`; `cov_lines` dominates the feature gain. Keep `cov_lines` as the default. The dry-run estimate underpredicted measured wall time by **32–42%**. Click and attrs each had TEST n_C=5, below the gate's minimum of 10; widening the TEST fold is deferred to Week 7. `env.date_utc` records when the environment fingerprint was captured before the runs, not the run start time. Full metrics and script provenance are in [`docs/measurements/loro-w6-click-jinja-attrs/report.md`](docs/measurements/loro-w6-click-jinja-attrs/report.md) and [`docs/measurements/bootstrap-w6-click-jinja-attrs.json`](docs/measurements/bootstrap-w6-click-jinja-attrs.json).
+Conclusion: the model is approximately tied with `cov_lines`; `cov_lines` dominates the feature gain. Keep `cov_lines` as the default. The dry-run estimate underpredicted measured wall time by **32–42%**. Click and attrs each had TEST n_C=5, below the gate's minimum of 10; Week 7 later widened the synthetic TEST folds to click n_C=15 and attrs n_C=13 (see [`docs/measurements/week7/test-width/test-width-report.md`](docs/measurements/week7/test-width/test-width-report.md)). `env.date_utc` records when the environment fingerprint was captured before the runs, not the run start time. Full metrics and script provenance are in [`docs/measurements/loro-w6-click-jinja-attrs/report.md`](docs/measurements/loro-w6-click-jinja-attrs/report.md) and [`docs/measurements/bootstrap-w6-click-jinja-attrs.json`](docs/measurements/bootstrap-w6-click-jinja-attrs.json).
 
-**Week 7 TODO:** have the exporter record script commit/blob SHAs automatically on every run instead of hard-coding them in `measurement_provenance()`; remove the one-off `rerun12` normalization from `aggregate_bootstrap_w6.py`.
+**Week 7 provenance closeout:** `scripts/measure_bootstrap_w6.sh` captures script commit/blob SHAs and binary provenance through `scripts/measurement_provenance.py`; `scripts/aggregate_bootstrap_w6.py` consumes that snapshot. The one-off `rerun12` normalization was removed from the aggregator. See the Week 7 provenance and audit records under `docs/measurements/week7/`.
 
 **Click on Linux:** install **`less`**. Without it, pager tests fail on every commit (persistent, not `new_fail`).
 
@@ -147,6 +147,8 @@ pytest ... --testpilot-shadow              # run all; record would-select
 ```
 
 Composite Action: [`.github/actions/testpilot/`](.github/actions/testpilot/) — example workflow [`docs/examples/testpilot-ci.yml`](docs/examples/testpilot-ci.yml). On **push to main**: full pytest → `collect git` → `features dump` → save DB cache under `testpilot-db-<repo>-${{ github.sha }}-${{ github.run_attempt }}`. On **PR**: restore cache + `--testpilot-select` (no save). Model is not part of the DB cache.
+
+For another repository, see the [external Action example](docs/examples/testpilot-external-action.yml). The caller must separately check out TestPilot, install its pytest plugin, build or provide the CLI binary, and supply a compatible model directory; pin both TestPilot references to the same reviewed 40-character commit SHA. The Action is not published to GitHub Marketplace. Package/build publication status and supported artifact platforms are tracked in the [Week 8 release readiness report](docs/measurements/week8/release-readiness.md).
 
 ## Database schema
 

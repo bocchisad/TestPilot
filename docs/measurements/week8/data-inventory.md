@@ -1,0 +1,97 @@
+# Week 8: full-history real-data replay and decision
+
+- **Prepared:** 2026-11-30
+- **Baseline:** `origin/main` `9816d677f646f209cf272b407948e31a60e761df`
+- **Branch:** `feat/week8`
+**Method:** used the saved CI check-run snapshot and local cached clones. No new network fetch or live credentialed CI query was made. After approval, the remaining attrs history was replayed. A prefilter bug was then corrected and the omitted known-failure heads in attrs and Jinja were checked. Raw rows and logs are in the ignored cache at `../testpilot-week7/TestPilot/.cache/measurements/week7/pr-intermediate/full-history-run/`; they are not included in a clean clone. Counts and provenance are in [`data-inventory.json`](data-inventory.json).
+
+## CI prefilter correction
+
+The prior selection code treated a PR as wholly unavailable if any commit lacked a CI conclusion. It selected the PR's first commit and skipped known CI-failure commits elsewhere in that PR. The corrected rule keeps the first-commit fallback for unknown status, adds every commit with an explicit CI failure, and samples 10% of successes only from PRs with complete status coverage. Unknown statuses remain unknown labels.
+
+This correction uncovered 69 attrs and 7 Jinja failure heads omitted by the original selection. There were also 21 omitted click failure heads; they remain pending because click already has enough confirmed examples and this follow-up targeted the attrs/Jinja gaps. No changes were made to the CI snapshot or repository data.
+
+## Replay totals
+
+After applying the corrected policy, the saved full-history selection contains **1,069 unique candidate heads**. **1,048 are terminal** and 21 click heads remain unrun by scope. The 973 original JSONL rows included one retry for an attrs head; the successful retry supersedes its initial `install_backend_error` row.
+
+| Repo | Selected by corrected policy | Terminal | Completed | Other terminal outcomes | Raw positive heads | Raw unique PR/test sets | Confirmed unique positives |
+|---|---:|---:|---:|---|---:|---:|---:|
+| click | 306 | 285 | 254 | 26 collection errors, 4 invalid source, 1 timeout; 21 pending | 24 | 21 | 18 |
+| Jinja | 186 | 186 | 99 | 54 collection errors, 29 env incompatible, 2 invalid source, 2 interrupted | 3 | 2 | 1 |
+| attrs | 577 | 577 | 274 | 7 collection errors, 11 env incompatible, 71 interrupted, 212 pytest exit errors, 2 invalid source | 18 | 11 | 10 |
+
+Raw positive heads and grouped PR/test-set identities are screening counts. The Week 7 audit and the manual review below determine the confirmed counts. Of the 18 attrs positive heads, many are repeated intermediate heads within the same PR/test set.
+
+## Follow-up batches and manual review
+
+The first corrected batch ran 7 Jinja and 30 attrs heads, newest-first, in **920.54 seconds (15m 21s)**. Jinja results: 4 completed, 2 interrupted, 1 invalid source, no positives. Attrs: 28 completed, 1 interrupted, 1 invalid source, no positives.
+
+The next attrs batch covered the remaining 39 known-failure heads. Its pre-run estimate, using the first batch's observed pair times, was 17.9 minutes at the median and 18.3 minutes at p90. It finished in **1,000.41 seconds (16m 40s)**: 34 completed, 4 environment-incompatible, 1 invalid source. Eight heads were positive; after grouping by PR/test set, manual review found **three new unique confirmed changes**:
+
+- PR #1517 contributed two distinct stable failure sets. The positive test functions were unchanged; the test-file change in the head added a separate Sphinx documentation test. These sets have `test_modified_in_head=true` and remain valid under the registered sensitivity reporting.
+- PR #1512 (stack group #1511/#1512) contributed one new stable failure set. The PR changed two other functions in `tests/test_slots.py`; neither overlaps the positive test functions.
+- PR #1516's two-test set duplicates a set already present in the Week 7 audited data; it does not increase the unique-change count.
+
+The earlier attrs candidates were also audited: PR #1390 and #1119 add two confirmed changes; PR #1253 is excluded because its PR changed `tests/test_cmp.py` earlier, replacing the Python-version-aware docstring expectation. The resulting failures are a test/environment incompatibility, not a confirmed product regression.
+
+The Week 7 audited primary set was click 18, attrs 5, Jinja 1. The expanded attrs results bring the confirmed totals to **click 18, attrs 10, Jinja 1**. Attrs now meets its per-repo minimum; Jinja remains `data_insufficient` by 9 examples.
+
+## Exclusions and CI coverage
+
+The remaining attrs run contains 71 `pytest_interrupted` and 212 `pytest_exit_error` heads; logs primarily attribute these to missing `zope` or `hypothesis`. They are exclusions, never negative labels. Other attrs outcomes include 11 environment-incompatible, 7 collection-error, and 2 invalid-source heads. The new Jinja candidates add 2 interrupted and 1 invalid-source outcome. Existing click/Jinja completeness exclusions are described in the Week 7 audit. Exact raw counts and diagnostic breakdowns are recorded in the JSON companion.
+
+The selection is based on a saved historical CI conclusion snapshot, not complete production test-run records. No separate export of default-branch GitHub Actions test outcomes was found in the inspected local files. The composite Action writes those outcomes to a repository database that is not available in this worktree. No live API was queried.
+
+## Decision
+
+Keep the real-only model and confidence gate **closed**: Jinja has 1 confirmed unique positive change against the required 10. Do not produce Jinja Δ, calibrate confidence, open held-out TEST, or add runtime fallback behavior. Attrs meets its local minimum at 10, click remains at 18. The model comparison still cannot pass its cross-repository gate, and `cov_lines` remains the default.
+
+Under the registered CI policy, Jinja's known failure heads are exhausted. The remaining 26 fully-statused success heads were outside the registered 10% audit sample; other untested intermediate commits have unavailable CI status and are not eligible beyond the first-commit fallback. That leaves 493 unavailable-status non-first commits. Exhaustively testing them would take roughly 1.64 hours at the measured median or 2.67 hours at p90, and would require an explicit policy change. Given the low observed yield and the lack of evidence that these old commits will close a nine-example gap, I do not recommend that replay. Filling Jinja's gap needs a new auditable real-data source or an explicit, separately reviewed sampling policy. The local cache contains no additional production-run export.
+
+The README's Week 7 provenance TODO was also stale: `scripts/measure_bootstrap_w6.sh` captures script/blob and binary provenance through `scripts/measurement_provenance.py`, and `scripts/aggregate_bootstrap_w6.py` no longer has a `rerun12` branch. README now records that closeout.
+
+## Commands and verification
+
+The corrected runner used the cached inventory and clones, no fetch, `--attrs-newest-prs 510`, `--pair-timeout-s 300`, `--batch-timeout-s 1800`, and Python 3.13. The two incremental invocations selected only new candidates, so prior terminal heads were skipped. Example invocations:
+
+```sh
+python3 scripts/run_full_history_ci_pairs.py \
+  --inventory "$CACHE/full-history-inventory.json" \
+  --ci-inventory "$CACHE/full-history-ci-inventory.json" \
+  --out-dir "$CACHE/full-history-run" \
+  --attrs-newest-prs 510 --only-repos jinja attrs --max-new-per-repo 30 \
+  --pair-timeout-s 300 --batch-timeout-s 1800 --python python3.13 \
+  --repo-paths "click=$W6_REPOS/click" \
+  --repo-paths "jinja=$W6_REPOS/jinja" \
+  --repo-paths "attrs=$W6_REPOS/attrs"
+
+python3 scripts/run_full_history_ci_pairs.py \
+  --inventory "$CACHE/full-history-inventory.json" \
+  --ci-inventory "$CACHE/full-history-ci-inventory.json" \
+  --out-dir "$CACHE/full-history-run" \
+  --attrs-newest-prs 510 --only-repos attrs --max-new-per-repo 39 \
+  --pair-timeout-s 300 --batch-timeout-s 1800 --python python3.13 \
+  --repo-paths "click=$W6_REPOS/click" \
+  --repo-paths "jinja=$W6_REPOS/jinja" \
+  --repo-paths "attrs=$W6_REPOS/attrs"
+```
+
+The exact shell history was not persisted; these commands reproduce the runner settings and selection against the local ignored cache. `$CACHE` and `$W6_REPOS` refer to local paths on the original machine.
+
+Final checks in the Week 8 worktree:
+
+```text
+/Library/Frameworks/Python.framework/Versions/3.14/bin/pytest -q scripts/mutate/test_pr_intermediate_feasibility.py scripts/mutate/test_full_history_resume_status.py
+21 passed
+/Library/Frameworks/Python.framework/Versions/3.14/bin/ruff check --select E4,E7,E9,F scripts/run_pr_intermediate_feasibility.py scripts/inventory_full_pr_ci.py scripts/run_full_history_ci_pairs.py scripts/mutate/test_pr_intermediate_feasibility.py scripts/mutate/test_full_history_resume_status.py
+All checks passed!
+/Library/Frameworks/Python.framework/Versions/3.14/bin/ruff format --check scripts/run_pr_intermediate_feasibility.py scripts/inventory_full_pr_ci.py scripts/run_full_history_ci_pairs.py scripts/mutate/test_pr_intermediate_feasibility.py scripts/mutate/test_full_history_resume_status.py
+5 files already formatted
+python3 -m json.tool docs/measurements/week8/data-inventory.json >/dev/null
+passed
+git diff --check
+passed
+```
+
+The full Ruff command on those same five files reports eight findings in unchanged sections of `scripts/run_pr_intermediate_feasibility.py`: one `EXE001`, five `B023`, and two `PLW1510`. The focused checks pass. System Python 3.15 lacks pytest, so tests used the available Python 3.14 executable.

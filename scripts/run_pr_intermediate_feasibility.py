@@ -185,18 +185,20 @@ def _select_ci_pytest_rows(rows: list[dict], rng: random.Random) -> dict[str, ob
     for pr_number, linked_rows in by_pr.items():
         ordered = sorted(linked_rows, key=lambda item: item[1]["index"])
         pr_rows = {row["head"]: row for row, _link in ordered}
-        if any(row["ci"]["status"] == "unavailable" for row in pr_rows.values()):
+        has_unavailable = any(
+            row["ci"]["status"] == "unavailable" for row in pr_rows.values()
+        )
+        if has_unavailable:
             fallback_prs.append(pr_number)
             first = ordered[0][0]
             chosen[first["head"]] = first
             selection_reasons.setdefault(first["head"], set()).add(
                 "fallback_first_commit_for_pr"
             )
-            continue
         for row in pr_rows.values():
             if row["ci"]["status"] == "failure":
                 eligible_failures[row["head"]] = row
-            elif row["ci"]["status"] == "success":
+            elif row["ci"]["status"] == "success" and not has_unavailable:
                 eligible_successes[row["head"]] = row
 
     for head, row in eligible_failures.items():
