@@ -65,7 +65,7 @@ After the user's explicit approval, all 493 unique Jinja non-first heads whose s
 
 Raw positives collapse to two PR/test-set identities: (a) one PR #2256 set, already known and still excluded as an uncertain/rejected-AI case; (b) one PR #2251 set, `tests.test_loader::test_package_zip_list`, repeated across 35 heads with `test_modified_in_head=false`. The PR #2251 source could not be independently verified: GitHub REST lookup for PR #2251 returned 404, and the commit-to-PR lookup returned no associated PR. Therefore it is recorded as one **unverified candidate set**, not as a confirmed real positive. This run adds **0 confirmed unique positives**; the confirmed Jinja count remains 1 of the required 10 (`data_insufficient`). No Jinja Δ or confidence evaluation is eligible.
 
-Run reconstruction note: the original shell history was not retained. The settings were Python 3.13, `--pair-timeout-s 300`, `--batch-timeout-s 1800`, sequential bounded batches of at most 85 new heads, and the cached clone. The clean run was seeded with prior terminal rows; the following is the equivalent runner invocation for the saved supplemental candidate inventory, not a byte-for-byte shell transcript:
+The clean run used Python 3.13, a 300-second pair timeout, and sequential batches of up to 85 new heads with a 30-minute batch limit. The output ledger was seeded with prior terminal rows. This example reconstructs the invocation from the saved supplemental inventory and cache. The runner needs paths for every repository in the inventory to plan the batch. `--only-repos jinja` limits test execution to Jinja.
 
 ```sh
 CACHE="../../testpilot-week7/TestPilot/.cache/measurements/week7/pr-intermediate"
@@ -75,7 +75,9 @@ python3 scripts/run_full_history_ci_pairs.py \
   --out-dir "$CACHE/jinja-unavailable-status-audit-clean" \
   --only-repos jinja --max-new-per-repo 85 \
   --pair-timeout-s 300 --batch-timeout-s 1800 --python python3.13 \
-  --repo-paths "jinja=$CACHE/feature-worktrees/jinja"
+  --repo-paths "click=$CACHE/feature-worktrees/click" \
+  --repo-paths "jinja=$CACHE/feature-worktrees/jinja" \
+  --repo-paths "attrs=$CACHE/feature-worktrees/attrs"
 ```
 
 Source-provenance checks were `gh api repos/pallets/jinja/pulls/2251` (404 `Not Found`) and `gh api repos/pallets/jinja/commits/81a23847cdea186896131992d0096a249391da16/pulls` (empty array). These were metadata lookups only; no CI status or test results were fetched live.
