@@ -1,0 +1,475 @@
+{
+  "created_date": "2026-11-30",
+  "repository_baseline": "9816d677f646f209cf272b407948e31a60e761df",
+  "method": {
+    "pytest_replay_started": true,
+    "network_fetch_performed": false,
+    "credentialed_ci_api_query_performed": false,
+    "notes": "Inspected tracked reports and ignored local Week 7 cache; after explicit user approval, replayed 403 attrs heads, then corrected the CI prefilter to retain known failure commits in mixed-status PRs and ran 69 attrs plus 7 Jinja candidates in two sub-30-minute batches. No new fetch or live credentialed CI query was made. After explicit approval, replayed all 493 Jinja unavailable-status non-first heads as a separately labeled exploratory audit; it added no confirmed positives."
+  },
+  "sources": {
+    "tracked": [
+      "docs/measurements/week7/summary.md",
+      "docs/measurements/week7/real-pair-pytest-completeness.json",
+      "docs/measurements/week7/real-pair-candidate-screening.md",
+      "docs/measurements/week7/real-feature-build-audited.json",
+      "scripts/measurement_provenance.py",
+      "scripts/measure_bootstrap_w6.sh",
+      "scripts/aggregate_bootstrap_w6.py",
+      ".github/actions/testpilot/action.yml",
+      "docs/measurements/week8/jinja-unavailable-status-audit.jsonl",
+      "docs/measurements/week8/jinja-unavailable-status-audit-summary.json"
+    ],
+    "local_ignored_cache_root": "../../testpilot-week7/TestPilot/.cache/measurements/week7/pr-intermediate",
+    "local_ignored_cache": [
+      "full-history-inventory.json",
+      "full-history-ci-inventory.json",
+      "full-history-run/summary.json",
+      "full-history-run/pytest-completeness-audit.json",
+      "loro-summary-audited.json",
+      "real-features-audited/",
+      "full-history-run/pairs.jsonl",
+      "full-history-run/progress.json",
+      "full-history-run/work/pairs/*",
+      "jinja-unavailable-status-audit-clean/pairs.jsonl (input to the supplemental row-level artifact; collision rows excluded)"
+    ]
+  },
+  "full_history_inventory": {
+    "ci_status_snapshot_commit_shas": 5283,
+    "repositories": {
+      "click": {
+        "eligible_prs": 282,
+        "unique_commit_shas": 1390,
+        "ci_failure": 78,
+        "ci_success": 114,
+        "ci_unavailable": 1198,
+        "selected_candidate_heads": 285,
+        "attempted_candidate_heads": 285,
+        "unrun_selected_candidate_heads": 0
+      },
+      "jinja": {
+        "eligible_prs": 162,
+        "unique_commit_shas": 705,
+        "ci_failure": 55,
+        "ci_success": 30,
+        "ci_unavailable": 620,
+        "selected_candidate_heads": 179,
+        "attempted_candidate_heads": 179,
+        "unrun_selected_candidate_heads": 0
+      },
+      "attrs": {
+        "eligible_prs": 510,
+        "unique_commit_shas": 3188,
+        "ci_failure": 122,
+        "ci_success": 158,
+        "ci_unavailable": 2908,
+        "selected_candidate_heads": 508,
+        "attempted_candidate_heads": 508,
+        "unrun_selected_candidate_heads": 0
+      }
+    },
+    "selection_policy": "initial prefilter snapshot; see full_history_replay.corrected_prefilter_policy for revised candidate totals"
+  },
+  "full_history_replay": {
+    "user_approved": true,
+    "run_artifacts": "../../testpilot-week7/TestPilot/.cache/measurements/week7/pr-intermediate/full-history-run/",
+    "candidate_heads_total": 1069,
+    "unique_terminal_heads": 1048,
+    "pending_heads": 21,
+    "all_repo_raw_statuses": {
+      "completed": 627,
+      "head_source_invalid": 8,
+      "test_collection_error": 87,
+      "env_incompatible": 40,
+      "timeout": 1,
+      "pytest_interrupted": 73,
+      "pytest_exit_error": 212
+    },
+    "replayed_attrs_remaining_heads": 472,
+    "attrs_remaining_statuses": {
+      "completed": 171,
+      "test_collection_error": 6,
+      "head_source_invalid": 2,
+      "env_incompatible": 10,
+      "pytest_interrupted": 71,
+      "pytest_exit_error": 212
+    },
+    "attrs_remaining_pair_wall_seconds_sum": 8138.873,
+    "attrs_remaining_observed_file_time_window": "2026-11-29 15:39:03–18:17:57 local time from the initial remaining-attrs run; two follow-up batch elapsed times are separately recorded above.",
+    "attrs_missing_dependency_diagnostics": {
+      "missing_zope": 69,
+      "missing_hypothesis": 212,
+      "pytest_collection_error_with_missing_hypothesis": 1,
+      "other_import_error": 1,
+      "other_collection_error": 6,
+      "note": "Current log audit: 69 missing zope, 212 missing hypothesis (including one collection error), 2 other interrupt/external stop, 1 other import error, and 6 other collection errors. These are exclusions, never negative labels.",
+      "other_interrupt_or_external_stop": 2
+    },
+    "positive_heads": {
+      "click": 24,
+      "jinja": 3,
+      "attrs": 18
+    },
+    "positive_unique_change_sets_in_screening": {
+      "click": 21,
+      "jinja": 2,
+      "attrs": 11
+    },
+    "previously_audited_positive_changes": {
+      "click": 18,
+      "jinja": 1,
+      "attrs": 5
+    },
+    "new_attrs_positive_changes_reviewed": [
+      {
+        "pr": 1390,
+        "head": "0f3cf768e7027520677a2237a18367260e408911",
+        "positive_tests": 3,
+        "test_modified_in_head": false,
+        "assessment": "valid existing-test signal; change adds resolve_types behavior and the existing class-builder tests fail on the intermediate head"
+      },
+      {
+        "pr": 1253,
+        "head": "6647cd5e8a69635774952983c5ffae8975ec1ac7",
+        "positive_tests": 3,
+        "test_modified_in_head": false,
+        "test_file_modified_between_base_and_head": true,
+        "assessment": "excluded from confirmed positives: tests/test_cmp.py changed earlier in this PR, replacing the Python-version-aware docstring expectation with a fixed indentation expectation. On the current runner this makes three test_ne cases fail; this is a test/environment incompatibility, not a confirmed product regression."
+      },
+      {
+        "pr": 1119,
+        "head": "2e403ec7d5db1a2061ec88edca288550c6f274eb",
+        "positive_tests": 6,
+        "test_modified_in_head": false,
+        "assessment": "valid existing-test signal; change removes a deprecation warning from assoc and existing assoc tests fail on the intermediate head"
+      }
+    ],
+    "runtime_estimate_superseded": true,
+    "confirmed_positive_changes_after_manual_review": {
+      "click": 18,
+      "attrs": 10,
+      "jinja": 1
+    },
+    "new_attrs_positive_candidates_reviewed": [
+      {
+        "pr": 1390,
+        "head": "0f3cf768e7027520677a2237a18367260e408911",
+        "positive_tests": 3,
+        "test_modified_in_head": false,
+        "confirmed_unique_change": true,
+        "assessment": "valid existing-test signal; adds resolve_types behavior"
+      },
+      {
+        "pr": 1253,
+        "head": "6647cd5e8a69635774952983c5ffae8975ec1ac7",
+        "positive_tests": 3,
+        "test_modified_in_head": false,
+        "test_file_modified_between_base_and_head": true,
+        "confirmed_unique_change": false,
+        "assessment": "excluded: tests/test_cmp.py changed earlier in this PR and its Python-version-aware docstring expectation was replaced; failures are test/environment incompatibility"
+      },
+      {
+        "pr": 1119,
+        "head": "2e403ec7d5db1a2061ec88edca288550c6f274eb",
+        "positive_tests": 6,
+        "test_modified_in_head": false,
+        "confirmed_unique_change": true,
+        "assessment": "valid existing-test signal; removes a deprecation warning from assoc"
+      },
+      {
+        "pr": 1517,
+        "head": "e09309b6ace19d2254f114cd771bd1c4ce27b163",
+        "positive_tests": 13,
+        "test_modified_in_head": true,
+        "confirmed_unique_change": true,
+        "assessment": "valid; head changes test file only by adding Sphinx documentation coverage; none of the 13 failing test functions changed"
+      },
+      {
+        "pr": 1517,
+        "head": "e517b485bcdf866cb26f2f1b979a73e2fc0032c0",
+        "positive_tests": 14,
+        "test_modified_in_head": true,
+        "confirmed_unique_change": true,
+        "assessment": "valid second unique failure set in the same PR; the extra failing function also predates the change, and test edits are confined to separate Sphinx documentation coverage"
+      },
+      {
+        "pr": 1516,
+        "head": "247dd6680c2a13eea746983945a53906736adba5",
+        "positive_tests": 2,
+        "test_modified_in_head": false,
+        "confirmed_unique_change": false,
+        "assessment": "valid signal but duplicate test-ID set already present in the audited Week 7 PR #1516 result"
+      },
+      {
+        "pr": 1512,
+        "pr_group": [
+          "1511",
+          "1512"
+        ],
+        "head": "f2d45b0ad712209746d4571e6c4c45d126321465",
+        "positive_tests": 10,
+        "test_modified_in_head": false,
+        "confirmed_unique_change": true,
+        "assessment": "valid; PR changed two other tests in tests/test_slots.py, neither overlaps these 10 failing functions"
+      }
+    ],
+    "new_attrs_candidates_confirmed": 5,
+    "notes": "The 973 original JSONL rows included one retry, and the corrected selection adds 76 previously omitted known failures for attrs/Jinja. A further 21 omitted click failures remain unrun by scope. After deduplicating by (repo, head), 1,048 heads are terminal and 21 click heads pending. Raw screening yields 11 attrs unique PR/test-set identities; manual review excludes PR #1253 and identifies one test-set duplicate against earlier audited data, leaving 10 confirmed attrs changes. Pair wall time sums 8,138.873 seconds for the 472 attrs heads added after the original 105; this is not machine elapsed time.",
+    "corrected_prefilter_policy": {
+      "known_failure_commits_in_prs_with_any_unavailable_status": "selected; 69 attrs and 7 Jinja candidates were previously omitted",
+      "unavailable_status": "first commit fallback retained",
+      "success_sampling": "deterministic 10% only within PRs whose commit statuses are complete",
+      "click_known_failures_added": 21,
+      "click_candidates_not_run": 21,
+      "attrs_known_failures_added": 69,
+      "jinja_known_failures_added": 7
+    },
+    "follow_up_batches": [
+      {
+        "batch": "mixed_status_known_failures_pilot",
+        "selected_heads": {
+          "jinja": 7,
+          "attrs": 30
+        },
+        "results": {
+          "jinja": {
+            "completed": 4,
+            "pytest_interrupted": 2,
+            "head_source_invalid": 1,
+            "positive_heads": 0
+          },
+          "attrs": {
+            "completed": 28,
+            "pytest_interrupted": 1,
+            "head_source_invalid": 1,
+            "positive_heads": 0
+          }
+        },
+        "batch_elapsed_seconds": 920.54,
+        "runtime_estimate_before_run_minutes": {
+          "median": 5.1,
+          "p90": 21.5
+        }
+      },
+      {
+        "batch": "remaining_attrs_known_failures",
+        "selected_heads": {
+          "attrs": 39
+        },
+        "results": {
+          "completed": 34,
+          "env_incompatible": 4,
+          "head_source_invalid": 1,
+          "positive_heads": 8
+        },
+        "batch_elapsed_seconds": 1000.41,
+        "runtime_estimate_before_run_minutes": {
+          "median": 17.9,
+          "p90": 18.3
+        }
+      }
+    ],
+    "remaining_jinja_candidates_by_current_policy": {
+      "confirmed_ci_failure_candidates_processed": 55,
+      "selected_fallback_first_commits_processed": 129,
+      "selected_fallback_first_commit_status_counts": {
+        "unavailable": 127,
+        "failure": 1,
+        "success": 1
+      },
+      "unselected_explicit_success_commits": 26,
+      "unselected_explicit_success_commits_in_complete_status_prs": 23,
+      "unselected_explicit_success_commits_in_mixed_status_prs": 3,
+      "unselected_unavailable_nonfirst_commits": 493,
+      "measured_pair_wall_median_seconds": 11.961,
+      "measured_pair_wall_p90_seconds": 19.513,
+      "exhaustive_unavailable_pool_estimate_hours_at_median": 1.64,
+      "exhaustive_unavailable_pool_estimate_hours_at_p90": 2.67,
+      "estimate_only": true,
+      "decision": "not recommended without an explicit policy change; low observed yield is unlikely to close the nine-positive gap"
+    }
+  },
+  "other_local_ci_run_outcomes": {
+    "available": false,
+    "notes": "No separate exported production GitHub Actions run-result dataset was found in the inspected tracked files and local Week 7 cache. The cached inventory contains historical check-run conclusions used for prefiltering, not complete test outcomes. The composite Action records full default-branch runs in the target repository database, which is not among the local artifacts inspected here."
+  },
+  "decision": {
+    "next_action": "Keep confidence/model evaluation at data_insufficient. Jinja has 1 confirmed unique positive change and needs 9 more. The registered sample and the separately approved exploratory replay of all 493 unavailable-status non-first commits are complete; the replay added 0 confirmed positives and left 1 unverified PR/test-set candidate. Seek another auditable real-data source or independently recover PR #2251 provenance before reconsidering that candidate.",
+    "model_default": "cov_lines",
+    "confidence_fallback": "not eligible while Jinja remains below the 10-positive minimum"
+  },
+  "initial_prefilter_replay": {
+    "selected_total": 972,
+    "unique_terminal_heads": 972,
+    "pending_heads": 0,
+    "wall_seconds_sum": 15753.156,
+    "wall_seconds_sum_source": "../../testpilot-week7/TestPilot/.cache/measurements/week7/pr-intermediate/full-history-run/pairs.jsonl; deduplicated by (repo, head), summing wall_seconds",
+    "by_repository": {
+      "click": {
+        "selected_heads": 285,
+        "raw_statuses": {
+          "completed": 254,
+          "head_source_invalid": 4,
+          "test_collection_error": 26,
+          "timeout": 1
+        },
+        "completion_audit": {
+          "completed_heads": 254,
+          "retained_heads": 140,
+          "excluded_heads": 114,
+          "overlapping_reason_counts": {
+            "no_shared_test_ids": 9,
+            "pytest_collection_error": 112,
+            "pytest_interrupted": 112
+          }
+        },
+        "pair_wall_seconds_sum": 3820.505,
+        "pair_wall_seconds_median": 10.78,
+        "pair_wall_seconds_p90": 20.125
+      },
+      "jinja": {
+        "selected_heads": 179,
+        "raw_statuses": {
+          "completed": 95,
+          "head_source_invalid": 1,
+          "test_collection_error": 54,
+          "env_incompatible": 29
+        },
+        "completion_audit": {
+          "completed_heads": 95,
+          "retained_heads": 77,
+          "excluded_heads": 18,
+          "overlapping_reason_counts": {
+            "no_shared_test_ids": 3,
+            "pytest_collection_error": 18,
+            "pytest_interrupted": 18
+          }
+        },
+        "pair_wall_seconds_sum": 2133.879,
+        "pair_wall_seconds_median": 11.969,
+        "pair_wall_seconds_p90": 19.573
+      },
+      "attrs": {
+        "selected_heads": 508,
+        "raw_statuses": {
+          "completed": 212,
+          "test_collection_error": 7,
+          "install_backend_error_retry_superseded": 1,
+          "env_incompatible": 7,
+          "pytest_interrupted": 70,
+          "pytest_exit_error": 212
+        },
+        "completion_audit": {
+          "completed_heads": 212,
+          "retained_heads": 212,
+          "excluded_heads": 0,
+          "overlapping_reason_counts": {}
+        },
+        "pair_wall_seconds_sum": 9798.772,
+        "pair_wall_seconds_median": 7.3815,
+        "pair_wall_seconds_p90": 38.469
+      }
+    },
+    "selection_note": "Original policy before correction: if any commit in a PR had unavailable status, select the PR first commit and omit all other commits, including known failures. These counts are superseded by full_history_replay."
+  },
+  "week7_audited_real_positive_changes": {
+    "source": "docs/measurements/week7/summary.md",
+    "total": 24,
+    "by_repository": {
+      "click": 18,
+      "attrs": 5,
+      "jinja": 1
+    },
+    "minimum_per_repository": 10,
+    "eligible_for_repository_gate": {
+      "click": true,
+      "attrs": false,
+      "jinja": false
+    }
+  },
+  "jinja_supplemental_success_audit": {
+    "source": "saved full-history CI inventory and cached Jinja clone; no network fetch or live CI API query",
+    "selection": "all untested explicit-success heads outside the registered deterministic 10% success sample; exploratory only",
+    "unique_heads": 26,
+    "ci_status_contexts": {
+      "complete_status_pr": 23,
+      "mixed_status_pr": 3
+    },
+    "terminal_outcomes": {
+      "completed": 26
+    },
+    "new_raw_positive_heads": 0,
+    "new_unique_positive_changes": 0,
+    "positive_test_ids": 0,
+    "sum_pair_wall_seconds": 333.465,
+    "median_pair_wall_seconds": 12.3095,
+    "p90_pair_wall_seconds_nearest_rank": 14.476,
+    "artifact": "docs/measurements/week8/jinja-supplemental-ci-success.jsonl",
+    "does_not_replace_primary_counts": true,
+    "notes": [
+      "Three mixed-status PR successes are outside the registered success-sampling rule and included only as explicitly labeled exploration.",
+      "PR #2256 head a8db1e620a8ca227283219b2385ce8d314b135a4 is an already-recorded primary raw positive, not a new result; it remains uncertain and excluded from confirmed totals."
+    ]
+  },
+  "jinja_unavailable_status_audit": {
+    "source_candidates": 493,
+    "terminal_unique_heads": 493,
+    "ci_status": {
+      "unavailable": 493
+    },
+    "outcome_counts": {
+      "base_source_invalid": 6,
+      "completed": 99,
+      "env_incompatible": 148,
+      "head_source_invalid": 2,
+      "pytest_exit_error": 60,
+      "pytest_interrupted": 114,
+      "test_collection_error": 64
+    },
+    "completed_positive_heads": 36,
+    "completed_no_positive_heads": 63,
+    "raw_positive_pr_test_sets": [
+      {
+        "pr_group": [
+          "2256"
+        ],
+        "positive_test_ids": [
+          "tests.test_loader.TestFileSystemLoader::test_caches_template_based_on_mtime",
+          "tests.test_loader.TestLoaders::test_limited_size_cache",
+          "tests.test_regression.TestBug::test_cached_extends[extends]",
+          "tests.test_regression.TestBug::test_cached_extends[include]"
+        ],
+        "head_count": 1,
+        "test_modified_in_head_counts": {
+          "false": 1
+        }
+      },
+      {
+        "pr_group": [
+          "2251"
+        ],
+        "positive_test_ids": [
+          "tests.test_loader::test_package_zip_list"
+        ],
+        "head_count": 35,
+        "test_modified_in_head_counts": {
+          "false": 35
+        }
+      }
+    ],
+    "confirmed_new_unique_positives": 0,
+    "candidate_unverified_unique_sets": 1,
+    "pair_wall_seconds_sum": 3513.013,
+    "pair_wall_seconds_median_nearest_rank": 7.186,
+    "pair_wall_seconds_p90_nearest_rank": 11.27,
+    "pair_wall_seconds_max": 18.829,
+    "runtime_scope_note": "Pair wall times are summed from terminal outcome rows; orchestration wall time was not recorded.",
+    "raw_artifact": "docs/measurements/week8/jinja-unavailable-status-audit.jsonl",
+    "summary_artifact": "docs/measurements/week8/jinja-unavailable-status-audit-summary.json",
+    "candidate_source": "saved full-history inventory plus saved CI snapshot, filtered to Jinja non-first heads with unavailable CI status",
+    "pair_timeout_seconds": 300,
+    "fetch_or_live_ci_query_performed": false,
+    "worktree_collision_rows_excluded": true,
+    "source_review": "PR #2251 REST lookup returned 404; associated-PR lookup for positive merge commit returned empty; candidate is unverified and excluded from confirmed positives."
+  }
+}

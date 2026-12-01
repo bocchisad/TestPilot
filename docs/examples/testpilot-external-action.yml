@@ -1,0 +1,55 @@
+# External-repository example. Replace TESTPILOT_SHA with the reviewed,
+# full 40-character commit SHA after the TestPilot change is merged.
+name: testpilot
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testpilot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.85.0"
+
+      # Keep the tool checkout outside GITHUB_WORKSPACE so it does not make
+      # this repository's full-run baseline dirty.
+      - name: Install plugin and build CLI
+        env:
+          TESTPILOT_SHA: TESTPILOT_SHA
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/testpilot-src"
+          git -C "$RUNNER_TEMP/testpilot-src" remote add origin https://github.com/bocchisad/TestPilot.git
+          git -C "$RUNNER_TEMP/testpilot-src" fetch --depth=1 origin "$TESTPILOT_SHA"
+          git -C "$RUNNER_TEMP/testpilot-src" checkout --detach FETCH_HEAD
+          python -m pip install "$RUNNER_TEMP/testpilot-src/python/pytest-testpilot"
+          cargo +1.85.0 build --release --locked \
+            --manifest-path "$RUNNER_TEMP/testpilot-src/Cargo.toml" \
+            -p testpilot-cli
+
+      # Supply a compatible model directory in this repository or download it
+      # from a pinned artifact before this step.
+      - name: Run TestPilot Action
+        uses: bocchisad/TestPilot/.github/actions/testpilot@TESTPILOT_SHA
+        with:
+          model-dir: models/testpilot
+          testpilot-bin: ${{ runner.temp }}/testpilot-src/target/release/testpilot
+          db-path: .testpilot/db.sqlite
+          budget-frac: "0.15"
+          safe: "true"
+          pytest-args: "-q"

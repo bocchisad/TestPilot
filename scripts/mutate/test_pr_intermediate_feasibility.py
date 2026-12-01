@@ -1,3 +1,4 @@
+import importlib
 import random
 import sys
 from pathlib import Path
@@ -6,14 +7,13 @@ _SCRIPTS = Path(__file__).resolve().parents[1]
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
-from run_pr_intermediate_feasibility import (  # noqa: E402
-    _classify_check_runs,
-    _promote_pair_timeout,
-    _pytest_run_status,
-    _pytest_source_invalid_status,
-    _select_ci_pytest_rows,
-    _stable_positive_test_ids,
-)
+_feasibility = importlib.import_module("run_pr_intermediate_feasibility")
+_classify_check_runs = _feasibility._classify_check_runs
+_promote_pair_timeout = _feasibility._promote_pair_timeout
+_pytest_run_status = _feasibility._pytest_run_status
+_pytest_source_invalid_status = _feasibility._pytest_source_invalid_status
+_select_ci_pytest_rows = _feasibility._select_ci_pytest_rows
+_stable_positive_test_ids = _feasibility._stable_positive_test_ids
 
 
 def _commit(head, pr, index, ci_status, count=3):
@@ -80,10 +80,11 @@ def test_ci_sampling_keeps_failures_samples_seeded_successes_and_falls_back_firs
         "p1-second",
         "p1-third",
         "p2-first",
+        "p2-second",
         *expected_successes,
     }
     assert selected["p2-first"]["selection_reasons"] == ["fallback_first_commit_for_pr"]
-    assert "p2-second" not in selected
+    assert selected["p2-second"]["selection_reasons"] == ["ci_failure"]
     assert [
         row["head"] for row in first["selected"] if row["head"].startswith("p3-")
     ] == [row["head"] for row in second["selected"] if row["head"].startswith("p3-")]

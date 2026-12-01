@@ -190,7 +190,8 @@ def main() -> int:
                 cache.get(f"{slug}:{sha}", {}).get("status", "unavailable")
                 for sha in pr_shas
             ]
-            if "unavailable" in statuses:
+            has_unavailable = "unavailable" in statuses
+            if has_unavailable:
                 fallback_prs.append(pr)
                 first_sha = ordered[0][0]
                 selected_heads[name].setdefault(first_sha, {"pr_numbers": []})
@@ -198,13 +199,12 @@ def main() -> int:
                 selected_heads[name][first_sha].setdefault("reasons", set()).add(
                     "fallback_first_commit_for_pr"
                 )
-                continue
             for sha, status in zip(pr_shas, statuses, strict=True):
                 if status == "failure":
                     eligible_failures.setdefault(sha, {"sha": sha, "pr_numbers": []})[
                         "pr_numbers"
                     ].append(pr)
-                elif status == "success":
+                elif status == "success" and not has_unavailable:
                     eligible_successes.setdefault(sha, {"sha": sha, "pr_numbers": []})[
                         "pr_numbers"
                     ].append(pr)

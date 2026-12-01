@@ -1,0 +1,143 @@
+name: release-candidate
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/release-candidate.yml"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "crates/**"
+      - "python/pytest-testpilot/**"
+      - "README.md"
+      - "CHANGELOG.md"
+      - "docs/examples/testpilot-external-action.yml"
+      - "site/src/i18n/**"
+      - ".github/actions/testpilot/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cli:
+    name: CLI (${{ matrix.label }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            label: linux-x86_64
+          - os: macos-15
+            label: macos-arm64
+          - os: windows-2025
+            label: windows-x86_64
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.85.0"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build CLI
+        run: cargo +1.85.0 build --release -p testpilot-cli --locked
+      - name: Smoke CLI
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os
+          import subprocess
+          from pathlib import Path
+
+          binary = Path("target/release") / ("testpilot.exe" if os.name == "nt" else "testpilot")
+          subprocess.run([binary, "--version"], check=True)
+          subprocess.run([binary, "--help"], check=True, stdout=subprocess.DEVNULL)
+          PY
+      - name: Stage binary and checksum
+        shell: bash
+        env:
+          ARTIFACT_LABEL: ${{ matrix.label }}
+          BUILD_SHA: ${{ github.sha }}
+          RUNNER: ${{ matrix.os }}
+        run: |
+          python - <<'PY'
+          import hashlib
+          import os
+          import shutil
+          import subprocess
+          import tarfile
+          from pathlib import Path
+
+          source = Path("target/release") / ("testpilot.exe" if os.name == "nt" else "testpilot")
+          out = Path("dist") / f"testpilot-{os.environ['ARTIFACT_LABEL']}"
+          out.mkdir(parents=True, exist_ok=True)
+          binary = out / source.name
+          shutil.copy2(source, binary)
+          digest = hashlib.sha256(binary.read_bytes()).hexdigest()
+          (out / "SHA256SUMS.txt").write_text(f"{digest}  {binary.name}\n", encoding="utf-8")
+          rustc = subprocess.check_output(["rustc", "-vV"], text=True).strip()
+          (out / "RUSTC.txt").write_text(rustc + "\n", encoding="utf-8")
+          (out / "BUILD.txt").write_text(
+              f"git_sha={os.environ['BUILD_SHA']}\nrunner={os.environ['RUNNER']}\n",
+              encoding="utf-8",
+          )
+          archive = Path("dist") / f"testpilot-{os.environ['ARTIFACT_LABEL']}.tar.gz"
+          with tarfile.open(archive, "w:gz") as bundle:
+              for path in (binary, out / "SHA256SUMS.txt", out / "RUSTC.txt", out / "BUILD.txt"):
+                  bundle.add(path, arcname=path.name)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: testpilot-${{ matrix.label }}
+          path: dist/testpilot-${{ matrix.label }}.tar.gz
+          if-no-files-found: error
+          retention-days: 14
+
+  wheel:
+    name: Python wheel and smoke test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build and validate wheel
+        run: |
+          python -m pip install --upgrade build twine
+          python -m build python/pytest-testpilot --outdir dist
+          python -m twine check dist/*
+      - name: Install wheel in clean venv and smoke pytest plugin
+        run: |
+          set -euo pipefail
+          python -m venv /tmp/tp-wheel
+          /tmp/tp-wheel/bin/python -m pip install dist/*.whl
+          work="$(mktemp -d)"
+          cp -R tests/fixtures/sample_project/. "$work/"
+          cd "$work"
+          git init -b main
+          git config user.email release-smoke@example.com
+          git config user.name ReleaseSmoke
+          git add .
+          git commit -m smoke
+          /tmp/tp-wheel/bin/python -m pip install pytest coverage
+          COVERAGE_CORE=ctrace /tmp/tp-wheel/bin/python -m pytest --testpilot -q
+          /tmp/tp-wheel/bin/python - <<'PY'
+          import sqlite3
+          from pathlib import Path
+
+          db = sqlite3.connect(Path(".testpilot/db.sqlite"))
+          runs = db.execute("SELECT COUNT(*) FROM test_runs").fetchone()[0]
+          results = db.execute("SELECT COUNT(*) FROM test_results").fetchone()[0]
+          assert runs >= 1, runs
+          assert results >= 1, results
+          print({"runs": runs, "results": results})
+          PY
+      - name: Checksums
+        run: (cd dist && sha256sum pytest_testpilot-*.whl pytest_testpilot-*.tar.gz > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pytest-testpilot-wheel
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14

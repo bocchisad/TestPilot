@@ -1,0 +1,54 @@
+{
+  "candidate_unverified_unique_sets": 1,
+  "ci_status": {
+    "unavailable": 493
+  },
+  "completed_no_positive_heads": 63,
+  "completed_positive_heads": 36,
+  "confirmed_new_unique_positives": 0,
+  "outcome_counts": {
+    "base_source_invalid": 6,
+    "completed": 99,
+    "env_incompatible": 148,
+    "head_source_invalid": 2,
+    "pytest_exit_error": 60,
+    "pytest_interrupted": 114,
+    "test_collection_error": 64
+  },
+  "pair_wall_seconds_max": 18.829,
+  "pair_wall_seconds_median_nearest_rank": 7.186,
+  "pair_wall_seconds_p90_nearest_rank": 11.27,
+  "pair_wall_seconds_sum": 3513.013,
+  "raw_positive_pr_test_sets": [
+    {
+      "head_count": 1,
+      "positive_test_ids": [
+        "tests.test_loader.TestFileSystemLoader::test_caches_template_based_on_mtime",
+        "tests.test_loader.TestLoaders::test_limited_size_cache",
+        "tests.test_regression.TestBug::test_cached_extends[extends]",
+        "tests.test_regression.TestBug::test_cached_extends[include]"
+      ],
+      "pr_group": [
+        "2256"
+      ],
+      "test_modified_in_head_counts": {
+        "false": 1
+      }
+    },
+    {
+      "head_count": 35,
+      "positive_test_ids": [
+        "tests.test_loader::test_package_zip_list"
+      ],
+      "pr_group": [
+        "2251"
+      ],
+      "test_modified_in_head_counts": {
+        "false": 35
+      }
+    }
+  ],
+  "runtime_scope_note": "Pair wall times are summed from terminal outcome rows; orchestration wall time was not recorded.",
+  "source_candidates": 493,
+  "terminal_unique_heads": 493
+}

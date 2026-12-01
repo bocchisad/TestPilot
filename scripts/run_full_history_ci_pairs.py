@@ -16,6 +16,45 @@ from pathlib import Path
 from run_pr_intermediate_feasibility import _pr_groups, _run_pair
 
 
+def _is_terminal_status(status: str) -> bool:
+    """Only a pair cut short by the batch deadline is eligible for resume."""
+    return status != "batch_deadline"
+
+
+def _select_pending_rows(
+    rows: list[dict],
+    finished: set[str],
+    include_repos: set[str] | None = None,
+    max_new_per_repo: int | None = None,
+) -> list[dict]:
+    """Filter and order unrun heads for a bounded, newest-first batch."""
+    repo_order = {"click": 0, "jinja": 1, "attrs": 2}
+    ordered = sorted(
+        rows,
+        key=lambda row: (
+            repo_order.get(row["repo"], len(repo_order)),
+            row.get("newest_pr_rank", 0),
+            row.get("commit_index", 0),
+            row["head"],
+        ),
+    )
+    selected = []
+    selected_by_repo: Counter[str] = Counter()
+    for row in ordered:
+        if row["head"] in finished:
+            continue
+        if include_repos is not None and row["repo"] not in include_repos:
+            continue
+        if (
+            max_new_per_repo is not None
+            and selected_by_repo[row["repo"]] >= max_new_per_repo
+        ):
+            continue
+        selected.append(row)
+        selected_by_repo[row["repo"]] += 1
+    return selected
+
+
 def _rows(
     inventory: dict, ci_inventory: dict, repo_paths: dict[str, Path], attrs_limit: int
 ) -> list[dict]:
@@ -39,7 +78,31 @@ def _rows(
         )
         selected = []
         if name != "attrs":
-            selected = ci_inventory["selected_heads"][name]
+            selected_by_head = {
+                row["head"]: dict(row) for row in ci_inventory["selected_heads"][name]
+            }
+            slug = "pallets/click" if name == "click" else "pallets/jinja"
+            for pr in prs:
+                shas = list(dict.fromkeys(pr["commits"]))
+                statuses = [
+                    ci_inventory["commits"][f"{slug}:{sha}"]["ci"]["status"]
+                    for sha in shas
+                ]
+                if "unavailable" not in statuses:
+                    continue
+                for sha, status in zip(shas, statuses, strict=True):
+                    if status != "failure":
+                        continue
+                    choice = selected_by_head.setdefault(
+                        sha, {"head": sha, "pr_numbers": [], "reasons": []}
+                    )
+                    choice["pr_numbers"] = sorted(
+                        set(choice.get("pr_numbers", [])) | {pr["pr"]}, key=int
+                    )
+                    choice["reasons"] = sorted(
+                        set(choice.get("reasons", [])) | {"ci_failure"}
+                    )
+            selected = list(selected_by_head.values())
         else:
             rng = random.Random(20261122)
             by_pr: dict[str, list[str]] = {}
@@ -61,6 +124,11 @@ def _rows(
                         first, {"head": first, "pr_numbers": [], "reasons": []}
                     )["pr_numbers"].append(pr_number)
                     chosen[first]["reasons"].append("fallback_first_commit_for_pr")
+                    fail_heads.update(
+                        sha
+                        for sha, status in zip(shas, statuses, strict=True)
+                        if status == "failure"
+                    )
                     continue
                 for sha, status in zip(shas, statuses, strict=True):
                     if status == "failure":
@@ -143,6 +211,8 @@ def main() -> int:
     )
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--attrs-newest-prs", type=int, default=90)
+    parser.add_argument("--only-repos", nargs="+", choices=("click", "jinja", "attrs"))
+    parser.add_argument("--max-new-per-repo", type=int)
     parser.add_argument("--pair-timeout-s", type=int, default=300)
     parser.add_argument("--batch-timeout-s", type=int, default=1800)
     parser.add_argument("--python", default="python3.13")
@@ -166,17 +236,17 @@ def main() -> int:
             for line in pair_file.read_text(encoding="utf-8").splitlines()
             if line
         ]
-    terminal = {
-        "completed",
-        "git_objects_missing",
-        "env_incompatible",
-        "head_source_invalid",
-        "base_source_invalid",
-        "test_collection_error",
-        "timeout",
+    # A pytest interruption/error is a completed attempt but never a negative
+    # label. Do not retry these automatically; only batch-deadline rows resume.
+    finished = {
+        row["head"] for row in prior if _is_terminal_status(row.get("status", ""))
     }
-    finished = {row["head"] for row in prior if row.get("status") in terminal}
-    pending = [row for row in rows if row["head"] not in finished]
+    pending = _select_pending_rows(
+        rows,
+        finished,
+        include_repos=set(args.only_repos) if args.only_repos else None,
+        max_new_per_repo=args.max_new_per_repo,
+    )
     python = Path(shutil.which(args.python) or args.python).resolve()
     if not python.is_file():
         parser.error(f"Python interpreter not found: {args.python}")
@@ -220,12 +290,20 @@ def main() -> int:
         "planned_unique_candidates": len(rows),
         "terminal_unique_heads": len(
             finished
-            | {row["head"] for row in batch_rows if row.get("status") in terminal}
+            | {
+                row["head"]
+                for row in batch_rows
+                if _is_terminal_status(row.get("status", ""))
+            }
         ),
         "pending_unique_heads": sum(
             row["head"] not in finished
             and row["head"]
-            not in {x["head"] for x in batch_rows if x.get("status") in terminal}
+            not in {
+                x["head"]
+                for x in batch_rows
+                if _is_terminal_status(x.get("status", ""))
+            }
             for row in rows
         ),
         "statuses": dict(status_counts),
