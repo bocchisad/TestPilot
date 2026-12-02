@@ -1,0 +1,130 @@
+{
+  "actual_wall_seconds": 0.0,
+  "attempt_count": 0,
+  "capture_status": "complete",
+  "cases": [],
+  "cohort": "fresh_ci",
+  "cohorts": {
+    "fresh_ci": {
+      "actual_wall_seconds": 0.0,
+      "attempt_count": 0,
+      "completed_pairs": 0,
+      "confirmed_unique_changes": 0,
+      "environment_incompatible": {
+        "denominator": 0,
+        "fraction": null,
+        "numerator": 0
+      },
+      "excluded_reasons": {},
+      "leads": 0,
+      "old_heads": 0,
+      "open_run_ids": [],
+      "outside_changed_tests": {
+        "denominator": 0,
+        "fraction": null,
+        "numerator": 0
+      },
+      "raw_positive_pairs": 0,
+      "ready_pairs": 0,
+      "replay_status_counts": {},
+      "runs": 0,
+      "source_sha256": "ff30839419a8ca7bb8df6617e637b38404c523db6d00f5640dde356caad56887",
+      "started_pairs": 0,
+      "unique_heads": 0,
+      "window_utc": {
+        "captured_at_utc": "2026-12-02T21:06:24Z",
+        "segments": [
+          {
+            "since": "2026-12-01T20:45:34Z",
+            "until": "2026-12-02T12:48:04Z"
+          },
+          {
+            "since": "2026-12-02T12:48:04Z",
+            "until": "2026-12-02T21:06:16Z"
+          }
+        ],
+        "since": "2026-12-02T12:48:04Z",
+        "until": "2026-12-02T21:06:16Z"
+      }
+    }
+  },
+  "completed_pairs": 0,
+  "confirmed_groups": [],
+  "confirmed_positive_ids": [],
+  "confirmed_unique_changes": 0,
+  "confirmed_unique_positive_ids": 0,
+  "counts": {
+    "already_in_w7_inventory": 0,
+    "ci_evidence_unknown": 0,
+    "eligible_test_step": 0,
+    "heads": 0,
+    "input_runs": 0,
+    "new_heads": 0,
+    "observed_attempts": 0,
+    "other_job_or_step": 0,
+    "replay_ready": 0
+  },
+  "deferred_by_design": 0,
+  "environment_incompatible": {
+    "denominator": 0,
+    "fraction": null,
+    "numerator": 0
+  },
+  "excluded_reasons": {},
+  "needs_git": 0,
+  "open_run_ids": [],
+  "outside_changed_tests": {
+    "denominator": 0,
+    "fraction": null,
+    "numerator": 0
+  },
+  "pending_review": 0,
+  "queue": {
+    "deferred_heads": [],
+    "needs_git_heads": [],
+    "pending_selected_heads": []
+  },
+  "raw_positive_ids": 0,
+  "raw_positive_pairs": 0,
+  "remaining_forecast": {
+    "n_pending": 0,
+    "status": "none"
+  },
+  "replay_status_counts": {},
+  "replay_summary_sha256": "4a49d766d7b59356901654d1fdcf23b3472e242f389bb53410730b6dfd5606d8",
+  "repo": "pallets/jinja",
+  "request_errors": [],
+  "schema_version": 1,
+  "selected_pairs": 0,
+  "snapshot_counts": {
+    "completed_runs": 0,
+    "failure_runs": 0,
+    "observed_runs": 0,
+    "open_runs": 0,
+    "push_main_runs": 0,
+    "requests": 3
+  },
+  "source_sha256": "ff30839419a8ca7bb8df6617e637b38404c523db6d00f5640dde356caad56887",
+  "started_pairs": 0,
+  "status": "no_eligible_candidates",
+  "timing": {
+    "n": 0,
+    "p50_seconds": null,
+    "p90_nearest_rank_seconds": null
+  },
+  "window": {
+    "captured_at_utc": "2026-12-02T21:06:24Z",
+    "segments": [
+      {
+        "since": "2026-12-01T20:45:34Z",
+        "until": "2026-12-02T12:48:04Z"
+      },
+      {
+        "since": "2026-12-02T12:48:04Z",
+        "until": "2026-12-02T21:06:16Z"
+      }
+    ],
+    "since": "2026-12-02T12:48:04Z",
+    "until": "2026-12-02T21:06:16Z"
+  }
+}

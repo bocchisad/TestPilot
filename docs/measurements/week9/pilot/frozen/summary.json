@@ -1,0 +1,115 @@
+{
+  "actual_wall_seconds": 0.0,
+  "attempt_count": 0,
+  "capture_status": "complete",
+  "cases": [],
+  "cohort": "planning_backfill",
+  "cohorts": {
+    "planning_backfill": {
+      "actual_wall_seconds": 0.0,
+      "attempt_count": 0,
+      "completed_pairs": 0,
+      "confirmed_unique_changes": 0,
+      "environment_incompatible": {
+        "denominator": 0,
+        "fraction": null,
+        "numerator": 0
+      },
+      "excluded_reasons": {
+        "already_in_w7_inventory": 30,
+        "ci_evidence_unknown": 3,
+        "excluded_spam": 1,
+        "other_job_or_step": 13,
+        "unverified_pr": 1
+      },
+      "leads": 2,
+      "old_heads": 30,
+      "open_run_ids": [],
+      "outside_changed_tests": {
+        "denominator": 0,
+        "fraction": null,
+        "numerator": 0
+      },
+      "raw_positive_pairs": 0,
+      "ready_pairs": 0,
+      "replay_status_counts": {},
+      "runs": 49,
+      "source_sha256": "a4d538b2b5c70a1542dde3f0792f4c3cf743e193567694891d5280e2dc0a89d3",
+      "started_pairs": 0,
+      "unique_heads": 48,
+      "window_utc": {
+        "captured_at_utc": "2026-12-01T20:45:34+00:00",
+        "since": null,
+        "until": null
+      }
+    }
+  },
+  "completed_pairs": 0,
+  "confirmed_groups": [],
+  "confirmed_positive_ids": [],
+  "confirmed_unique_changes": 0,
+  "confirmed_unique_positive_ids": 0,
+  "counts": {
+    "already_in_w7_inventory": 30,
+    "ci_evidence_unknown": 3,
+    "eligible_test_step": 2,
+    "heads": 48,
+    "input_runs": 49,
+    "new_heads": 18,
+    "observed_attempts": 49,
+    "other_job_or_step": 13,
+    "replay_ready": 0
+  },
+  "deferred_by_design": 0,
+  "environment_incompatible": {
+    "denominator": 0,
+    "fraction": null,
+    "numerator": 0
+  },
+  "excluded_reasons": {
+    "already_in_w7_inventory": 30,
+    "ci_evidence_unknown": 3,
+    "excluded_spam": 1,
+    "other_job_or_step": 13,
+    "unverified_pr": 1
+  },
+  "needs_git": 0,
+  "open_run_ids": [],
+  "outside_changed_tests": {
+    "denominator": 0,
+    "fraction": null,
+    "numerator": 0
+  },
+  "pending_review": 0,
+  "queue": {
+    "deferred_heads": [],
+    "needs_git_heads": [],
+    "pending_selected_heads": []
+  },
+  "raw_positive_ids": 0,
+  "raw_positive_pairs": 0,
+  "remaining_forecast": {
+    "n_pending": 0,
+    "status": "none"
+  },
+  "replay_status_counts": {},
+  "replay_summary_sha256": "4a49d766d7b59356901654d1fdcf23b3472e242f389bb53410730b6dfd5606d8",
+  "repo": "pallets/jinja",
+  "request_errors": [],
+  "schema_version": 1,
+  "selected_pairs": 0,
+  "snapshot_counts": {},
+  "source_sha256": "a4d538b2b5c70a1542dde3f0792f4c3cf743e193567694891d5280e2dc0a89d3",
+  "started_pairs": 0,
+  "status": "no_eligible_candidates",
+  "timing": {
+    "n": 0,
+    "p50_seconds": null,
+    "p90_nearest_rank_seconds": null
+  },
+  "window": {
+    "captured_at_utc": "2026-12-01T20:45:34+00:00",
+    "since": null,
+    "until": null
+  }
+}

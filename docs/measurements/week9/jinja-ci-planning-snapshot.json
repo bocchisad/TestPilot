@@ -1,0 +1,2143 @@
+{
+  "captured_at_utc": "2026-12-01T20:45:34+00:00",
+  "repo": "pallets/jinja",
+  "workflow_id": 1367522,
+  "upstream_main": "5ef70112a1ff19c05324ff889dd30405b1002044",
+  "prior_inventory_main": "5ef70112a1ff19c05324ff889dd30405b1002044",
+  "prior_inventory_sha256": "d8b2b7f9281c7a4417574ad9a46eee1b27850a43d3745ce53a125a5f8a63b99c",
+  "prior_heads_file": "jinja-w7-inventory-shas.txt",
+  "prior_heads_sha256": "133368d67d8bafefbd3bbeca0544e999e89275dc3e332098569d960214e13d1a",
+  "query": "repos/pallets/jinja/actions/workflows/1367522/runs?event=pull_request&status=failure&per_page=100",
+  "push_query": "repos/pallets/jinja/actions/workflows/1367522/runs?event=push&branch=main&per_page=1",
+  "visible_main_push_runs": 0,
+  "jobs_query": "repos/pallets/jinja/actions/runs/{id}/attempts/{run_attempt}/jobs?per_page=100",
+  "runs": [
+    {
+      "id": 33993546490,
+      "run_attempt": 1,
+      "created_at": "2026-09-05T21:36:42Z",
+      "head_sha": "3db9eb9b9869ec8897425e05a3ba46fcb64a4749",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/33993546490"
+    },
+    {
+      "id": 33993370793,
+      "run_attempt": 1,
+      "created_at": "2026-09-05T21:33:04Z",
+      "head_sha": "2d5b9356f2b69e4d1786cb02036cfd812e538a25",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/33993370793"
+    },
+    {
+      "id": 33924620114,
+      "run_attempt": 1,
+      "created_at": "2026-09-04T22:13:56Z",
+      "head_sha": "804ed4537e8cf38d9a81933680435054d412b888",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/33924620114",
+      "jobs": [
+        {
+          "id": 101190307618,
+          "name": "typing",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run uv run --locked tox run -e typing"
+          ]
+        },
+        {
+          "id": 101190307800,
+          "name": "PyPy",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 101190307820,
+          "name": "Mac",
+          "labels": [
+            "macos-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 101190307826,
+          "name": "3.12",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 101190307830,
+          "name": "3.11",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 101190307868,
+          "name": "3.10",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 101190307885,
+          "name": "3.13",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 101190307945,
+          "name": "Windows",
+          "labels": [
+            "windows-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "id": 33433936149,
+      "run_attempt": 1,
+      "created_at": "2026-08-31T20:03:35Z",
+      "head_sha": "fd2b23bcb60b53f8a5cd3e543dcdbeaff0d98601",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/33433936149"
+    },
+    {
+      "id": 33426271547,
+      "run_attempt": 1,
+      "created_at": "2026-08-31T18:39:56Z",
+      "head_sha": "a8db1e620a8ca227283219b2385ce8d314b135a4",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/33426271547"
+    },
+    {
+      "id": 33423637833,
+      "run_attempt": 1,
+      "created_at": "2026-08-31T18:11:29Z",
+      "head_sha": "c1552d03eec2a3e1b08019854cde75e92deb890e",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/33423637833",
+      "jobs": [
+        {
+          "id": 99591813719,
+          "name": "typing",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 99591814035,
+          "name": "3.12",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run uv run --locked tox run -e py3.12"
+          ]
+        },
+        {
+          "id": 99591814057,
+          "name": "Mac",
+          "labels": [
+            "macos-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run uv run --locked tox run -e py3.13"
+          ]
+        },
+        {
+          "id": 99591814096,
+          "name": "Windows",
+          "labels": [
+            "windows-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run uv run --locked tox run -e py3.13"
+          ]
+        },
+        {
+          "id": 99591814209,
+          "name": "PyPy",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run uv run --locked tox run -e pypy3.11"
+          ]
+        },
+        {
+          "id": 99591814210,
+          "name": "3.11",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run uv run --locked tox run -e py3.11"
+          ]
+        },
+        {
+          "id": 99591814263,
+          "name": "3.13",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run uv run --locked tox run -e py3.13"
+          ]
+        },
+        {
+          "id": 99591814290,
+          "name": "3.10",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run uv run --locked tox run -e py3.10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 32723292065,
+      "run_attempt": 1,
+      "created_at": "2026-08-24T11:43:13Z",
+      "head_sha": "60cbe96bb09cd3a512b6efb0cdbf8651df0a6652",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/32723292065"
+    },
+    {
+      "id": 32722850093,
+      "run_attempt": 1,
+      "created_at": "2026-08-24T11:38:01Z",
+      "head_sha": "57f5fb3b0825a3f0507183020efaec2d04ad4aee",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/32722850093"
+    },
+    {
+      "id": 32722724027,
+      "run_attempt": 1,
+      "created_at": "2026-08-24T11:36:33Z",
+      "head_sha": "fba16e31038309abe6997ba93daeec01a5e2a738",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/32722724027"
+    },
+    {
+      "id": 32722669656,
+      "run_attempt": 1,
+      "created_at": "2026-08-24T11:35:56Z",
+      "head_sha": "b7aaaa4baea828bc353a4fc9a08d8f6d75744a74",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/32722669656"
+    },
+    {
+      "id": 32722085712,
+      "run_attempt": 1,
+      "created_at": "2026-08-24T11:29:06Z",
+      "head_sha": "8055700d5273351b18cb3567e7173a7809794cda",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/32722085712"
+    },
+    {
+      "id": 32722017307,
+      "run_attempt": 1,
+      "created_at": "2026-08-24T11:28:15Z",
+      "head_sha": "e80befd76eccaa0e50bf97efc2f83ae2130955b5",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/32722017307"
+    },
+    {
+      "id": 32680541073,
+      "run_attempt": 1,
+      "created_at": "2026-08-24T01:40:26Z",
+      "head_sha": "3dc80efcb9b45ec057a8c755a8dbc4eb73752d54",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/32680541073"
+    },
+    {
+      "id": 27934105498,
+      "run_attempt": 1,
+      "created_at": "2026-06-22T06:31:40Z",
+      "head_sha": "5932ab0222b701614c0efe095a5e564a4f2d900c",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/27934105498",
+      "jobs": [
+        {
+          "id": 82651872268,
+          "name": "typing",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run uv run --locked tox run -e typing"
+          ]
+        },
+        {
+          "id": 82651872322,
+          "name": "3.11",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run uv run --locked tox run -e py3.11"
+          ]
+        },
+        {
+          "id": 82651872348,
+          "name": "Windows",
+          "labels": [
+            "windows-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run uv run --locked tox run -e py3.13"
+          ]
+        },
+        {
+          "id": 82651872372,
+          "name": "PyPy",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run uv run --locked tox run -e pypy3.11"
+          ]
+        },
+        {
+          "id": 82651872390,
+          "name": "3.10",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run uv run --locked tox run -e py3.10"
+          ]
+        },
+        {
+          "id": 82651872402,
+          "name": "3.12",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run uv run --locked tox run -e py3.12"
+          ]
+        },
+        {
+          "id": 82651872505,
+          "name": "3.13",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run uv run --locked tox run -e py3.13"
+          ]
+        },
+        {
+          "id": 82651872564,
+          "name": "Mac",
+          "labels": [
+            "macos-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run uv run --locked tox run -e py3.13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 27648328713,
+      "run_attempt": 1,
+      "created_at": "2026-06-16T21:09:23Z",
+      "head_sha": "adb14260df3f39bc6124d6f57b900f8565f6a25e",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/27648328713"
+    },
+    {
+      "id": 27648278786,
+      "run_attempt": 1,
+      "created_at": "2026-06-16T21:08:27Z",
+      "head_sha": "d8b0b8863f0453e723c452c6489b9ce416c35a5f",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/27648278786"
+    },
+    {
+      "id": 27339646104,
+      "run_attempt": 1,
+      "created_at": "2026-06-11T10:10:50Z",
+      "head_sha": "1a563d1d0d500233ef967093825e7e0e87840c61",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/27339646104",
+      "jobs": [
+        {
+          "id": 80772830248,
+          "name": "typing",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 80772830262,
+          "name": "3.11",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 80772830308,
+          "name": "3.12",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 80772830311,
+          "name": "Windows",
+          "labels": [
+            "windows-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 80772830355,
+          "name": "3.13",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 80772830396,
+          "name": "3.10",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 80772830404,
+          "name": "PyPy",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run uv run --locked tox run -e pypy3.11"
+          ]
+        },
+        {
+          "id": 80772830474,
+          "name": "Mac",
+          "labels": [
+            "macos-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "id": 27074945381,
+      "run_attempt": 1,
+      "created_at": "2026-06-06T21:55:17Z",
+      "head_sha": "a15b318bea0951d1b47758c222c81e69e134a261",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/27074945381",
+      "jobs": [
+        {
+          "id": 79910608446,
+          "name": "typing",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 79910608452,
+          "name": "3.12",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 79910608454,
+          "name": "Mac",
+          "labels": [
+            "macos-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 79910608455,
+          "name": "3.10",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 79910608456,
+          "name": "3.13",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 79910608462,
+          "name": "Windows",
+          "labels": [
+            "windows-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 79910608464,
+          "name": "3.11",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 79910608470,
+          "name": "PyPy",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": [
+            "Run uv run --locked tox run -e pypy3.11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 27060603318,
+      "run_attempt": 1,
+      "created_at": "2026-06-06T11:06:11Z",
+      "head_sha": "e1e14e0cce0f77d8907c36c42892ba4c3241ffbe",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/27060603318"
+    },
+    {
+      "id": 27060428056,
+      "run_attempt": 1,
+      "created_at": "2026-06-06T10:57:50Z",
+      "head_sha": "bbe3b8441a1c98f551d5b631d6889a34f6f44cd3",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/27060428056"
+    },
+    {
+      "id": 27060413350,
+      "run_attempt": 1,
+      "created_at": "2026-06-06T10:57:07Z",
+      "head_sha": "86dd7d372f0d189952f5a50fec8dad0a9b633550",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/27060413350"
+    },
+    {
+      "id": 26805315248,
+      "run_attempt": 1,
+      "created_at": "2026-06-02T07:31:58Z",
+      "head_sha": "bf7b0e8ba77d74790cc287db4992d8303e68ad6f",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/26805315248"
+    },
+    {
+      "id": 26805278607,
+      "run_attempt": 1,
+      "created_at": "2026-06-02T07:31:11Z",
+      "head_sha": "a1d04fc7513fe59acba24aa4da53ac7be93c1bbf",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/26805278607"
+    },
+    {
+      "id": 26505254555,
+      "run_attempt": 1,
+      "created_at": "2026-05-27T10:18:30Z",
+      "head_sha": "17fc37fa2b33420dac1035040c6ea90a1a3cf943",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/26505254555"
+    },
+    {
+      "id": 26505218568,
+      "run_attempt": 1,
+      "created_at": "2026-05-27T10:17:40Z",
+      "head_sha": "f2d6fc304f1f391dc249200546afdf5493d69928",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/26505218568"
+    },
+    {
+      "id": 26053682285,
+      "run_attempt": 1,
+      "created_at": "2026-05-18T18:51:04Z",
+      "head_sha": "ee4fcf5196ec6ff10ddc6c9b683743600d184d88",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/26053682285",
+      "jobs": [
+        {
+          "id": 76596349790,
+          "name": "Mac",
+          "labels": [
+            "macos-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 76596349793,
+          "name": "3.13",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 76596349807,
+          "name": "3.11",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 76596349810,
+          "name": "3.10",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 76596349820,
+          "name": "Windows",
+          "labels": [
+            "windows-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 76596349856,
+          "name": "3.12",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 76596349940,
+          "name": "typing",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 76596350253,
+          "name": "PyPy",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "id": 26042569447,
+      "run_attempt": 1,
+      "created_at": "2026-05-18T15:16:42Z",
+      "head_sha": "7c491dfcb1448b102598f0e3e8e0468de6077cc6",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/26042569447",
+      "jobs": [
+        {
+          "id": 76557940664,
+          "name": "typing",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 76557940827,
+          "name": "3.11",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 76557940828,
+          "name": "3.13",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 76557940829,
+          "name": "3.10",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 76557940884,
+          "name": "PyPy",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 76557940886,
+          "name": "Mac",
+          "labels": [
+            "macos-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 76557940919,
+          "name": "Windows",
+          "labels": [
+            "windows-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 76557941028,
+          "name": "3.12",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "id": 25999307603,
+      "run_attempt": 1,
+      "created_at": "2026-05-17T18:36:36Z",
+      "head_sha": "1333f8b73065b67f709ae656c1541d200972c682",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/25999307603"
+    },
+    {
+      "id": 25999288917,
+      "run_attempt": 1,
+      "created_at": "2026-05-17T18:35:52Z",
+      "head_sha": "48a133f636c8976b6621411f3fa4c74d7c56b581",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/25999288917"
+    },
+    {
+      "id": 25735154008,
+      "run_attempt": 1,
+      "created_at": "2026-05-12T12:43:07Z",
+      "head_sha": "cbacacf020af9d34ad2a22be5d3e3d775e95b625",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/25735154008"
+    },
+    {
+      "id": 25735116054,
+      "run_attempt": 1,
+      "created_at": "2026-05-12T12:42:22Z",
+      "head_sha": "23cf1ceacec1566850dc6a716461d4c47cae5b4c",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/25735116054"
+    },
+    {
+      "id": 25450863050,
+      "run_attempt": 1,
+      "created_at": "2026-05-06T17:31:07Z",
+      "head_sha": "63a9852a0d33f6b3bffd0a9832b8cded603458fc",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/25450863050"
+    },
+    {
+      "id": 25449726828,
+      "run_attempt": 1,
+      "created_at": "2026-05-06T17:07:11Z",
+      "head_sha": "9f0fdfc417eb29628c2c8fc0f73634faef3efb73",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/25449726828",
+      "jobs": [
+        {
+          "id": 74663355913,
+          "name": "typing",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 74663356015,
+          "name": "Windows",
+          "labels": [
+            "windows-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74663356029,
+          "name": "PyPy",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74663356034,
+          "name": "3.9",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74663356036,
+          "name": "3.12",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74663356049,
+          "name": "3.10",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74663356070,
+          "name": "3.13",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74663356078,
+          "name": "3.7",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74663356085,
+          "name": "3.11",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74663356121,
+          "name": "Mac",
+          "labels": [
+            "macos-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74663356223,
+          "name": "3.8",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "id": 25448336031,
+      "run_attempt": 1,
+      "created_at": "2026-05-06T16:38:36Z",
+      "head_sha": "70be279bf5908cc2c3efdaadc8fa4123c56fa771",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/25448336031",
+      "jobs": [
+        {
+          "id": 74658475033,
+          "name": "typing",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74658475164,
+          "name": "3.13",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74658475174,
+          "name": "3.9",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74658475184,
+          "name": "Mac",
+          "labels": [
+            "macos-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74658475197,
+          "name": "3.11",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74658475200,
+          "name": "3.7",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74658475205,
+          "name": "Windows",
+          "labels": [
+            "windows-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74658475216,
+          "name": "3.12",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74658475217,
+          "name": "3.8",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74658475225,
+          "name": "3.10",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74658475250,
+          "name": "PyPy",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "id": 25407467122,
+      "run_attempt": 1,
+      "created_at": "2026-05-05T23:14:52Z",
+      "head_sha": "252f05d62dddd92bd880269579b1145eb6788de6",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/25407467122",
+      "jobs": [
+        {
+          "id": 74521602262,
+          "name": "typing",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74521602271,
+          "name": "3.8",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74521602276,
+          "name": "3.9",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74521602280,
+          "name": "3.10",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74521602283,
+          "name": "Mac",
+          "labels": [
+            "macos-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74521602292,
+          "name": "PyPy",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74521602293,
+          "name": "3.13",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74521602294,
+          "name": "3.12",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74521602296,
+          "name": "3.7",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74521602307,
+          "name": "Windows",
+          "labels": [
+            "windows-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 74521602311,
+          "name": "3.11",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "id": 24370270119,
+      "run_attempt": 2,
+      "created_at": "2026-04-13T22:31:26Z",
+      "head_sha": "a35473d76bef6f7af3706da25acfe42052bea537",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/24370270119"
+    },
+    {
+      "id": 23937234386,
+      "run_attempt": 1,
+      "created_at": "2026-04-03T06:52:36Z",
+      "head_sha": "84cd3a7cd5182ec88355dc5e1410a909e2dcaa4d",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/23937234386"
+    },
+    {
+      "id": 23937217095,
+      "run_attempt": 1,
+      "created_at": "2026-04-03T06:51:53Z",
+      "head_sha": "38df06c8a40f7dde4b855f8c1ee05eafb2e72309",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/23937217095"
+    },
+    {
+      "id": 23409652714,
+      "run_attempt": 1,
+      "created_at": "2026-03-22T18:31:44Z",
+      "head_sha": "b53b290d73f653e2c88865ad87ccc54d8b9ff4d0",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/23409652714",
+      "jobs": [
+        {
+          "id": 68094534606,
+          "name": "typing",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 68094534627,
+          "name": "3.11",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 68094534632,
+          "name": "Mac",
+          "labels": [
+            "macos-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 68094534633,
+          "name": "3.12",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 68094534635,
+          "name": "3.10",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 68094534641,
+          "name": "3.13",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 68094534646,
+          "name": "Windows",
+          "labels": [
+            "windows-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 68094534647,
+          "name": "PyPy",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "id": 23397395867,
+      "run_attempt": 1,
+      "created_at": "2026-03-22T06:29:58Z",
+      "head_sha": "28133a3ce06d6977709bf85915e50387409e94d4",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/23397395867",
+      "jobs": [
+        {
+          "id": 68062926055,
+          "name": "typing",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 68062926058,
+          "name": "3.10",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 68062926059,
+          "name": "3.13",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 68062926063,
+          "name": "Mac",
+          "labels": [
+            "macos-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 68062926070,
+          "name": "3.12",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 68062926072,
+          "name": "PyPy",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 68062926074,
+          "name": "3.11",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 68062926084,
+          "name": "Windows",
+          "labels": [
+            "windows-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "id": 23397385523,
+      "run_attempt": 1,
+      "created_at": "2026-03-22T06:29:15Z",
+      "head_sha": "ea4f9986740596b18b5dc1ffe5e54ebcdb5de9be",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/23397385523",
+      "jobs": [
+        {
+          "id": 68062899974,
+          "name": "typing",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 68062899976,
+          "name": "3.11",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 68062899978,
+          "name": "PyPy",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 68062899980,
+          "name": "Windows",
+          "labels": [
+            "windows-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 68062899983,
+          "name": "3.12",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 68062899984,
+          "name": "Mac",
+          "labels": [
+            "macos-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 68062899985,
+          "name": "3.10",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 68062899992,
+          "name": "3.13",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "id": 22408457304,
+      "run_attempt": 1,
+      "created_at": "2026-02-25T17:35:45Z",
+      "head_sha": "514f358e3835a8b3345aa6e182a30e1cae276656",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/22408457304",
+      "jobs": [
+        {
+          "id": 64874974371,
+          "name": "typing",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64874974405,
+          "name": "3.10",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64874974416,
+          "name": "Mac",
+          "labels": [
+            "macos-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64874974417,
+          "name": "3.12",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64874974418,
+          "name": "Windows",
+          "labels": [
+            "windows-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64874974427,
+          "name": "3.9",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64874974435,
+          "name": "PyPy",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64874974437,
+          "name": "3.8",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64874974451,
+          "name": "3.13",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64874974453,
+          "name": "3.11",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64874974454,
+          "name": "3.7",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "id": 22408153036,
+      "run_attempt": 1,
+      "created_at": "2026-02-25T17:26:54Z",
+      "head_sha": "d30d25e7ac1efb497c5ab98cb6e6a8aa53bfac21",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/22408153036",
+      "jobs": [
+        {
+          "id": 64873850397,
+          "name": "Mac",
+          "labels": [
+            "macos-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64873850403,
+          "name": "3.11",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64873850414,
+          "name": "typing",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64873850422,
+          "name": "3.12",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64873850427,
+          "name": "Windows",
+          "labels": [
+            "windows-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64873850435,
+          "name": "3.13",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64873850472,
+          "name": "3.10",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64873850501,
+          "name": "3.8",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64873850504,
+          "name": "3.7",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 64873850523,
+          "name": "3.9",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64873850552,
+          "name": "PyPy",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "id": 22399545401,
+      "run_attempt": 1,
+      "created_at": "2026-02-25T13:44:59Z",
+      "head_sha": "c9d2d81c9890b3b28a0470e7fdc8b7f4e7ad5dd9",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/22399545401",
+      "jobs": [
+        {
+          "id": 64842030614,
+          "name": "typing",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 64842030630,
+          "name": "3.11",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64842030641,
+          "name": "3.10",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64842030655,
+          "name": "Mac",
+          "labels": [
+            "macos-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64842030658,
+          "name": "3.9",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64842030662,
+          "name": "3.7",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 64842030663,
+          "name": "3.8",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64842030664,
+          "name": "3.12",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64842030682,
+          "name": "3.13",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64842030683,
+          "name": "Windows",
+          "labels": [
+            "windows-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64842030716,
+          "name": "PyPy",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "id": 22399507067,
+      "run_attempt": 1,
+      "created_at": "2026-02-25T13:43:56Z",
+      "head_sha": "c9d2d81c9890b3b28a0470e7fdc8b7f4e7ad5dd9",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/22399507067",
+      "jobs": [
+        {
+          "id": 64841894192,
+          "name": "PyPy",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64841894194,
+          "name": "3.9",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64841894196,
+          "name": "3.12",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64841894206,
+          "name": "3.7",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 64841894207,
+          "name": "Windows",
+          "labels": [
+            "windows-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64841894214,
+          "name": "Mac",
+          "labels": [
+            "macos-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64841894221,
+          "name": "3.8",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64841894224,
+          "name": "typing",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 64841894230,
+          "name": "3.13",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64841894244,
+          "name": "3.11",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64841894260,
+          "name": "3.10",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "id": 22399021211,
+      "run_attempt": 1,
+      "created_at": "2026-02-25T13:30:27Z",
+      "head_sha": "829dfdaea89ed7cc25cf72b5eae4ffa9b8865194",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/22399021211",
+      "jobs": [
+        {
+          "id": 64840139738,
+          "name": "typing",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 64840139862,
+          "name": "3.8",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 64840139865,
+          "name": "3.13",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64840139875,
+          "name": "3.10",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64840139905,
+          "name": "PyPy",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64840139908,
+          "name": "Mac",
+          "labels": [
+            "macos-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64840139926,
+          "name": "3.11",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64840139934,
+          "name": "3.7",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 64840139947,
+          "name": "Windows",
+          "labels": [
+            "windows-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64840139963,
+          "name": "3.12",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 64840139974,
+          "name": "3.9",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        }
+      ]
+    },
+    {
+      "id": 21895897063,
+      "run_attempt": 1,
+      "created_at": "2026-02-11T07:07:03Z",
+      "head_sha": "0c6b29bb1ad8e81a761e412887d250432b39b434",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/21895897063"
+    },
+    {
+      "id": 21895878623,
+      "run_attempt": 1,
+      "created_at": "2026-02-11T07:06:14Z",
+      "head_sha": "11192917c274ddd46cafca4e7763368d1a60ff1e",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/21895878623"
+    },
+    {
+      "id": 21838314167,
+      "run_attempt": 1,
+      "created_at": "2026-02-09T19:52:21Z",
+      "head_sha": "5804fb47494e4cf72979bf83db264b15fc371f79",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "html_url": "https://github.com/pallets/jinja/actions/runs/21838314167",
+      "jobs": [
+        {
+          "id": 63015393169,
+          "name": "typing",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 63015393204,
+          "name": "3.13",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 63015393206,
+          "name": "Mac",
+          "labels": [
+            "macos-latest"
+          ],
+          "conclusion": "failure",
+          "failed_steps": []
+        },
+        {
+          "id": 63015393215,
+          "name": "3.10",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 63015393216,
+          "name": "3.11",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 63015393221,
+          "name": "Windows",
+          "labels": [
+            "windows-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 63015393230,
+          "name": "PyPy",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        },
+        {
+          "id": 63015393234,
+          "name": "3.12",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "conclusion": "success",
+          "failed_steps": []
+        }
+      ]
+    }
+  ],
+  "provenance_probes": {
+    "5932ab0222b701614c0efe095a5e564a4f2d900c": {
+      "query": "pulls/2196",
+      "pull": {
+        "number": 2196,
+        "title": "AI spam",
+        "state": "closed",
+        "html_url": "https://github.com/pallets/jinja/pull/2196",
+        "head_sha": "5932ab0222b701614c0efe095a5e564a4f2d900c",
+        "base_sha": "5ef70112a1ff19c05324ff889dd30405b1002044"
+      }
+    },
+    "c1552d03eec2a3e1b08019854cde75e92deb890e": {
+      "commit_pr_query": "commits/c1552d03eec2a3e1b08019854cde75e92deb890e/pulls",
+      "commit_pull_numbers": [],
+      "branch_query": "pulls?state=all&head=sanyamk23%3Afix%2Flrucache-python-3.14",
+      "branch_matches": [
+        {
+          "number": 2255,
+          "title": "[rejected AI] LRUCache TypeError on Python 3.14 with unhashable keys",
+          "state": "closed",
+          "html_url": "https://github.com/pallets/jinja/pull/2255",
+          "head_sha": "25a4fa8cda83c9beb3d096176d0830eed72ad198",
+          "base_sha": "5ef70112a1ff19c05324ff889dd30405b1002044"
+        }
+      ]
+    }
+  }
+}

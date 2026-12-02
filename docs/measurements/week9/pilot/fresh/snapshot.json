@@ -1,0 +1,59 @@
+{
+  "capture_status": "complete",
+  "captured_at_utc": "2026-12-02T21:06:24Z",
+  "cohort": "fresh_ci",
+  "counts": {
+    "completed_runs": 0,
+    "failure_runs": 0,
+    "observed_runs": 0,
+    "open_runs": 0,
+    "push_main_runs": 0,
+    "requests": 3
+  },
+  "jobs_query": "repos/pallets/jinja/actions/runs/{id}/attempts/{run_attempt}/jobs?per_page=100",
+  "observed_runs": [],
+  "open_run_ids": [],
+  "previous_snapshot_incomplete": false,
+  "prior_heads_file": "jinja-w7-inventory-shas.txt",
+  "prior_heads_sha256": "133368d67d8bafefbd3bbeca0544e999e89275dc3e332098569d960214e13d1a",
+  "prior_inventory_main": "5ef70112a1ff19c05324ff889dd30405b1002044",
+  "provenance_probes": {},
+  "push_query": "repos/pallets/jinja/actions/workflows/1367522/runs?event=push&branch=main&created=2026-12-02T12%3A48%3A04Z..2026-12-02T21%3A06%3A16Z",
+  "query": "repos/pallets/jinja/actions/workflows/1367522/runs?event=pull_request&created=2026-12-02T12%3A48%3A04Z..2026-12-02T21%3A06%3A16Z",
+  "repo": "pallets/jinja",
+  "request_errors": [],
+  "request_log": [
+    {
+      "endpoint": "repos/pallets/jinja/actions/workflows/1367522/runs?event=pull_request&created=2026-12-02T12%3A48%3A04Z..2026-12-02T21%3A06%3A16Z&per_page=100&page=1",
+      "requested_at_utc": "2026-12-02T21:06:24Z",
+      "status": "ok"
+    },
+    {
+      "endpoint": "repos/pallets/jinja/actions/workflows/1367522/runs?event=push&branch=main&created=2026-12-02T12%3A48%3A04Z..2026-12-02T21%3A06%3A16Z&per_page=100&page=1",
+      "requested_at_utc": "2026-12-02T21:06:26Z",
+      "status": "ok"
+    },
+    {
+      "endpoint": "repos/pallets/jinja/commits/main",
+      "requested_at_utc": "2026-12-02T21:06:27Z",
+      "status": "ok"
+    }
+  ],
+  "runs": [],
+  "schema_version": 1,
+  "since": "2026-12-02T12:48:04Z",
+  "until": "2026-12-02T21:06:16Z",
+  "upstream_main": "5ef70112a1ff19c05324ff889dd30405b1002044",
+  "visible_main_push_runs": 0,
+  "window_segments": [
+    {
+      "since": "2026-12-01T20:45:34Z",
+      "until": "2026-12-02T12:48:04Z"
+    },
+    {
+      "since": "2026-12-02T12:48:04Z",
+      "until": "2026-12-02T21:06:16Z"
+    }
+  ],
+  "workflow_id": 1367522
+}
