@@ -612,6 +612,32 @@ def collect_snapshot(
     snapshot["request_errors"] = request_errors
     if request_errors or previous_incomplete:
         snapshot["capture_status"] = "source_incomplete"
+    current_segment = {
+        "since": _format_utc(since_dt),
+        "until": _format_utc(until_dt),
+    }
+    if previous_snapshot:
+        previous_segments = previous_snapshot.get("window_segments")
+        if not isinstance(previous_segments, list):
+            previous_segments = []
+            if previous_snapshot.get("since") and previous_snapshot.get("until"):
+                previous_segments.append(
+                    {
+                        "since": previous_snapshot["since"],
+                        "until": previous_snapshot["until"],
+                    }
+                )
+        window_segments = list(previous_segments)
+        if previous_incomplete:
+            if window_segments:
+                window_segments[-1] = current_segment
+            else:
+                window_segments.append(current_segment)
+        else:
+            window_segments.append(current_segment)
+    else:
+        window_segments = [current_segment]
+    snapshot["window_segments"] = window_segments
     snapshot["counts"] = {
         "observed_runs": len(observed_runs),
         "completed_runs": sum(run.get("status") == "completed" for run in latest_runs),

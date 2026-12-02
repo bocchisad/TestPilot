@@ -1,0 +1,10 @@
+{
+  "completed": 0,
+  "deferred_by_design": 0,
+  "open_run_ids": [],
+  "schema_version": 1,
+  "selected": 0,
+  "started": 0,
+  "status": "no_ready_pairs",
+  "wall_seconds": 0.0
+}

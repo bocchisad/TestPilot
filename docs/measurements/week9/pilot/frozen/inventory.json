@@ -1,0 +1,1020 @@
+{
+  "capture_status": "complete",
+  "cohort": "planning_backfill",
+  "counts": {
+    "already_in_w7_inventory": 30,
+    "ci_evidence_unknown": 3,
+    "eligible_test_step": 2,
+    "heads": 48,
+    "input_runs": 49,
+    "new_heads": 18,
+    "observed_attempts": 49,
+    "other_job_or_step": 13,
+    "replay_ready": 0
+  },
+  "heads": [
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "0c6b29bb1ad8e81a761e412887d250432b39b434",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-02-11T07:07:03Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 21895897063,
+      "run_refs": [
+        {
+          "id": 21895897063,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/21895897063"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "11192917c274ddd46cafca4e7763368d1a60ff1e",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-02-11T07:06:14Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 21895878623,
+      "run_refs": [
+        {
+          "id": 21895878623,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/21895878623"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "1333f8b73065b67f709ae656c1541d200972c682",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-05-17T18:36:36Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 25999307603,
+      "run_refs": [
+        {
+          "id": 25999307603,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/25999307603"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "17fc37fa2b33420dac1035040c6ea90a1a3cf943",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-05-27T10:18:30Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 26505254555,
+      "run_refs": [
+        {
+          "id": 26505254555,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/26505254555"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "other_job_or_step",
+      "head": "1a563d1d0d500233ef967093825e7e0e87840c61",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-06-11T10:10:50Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 27339646104,
+      "run_refs": [
+        {
+          "id": 27339646104,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/27339646104"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "23cf1ceacec1566850dc6a716461d4c47cae5b4c",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-05-12T12:42:22Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 25735116054,
+      "run_refs": [
+        {
+          "id": 25735116054,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/25735116054"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "ci_evidence_unknown",
+      "head": "252f05d62dddd92bd880269579b1145eb6788de6",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-05-05T23:14:52Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 25407467122,
+      "run_refs": [
+        {
+          "id": 25407467122,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/25407467122"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "other_job_or_step",
+      "head": "28133a3ce06d6977709bf85915e50387409e94d4",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-03-22T06:29:58Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 23397395867,
+      "run_refs": [
+        {
+          "id": 23397395867,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/23397395867"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "2d5b9356f2b69e4d1786cb02036cfd812e538a25",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-09-05T21:33:04Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 33993370793,
+      "run_refs": [
+        {
+          "id": 33993370793,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/33993370793"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "38df06c8a40f7dde4b855f8c1ee05eafb2e72309",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-04-03T06:51:53Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 23937217095,
+      "run_refs": [
+        {
+          "id": 23937217095,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/23937217095"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "3db9eb9b9869ec8897425e05a3ba46fcb64a4749",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-09-05T21:36:42Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 33993546490,
+      "run_refs": [
+        {
+          "id": 33993546490,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/33993546490"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "3dc80efcb9b45ec057a8c755a8dbc4eb73752d54",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-08-24T01:40:26Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 32680541073,
+      "run_refs": [
+        {
+          "id": 32680541073,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/32680541073"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "48a133f636c8976b6621411f3fa4c74d7c56b581",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-05-17T18:35:52Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 25999288917,
+      "run_refs": [
+        {
+          "id": 25999288917,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/25999288917"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "other_job_or_step",
+      "head": "514f358e3835a8b3345aa6e182a30e1cae276656",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-02-25T17:35:45Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 22408457304,
+      "run_refs": [
+        {
+          "id": 22408457304,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/22408457304"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "57f5fb3b0825a3f0507183020efaec2d04ad4aee",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-08-24T11:38:01Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 32722850093,
+      "run_refs": [
+        {
+          "id": 32722850093,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/32722850093"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "other_job_or_step",
+      "head": "5804fb47494e4cf72979bf83db264b15fc371f79",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-02-09T19:52:21Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 21838314167,
+      "run_refs": [
+        {
+          "id": 21838314167,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/21838314167"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "eligible_test_step",
+      "head": "5932ab0222b701614c0efe095a5e564a4f2d900c",
+      "head_kind": null,
+      "pr_numbers": [
+        2196
+      ],
+      "provenance_probe": {
+        "pull": {
+          "base_sha": "5ef70112a1ff19c05324ff889dd30405b1002044",
+          "head_sha": "5932ab0222b701614c0efe095a5e564a4f2d900c",
+          "html_url": "https://github.com/pallets/jinja/pull/2196",
+          "number": 2196,
+          "state": "closed",
+          "title": "AI spam"
+        },
+        "query": "pulls/2196"
+      },
+      "provenance_reason": "excluded_spam",
+      "replay_eligible": false,
+      "representative_created_at": "2026-06-22T06:31:40Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 27934105498,
+      "run_refs": [
+        {
+          "id": 27934105498,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/27934105498"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "60cbe96bb09cd3a512b6efb0cdbf8651df0a6652",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-08-24T11:43:13Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 32723292065,
+      "run_refs": [
+        {
+          "id": 32723292065,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/32723292065"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "63a9852a0d33f6b3bffd0a9832b8cded603458fc",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-05-06T17:31:07Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 25450863050,
+      "run_refs": [
+        {
+          "id": 25450863050,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/25450863050"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "ci_evidence_unknown",
+      "head": "70be279bf5908cc2c3efdaadc8fa4123c56fa771",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-05-06T16:38:36Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 25448336031,
+      "run_refs": [
+        {
+          "id": 25448336031,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/25448336031"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "other_job_or_step",
+      "head": "7c491dfcb1448b102598f0e3e8e0468de6077cc6",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-05-18T15:16:42Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 26042569447,
+      "run_refs": [
+        {
+          "id": 26042569447,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/26042569447"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "other_job_or_step",
+      "head": "804ed4537e8cf38d9a81933680435054d412b888",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-09-04T22:13:56Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 33924620114,
+      "run_refs": [
+        {
+          "id": 33924620114,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/33924620114"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "8055700d5273351b18cb3567e7173a7809794cda",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-08-24T11:29:06Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 32722085712,
+      "run_refs": [
+        {
+          "id": 32722085712,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/32722085712"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "other_job_or_step",
+      "head": "829dfdaea89ed7cc25cf72b5eae4ffa9b8865194",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-02-25T13:30:27Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 22399021211,
+      "run_refs": [
+        {
+          "id": 22399021211,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/22399021211"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "84cd3a7cd5182ec88355dc5e1410a909e2dcaa4d",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-04-03T06:52:36Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 23937234386,
+      "run_refs": [
+        {
+          "id": 23937234386,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/23937234386"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "86dd7d372f0d189952f5a50fec8dad0a9b633550",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-06-06T10:57:07Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 27060413350,
+      "run_refs": [
+        {
+          "id": 27060413350,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/27060413350"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "ci_evidence_unknown",
+      "head": "9f0fdfc417eb29628c2c8fc0f73634faef3efb73",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-05-06T17:07:11Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 25449726828,
+      "run_refs": [
+        {
+          "id": 25449726828,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/25449726828"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "other_job_or_step",
+      "head": "a15b318bea0951d1b47758c222c81e69e134a261",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-06-06T21:55:17Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 27074945381,
+      "run_refs": [
+        {
+          "id": 27074945381,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/27074945381"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "a1d04fc7513fe59acba24aa4da53ac7be93c1bbf",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-06-02T07:31:11Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 26805278607,
+      "run_refs": [
+        {
+          "id": 26805278607,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/26805278607"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "a35473d76bef6f7af3706da25acfe42052bea537",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-04-13T22:31:26Z",
+      "representative_run_attempt": 2,
+      "representative_run_id": 24370270119,
+      "run_refs": [
+        {
+          "id": 24370270119,
+          "run_attempt": 2,
+          "url": "https://github.com/pallets/jinja/actions/runs/24370270119"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "a8db1e620a8ca227283219b2385ce8d314b135a4",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-08-31T18:39:56Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 33426271547,
+      "run_refs": [
+        {
+          "id": 33426271547,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/33426271547"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "adb14260df3f39bc6124d6f57b900f8565f6a25e",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-06-16T21:09:23Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 27648328713,
+      "run_refs": [
+        {
+          "id": 27648328713,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/27648328713"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "other_job_or_step",
+      "head": "b53b290d73f653e2c88865ad87ccc54d8b9ff4d0",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-03-22T18:31:44Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 23409652714,
+      "run_refs": [
+        {
+          "id": 23409652714,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/23409652714"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "b7aaaa4baea828bc353a4fc9a08d8f6d75744a74",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-08-24T11:35:56Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 32722669656,
+      "run_refs": [
+        {
+          "id": 32722669656,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/32722669656"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "bbe3b8441a1c98f551d5b631d6889a34f6f44cd3",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-06-06T10:57:50Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 27060428056,
+      "run_refs": [
+        {
+          "id": 27060428056,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/27060428056"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "bf7b0e8ba77d74790cc287db4992d8303e68ad6f",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-06-02T07:31:58Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 26805315248,
+      "run_refs": [
+        {
+          "id": 26805315248,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/26805315248"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "eligible_test_step",
+      "head": "c1552d03eec2a3e1b08019854cde75e92deb890e",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": {
+        "branch_matches": [
+          {
+            "base_sha": "5ef70112a1ff19c05324ff889dd30405b1002044",
+            "head_sha": "25a4fa8cda83c9beb3d096176d0830eed72ad198",
+            "html_url": "https://github.com/pallets/jinja/pull/2255",
+            "number": 2255,
+            "state": "closed",
+            "title": "[rejected AI] LRUCache TypeError on Python 3.14 with unhashable keys"
+          }
+        ],
+        "branch_query": "pulls?state=all&head=sanyamk23%3Afix%2Flrucache-python-3.14",
+        "commit_pr_query": "commits/c1552d03eec2a3e1b08019854cde75e92deb890e/pulls",
+        "commit_pull_numbers": []
+      },
+      "provenance_reason": "unverified_pr",
+      "replay_eligible": false,
+      "representative_created_at": "2026-08-31T18:11:29Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 33423637833,
+      "run_refs": [
+        {
+          "id": 33423637833,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/33423637833"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "other_job_or_step",
+      "head": "c9d2d81c9890b3b28a0470e7fdc8b7f4e7ad5dd9",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-02-25T13:44:59Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 22399545401,
+      "run_refs": [
+        {
+          "id": 22399507067,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/22399507067"
+        },
+        {
+          "id": 22399545401,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/22399545401"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "cbacacf020af9d34ad2a22be5d3e3d775e95b625",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-05-12T12:43:07Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 25735154008,
+      "run_refs": [
+        {
+          "id": 25735154008,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/25735154008"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "other_job_or_step",
+      "head": "d30d25e7ac1efb497c5ab98cb6e6a8aa53bfac21",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-02-25T17:26:54Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 22408153036,
+      "run_refs": [
+        {
+          "id": 22408153036,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/22408153036"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "d8b0b8863f0453e723c452c6489b9ce416c35a5f",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-06-16T21:08:27Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 27648278786,
+      "run_refs": [
+        {
+          "id": 27648278786,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/27648278786"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "e1e14e0cce0f77d8907c36c42892ba4c3241ffbe",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-06-06T11:06:11Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 27060603318,
+      "run_refs": [
+        {
+          "id": 27060603318,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/27060603318"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "e80befd76eccaa0e50bf97efc2f83ae2130955b5",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-08-24T11:28:15Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 32722017307,
+      "run_refs": [
+        {
+          "id": 32722017307,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/32722017307"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "other_job_or_step",
+      "head": "ea4f9986740596b18b5dc1ffe5e54ebcdb5de9be",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-03-22T06:29:15Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 23397385523,
+      "run_refs": [
+        {
+          "id": 23397385523,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/23397385523"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "other_job_or_step",
+      "head": "ee4fcf5196ec6ff10ddc6c9b683743600d184d88",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-05-18T18:51:04Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 26053682285,
+      "run_refs": [
+        {
+          "id": 26053682285,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/26053682285"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "f2d6fc304f1f391dc249200546afdf5493d69928",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-05-27T10:17:40Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 26505218568,
+      "run_refs": [
+        {
+          "id": 26505218568,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/26505218568"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "fba16e31038309abe6997ba93daeec01a5e2a738",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-08-24T11:36:33Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 32722724027,
+      "run_refs": [
+        {
+          "id": 32722724027,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/32722724027"
+        }
+      ]
+    },
+    {
+      "base": null,
+      "ci_reason": "already_in_w7_inventory",
+      "head": "fd2b23bcb60b53f8a5cd3e543dcdbeaff0d98601",
+      "head_kind": null,
+      "pr_numbers": [],
+      "provenance_probe": null,
+      "provenance_reason": null,
+      "replay_eligible": false,
+      "representative_created_at": "2026-08-31T20:03:35Z",
+      "representative_run_attempt": 1,
+      "representative_run_id": 33433936149,
+      "run_refs": [
+        {
+          "id": 33433936149,
+          "run_attempt": 1,
+          "url": "https://github.com/pallets/jinja/actions/runs/33433936149"
+        }
+      ]
+    }
+  ],
+  "open_run_ids": [],
+  "repo": "pallets/jinja",
+  "request_errors": [],
+  "schema_version": 1,
+  "snapshot_counts": {},
+  "source_sha256": "a4d538b2b5c70a1542dde3f0792f4c3cf743e193567694891d5280e2dc0a89d3",
+  "upstream_main": "5ef70112a1ff19c05324ff889dd30405b1002044",
+  "window": {
+    "captured_at_utc": "2026-12-01T20:45:34+00:00",
+    "since": null,
+    "until": null
+  }
+}

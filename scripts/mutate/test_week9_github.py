@@ -341,6 +341,60 @@ def test_next_complete_snapshot_must_begin_at_previous_until():
         )
 
 
+def test_contiguous_complete_snapshots_retain_all_window_segments():
+    fake = FakeGitHub()
+    result = collect_snapshot(
+        since="2026-12-02T12:00:00Z",
+        until="2026-12-02T18:00:00Z",
+        prior_heads=set(),
+        previous_snapshot={
+            "capture_status": "complete",
+            "since": "2026-12-02T06:00:00Z",
+            "until": "2026-12-02T12:00:00Z",
+            "window_segments": [
+                {"since": "2026-12-02T00:00:00Z", "until": "2026-12-02T06:00:00Z"},
+                {"since": "2026-12-02T06:00:00Z", "until": "2026-12-02T12:00:00Z"},
+            ],
+            "open_run_ids": [],
+            "observed_runs": [],
+        },
+        client=GitHubClient(fetch=fake.fetch),
+        captured_at="2026-12-02T18:00:00Z",
+    )
+
+    assert result["window_segments"] == [
+        {"since": "2026-12-02T00:00:00Z", "until": "2026-12-02T06:00:00Z"},
+        {"since": "2026-12-02T06:00:00Z", "until": "2026-12-02T12:00:00Z"},
+        {"since": "2026-12-02T12:00:00Z", "until": "2026-12-02T18:00:00Z"},
+    ]
+
+
+def test_retrying_incomplete_window_does_not_duplicate_its_segment():
+    fake = FakeGitHub()
+    previous_segments = [
+        {"since": "2026-12-02T00:00:00Z", "until": "2026-12-02T06:00:00Z"},
+        {"since": "2026-12-02T06:00:00Z", "until": "2026-12-02T12:00:00Z"},
+    ]
+    result = collect_snapshot(
+        since="2026-12-02T06:00:00Z",
+        until="2026-12-02T12:00:00Z",
+        prior_heads=set(),
+        previous_snapshot={
+            "capture_status": "source_incomplete",
+            "since": "2026-12-02T06:00:00Z",
+            "until": "2026-12-02T12:00:00Z",
+            "window_segments": previous_segments,
+            "open_run_ids": [],
+            "observed_runs": [],
+        },
+        client=GitHubClient(fetch=fake.fetch),
+        captured_at="2026-12-02T12:30:00Z",
+    )
+
+    assert result["capture_status"] == "source_incomplete"
+    assert result["window_segments"] == previous_segments
+
+
 def test_snapshot_cli_saves_partial_artifact_on_source_error(
     tmp_path, monkeypatch, capsys
 ):
