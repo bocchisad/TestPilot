@@ -121,6 +121,12 @@ def _resolve_pr(
             None,
         )
 
+    base_contexts = {
+        (row.get("base_repo"), row.get("base_ref"), row.get("base_sha"))
+        for row in non_spam
+    }
+    if len(base_contexts) != 1:
+        return "unverified_pr", [], None
     if any(
         row.get("base_repo") != EXPECTED_REPO or row.get("base_ref") != "main"
         for row in non_spam
@@ -141,11 +147,7 @@ def _resolve_pr(
         "pr_tip" if row.get("head_sha") == head_sha else "pr_intermediate"
         for row in non_spam
     }
-    base_contexts = {
-        (row.get("base_repo"), row.get("base_ref"), row.get("base_sha"))
-        for row in non_spam
-    }
-    if len(kinds) != 1 or len(base_contexts) != 1:
+    if len(kinds) != 1:
         return "unverified_pr", [], None
     return (
         "confirmed_pr",
@@ -274,7 +276,9 @@ def inventory(
         head_kind = None
         base = None
         replay_eligible = False
+        provenance_probe = None
         if ci_reason == "eligible_test_step":
+            provenance_probe = snapshot.get("provenance_probes", {}).get(sha)
             if snapshot.get("capture_status", "complete") != "complete" or snapshot.get(
                 "previous_snapshot_incomplete", False
             ):
@@ -319,6 +323,7 @@ def inventory(
                 "base": base,
                 "head_kind": head_kind,
                 "replay_eligible": replay_eligible,
+                "provenance_probe": provenance_probe,
             }
         )
 
@@ -342,6 +347,17 @@ def inventory(
         "schema_version": 1,
         "repo": EXPECTED_REPO,
         "cohort": snapshot.get("cohort", "planning_backfill"),
+        "capture_status": snapshot.get("capture_status", "complete"),
+        "window": {
+            "since": snapshot.get("since"),
+            "until": snapshot.get("until"),
+            "captured_at_utc": snapshot.get("captured_at_utc"),
+            "segments": snapshot.get("window_segments", []),
+        },
+        "snapshot_counts": snapshot.get("counts", {}),
+        "request_errors": snapshot.get("request_errors", []),
+        "upstream_main": snapshot.get("upstream_main"),
+        "open_run_ids": snapshot.get("open_run_ids", []),
         "source_sha256": source_sha256,
         "counts": counts,
         "heads": rows,

@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -13,6 +14,7 @@ from typing import Any
 
 from week9_inventory import inventory
 from week9_github import GitHubClient, collect_snapshot
+from week9_replay import replay_inventory
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -115,6 +117,22 @@ def _snapshot_command(args: argparse.Namespace) -> int:
     return 0 if snapshot["capture_status"] == "complete" else 2
 
 
+def _replay_command(args: argparse.Namespace) -> int:
+    inventory_data, _ = _read_json(args.inventory)
+    python = shutil.which(args.python) or args.python
+    report = replay_inventory(
+        inventory_data,
+        args.repo,
+        args.out_dir,
+        python,
+        max_pairs=args.max_pairs,
+        pair_timeout_s=args.pair_timeout_s,
+        batch_timeout_s=args.batch_timeout_s,
+    )
+    print(json.dumps(report, sort_keys=True))
+    return 0 if report["status"] in {"no_ready_pairs", "pilot_complete"} else 2
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -136,6 +154,19 @@ def build_parser() -> argparse.ArgumentParser:
     snapshot_parser.add_argument("--previous-snapshot", type=Path)
     snapshot_parser.add_argument("--out", type=Path, required=True)
     snapshot_parser.set_defaults(handler=_snapshot_command)
+
+    replay_parser = commands.add_parser(
+        "replay", help="run up to three verified full-suite pairs"
+    )
+    replay_parser.add_argument("--inventory", type=Path, required=True)
+    replay_parser.add_argument("--repo", type=Path, required=True)
+    replay_parser.add_argument("--out-dir", type=Path, required=True)
+    replay_parser.add_argument("--python", required=True)
+    replay_parser.add_argument("--max-pairs", type=int, default=3)
+    replay_parser.add_argument("--pair-timeout-s", type=int, default=300)
+    replay_parser.add_argument("--batch-timeout-s", type=int, default=1200)
+    replay_parser.set_defaults(handler=_replay_command)
+
     return parser
 
 
