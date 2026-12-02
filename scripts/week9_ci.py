@@ -15,6 +15,7 @@ from typing import Any
 from week9_inventory import inventory
 from week9_github import GitHubClient, collect_snapshot
 from week9_replay import replay_inventory
+from week9_report import build_report, write_report
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -133,6 +134,29 @@ def _replay_command(args: argparse.Namespace) -> int:
     return 0 if report["status"] in {"no_ready_pairs", "pilot_complete"} else 2
 
 
+def _report_command(args: argparse.Namespace) -> int:
+    inventory_data, _ = _read_json(args.inventory)
+    result = build_report(inventory_data, args.evidence, args.reviews)
+    write_report(result, args.out_dir)
+    summary = result["summary"]
+    print(
+        json.dumps(
+            {
+                key: value
+                for key, value in summary.items()
+                if key not in {"cases", "confirmed_groups", "cohorts"}
+            },
+            sort_keys=True,
+        )
+    )
+    return (
+        0
+        if summary["status"]
+        in {"pilot_complete", "no_eligible_candidates", "awaiting_ci"}
+        else 2
+    )
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -167,6 +191,14 @@ def build_parser() -> argparse.ArgumentParser:
     replay_parser.add_argument("--batch-timeout-s", type=int, default=1200)
     replay_parser.set_defaults(handler=_replay_command)
 
+    report_parser = commands.add_parser(
+        "report", help="audit saved replay evidence and reviews"
+    )
+    report_parser.add_argument("--inventory", type=Path, required=True)
+    report_parser.add_argument("--evidence", type=Path, required=True)
+    report_parser.add_argument("--reviews", type=Path, required=True)
+    report_parser.add_argument("--out-dir", type=Path, required=True)
+    report_parser.set_defaults(handler=_report_command)
     return parser
 
 
