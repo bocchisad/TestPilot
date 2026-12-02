@@ -243,7 +243,12 @@ def _selected_heads(replay: dict[str, Any], rows: list[dict[str, Any]]) -> list[
 
 
 def _process_pair(
-    row: dict[str, Any], pair_dir: Path, review: dict[str, Any] | None
+    row: dict[str, Any],
+    pair_dir: Path,
+    review: dict[str, Any] | None,
+    *,
+    expected_repo: str | None,
+    expected_inventory_source_sha256: str | None,
 ) -> dict[str, Any]:
     try:
         pair = _read_json(pair_dir / "pair.json", label="pair result")
@@ -255,6 +260,30 @@ def _process_pair(
             "status": "evidence_invalid",
             "review_status": "not_reviewed",
             "review_reason": str(exc),
+            "raw_positive_ids": None,
+            "unchanged_positive_ids": None,
+            "eligible_positive_ids": None,
+            "evidence_refs": [pair_dir.name],
+        }
+    identity = {
+        "repo": expected_repo,
+        "base": row.get("base"),
+        "head": row.get("head"),
+        "inventory_source_sha256": expected_inventory_source_sha256,
+    }
+    identity_errors = [
+        f"pair_{field}_mismatch"
+        for field, expected in identity.items()
+        if not isinstance(expected, str) or pair.get(field) != expected
+    ]
+    if identity_errors:
+        return {
+            "head": row["head"],
+            "base": row.get("base"),
+            "pr_numbers": row.get("pr_numbers", []),
+            "status": "evidence_invalid",
+            "review_status": "not_reviewed",
+            "review_reason": ";".join(identity_errors),
             "raw_positive_ids": None,
             "unchanged_positive_ids": None,
             "eligible_positive_ids": None,
@@ -483,13 +512,22 @@ def build_report(
         reviews_by_head.setdefault(key[:3], []).append(review)
     replay = _load_replay(evidence_dir)
     selected = _selected_heads(replay, rows)
+    chosen_count = replay.get("selected", len(selected))
+    if not isinstance(chosen_count, int) or isinstance(chosen_count, bool):
+        chosen_count = len(selected)
+    chosen_count = max(0, chosen_count)
+    selected = selected[:chosen_count]
     attempts = {}
     for item in (
         replay.get("attempts", [])
         if isinstance(replay.get("attempts", []), list)
         else []
     ):
-        if isinstance(item, dict) and isinstance(item.get("head"), str):
+        if (
+            isinstance(item, dict)
+            and isinstance(item.get("head"), str)
+            and item["head"] in selected
+        ):
             attempts.setdefault(item["head"], []).append(item)
 
     cases = []
@@ -498,6 +536,8 @@ def build_report(
     for row in rows:
         head = row.get("head")
         if not isinstance(head, str):
+            continue
+        if row.get("replay_eligible") is not True or head not in selected:
             continue
         pair_dirs = _safe_pair_dirs(evidence_dir, inventory.get("repo", ""), head)
         pair_case = None
@@ -520,7 +560,13 @@ def build_report(
                 stale_candidates = reviews_by_head.get(key[:3], [])
                 if len(stale_candidates) == 1:
                     review = stale_candidates[0]
-            processed = _process_pair(row, pair_dir, review)
+            processed = _process_pair(
+                row,
+                pair_dir,
+                review,
+                expected_repo=inventory.get("repo"),
+                expected_inventory_source_sha256=inventory.get("source_sha256"),
+            )
             processed["repo"] = inventory.get("repo")
             if processed.get("status") in {"completed", "no_stable_tests"}:
                 pair_case = processed
@@ -579,10 +625,6 @@ def build_report(
         )
         for head, values in attempts.items()
     }
-    chosen_count = replay.get("selected", len(selected))
-    if not isinstance(chosen_count, int):
-        chosen_count = len(selected)
-    selected = selected[:chosen_count]
     selected_cases = {case["head"]: case for case in cases if case["head"] in selected}
     pending_selected = []
     for head in selected:

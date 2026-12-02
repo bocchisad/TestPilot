@@ -37,6 +37,7 @@ def _pair(
             "schema_version": 1,
             "repo": REPO,
             "cohort": "fresh",
+            "inventory_source_sha256": "d" * 64,
             "base": BASE,
             "head": head,
             "pr_numbers": pr_numbers,
@@ -201,6 +202,32 @@ def _review(
 def _run(tmp_path: Path, inventory: dict, evidence: Path, reviews: list[dict]):
     reviews_path = tmp_path / "reviews.json"
     _write_json(reviews_path, reviews)
+    replay_path = evidence / "replay-summary.json"
+    if not replay_path.is_file():
+        selected_rows = [
+            row for row in inventory.get("heads", []) if row.get("replay_eligible")
+        ][:3]
+        attempts = []
+        for row in selected_rows:
+            pair_path = (
+                evidence
+                / inventory["repo"].replace("/", "__")
+                / row["head"]
+                / "pair.json"
+            )
+            if pair_path.is_file():
+                pair = json.loads(pair_path.read_text())
+                attempts.append(
+                    {
+                        "head": row["head"],
+                        "status": pair.get("status", "completed"),
+                        "wall_seconds": pair.get("wall_seconds", 12.0),
+                    }
+                )
+        _write_json(
+            replay_path,
+            {"selected": len(selected_rows), "attempts": attempts},
+        )
     return build_report(inventory, evidence, reviews_path)
 
 
@@ -611,3 +638,109 @@ def test_complete_selected_pair_with_review_is_pilot_complete(tmp_path):
 
     assert result["summary"]["status"] == "pilot_complete"
     assert result["summary"]["confirmed_unique_changes"] == 1
+
+
+def test_stale_inventory_evidence_is_rejected_even_with_a_matching_review(tmp_path):
+    evidence = tmp_path / "evidence"
+    inventory = _inputs(tmp_path, [_row(HEAD1)])
+    pair_dir = _pair(
+        evidence, HEAD1, [11], ["1" * 40], {"test_price": ("pass", "fail")}
+    )
+    pair_path = pair_dir / "pair.json"
+    pair = json.loads(pair_path.read_text())
+    pair["inventory_source_sha256"] = "a" * 64
+    _write_json(pair_path, pair)
+    seal_manifest(pair_dir)
+    review = _review(
+        pair_dir,
+        HEAD1,
+        [
+            {
+                "id": "tests/test_app.py::test_price",
+                "decision": "product_regression",
+                "reason": "reproduces",
+            }
+        ],
+    )
+    (evidence / "replay-summary.json").write_text(
+        json.dumps(
+            {
+                "selected": 1,
+                "attempts": [{"head": HEAD1, "status": "completed"}],
+            }
+        )
+        + "\n"
+    )
+
+    result = _run(tmp_path, inventory, evidence, [review])
+
+    case = result["summary"]["cases"][0]
+    assert case["status"] == "evidence_invalid"
+    assert case["eligible_positive_ids"] is None
+    assert result["summary"]["confirmed_unique_changes"] == 0
+
+
+def test_unselected_evidence_is_not_counted_for_ineligible_head(tmp_path):
+    evidence = tmp_path / "evidence"
+    inventory = _inputs(
+        tmp_path, [_row(HEAD1, replay_eligible=False, reason="excluded_spam")]
+    )
+    _pair(evidence, HEAD1, [11], ["1" * 40], {"test_price": ("pass", "fail")})
+    (evidence / "replay-summary.json").write_text(
+        json.dumps({"selected": 0, "attempts": []}) + "\n"
+    )
+
+    result = _run(tmp_path, inventory, evidence, [])
+
+    assert result["summary"]["cases"] == []
+    assert result["summary"]["raw_positive_pairs"] == 0
+    assert result["summary"]["confirmed_unique_changes"] == 0
+
+
+def test_pair_from_another_repository_is_rejected(tmp_path):
+    evidence = tmp_path / "evidence"
+    inventory = _inputs(tmp_path, [_row(HEAD1)])
+    pair_dir = _pair(
+        evidence, HEAD1, [11], ["1" * 40], {"test_price": ("pass", "fail")}
+    )
+    pair_path = pair_dir / "pair.json"
+    pair = json.loads(pair_path.read_text())
+    pair["repo"] = "other/project"
+    _write_json(pair_path, pair)
+    seal_manifest(pair_dir)
+    (evidence / "replay-summary.json").write_text(
+        json.dumps(
+            {
+                "selected": 1,
+                "attempts": [{"head": HEAD1, "status": "completed"}],
+            }
+        )
+        + "\n"
+    )
+
+    result = _run(tmp_path, inventory, evidence, [])
+
+    case = result["summary"]["cases"][0]
+    assert case["status"] == "evidence_invalid"
+    assert case["raw_positive_ids"] is None
+    assert result["summary"]["raw_positive_pairs"] == 0
+
+
+def test_pair_beyond_replay_selected_count_is_not_counted(tmp_path):
+    evidence = tmp_path / "evidence"
+    inventory = _inputs(tmp_path, [_row(HEAD1)])
+    _pair(evidence, HEAD1, [11], ["1" * 40], {"test_price": ("pass", "fail")})
+    (evidence / "replay-summary.json").write_text(
+        json.dumps(
+            {
+                "selected": 0,
+                "attempts": [{"head": HEAD1, "status": "completed"}],
+            }
+        )
+        + "\n"
+    )
+
+    result = _run(tmp_path, inventory, evidence, [])
+
+    assert result["summary"]["cases"] == []
+    assert result["summary"]["raw_positive_pairs"] == 0
