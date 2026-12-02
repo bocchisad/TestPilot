@@ -5,7 +5,9 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import subprocess
 from collections import defaultdict
+from pathlib import Path
 from typing import Any
 
 
@@ -59,11 +61,137 @@ def _target_ci_reason(runs: list[dict[str, Any]]) -> str:
     return "other_job_or_step"
 
 
+def _is_spam(record: dict[str, Any]) -> bool:
+    text = " ".join(
+        [
+            str(record.get("title", "")),
+            *(str(label) for label in record.get("labels", [])),
+        ]
+    ).casefold()
+    return any(
+        marker in text for marker in ("spam", "junk", "rejected ai", "[rejected ai]")
+    )
+
+
+def _pull_records(probe: dict[str, Any]) -> list[dict[str, Any]]:
+    if isinstance(probe.get("pull_matches"), list):
+        return probe["pull_matches"]
+    records = []
+    pull = probe.get("pull")
+    if isinstance(pull, dict):
+        records.append(
+            {
+                "number": pull.get("number"),
+                "title": pull.get("title"),
+                "head_sha": pull.get("head_sha"),
+                "base_sha": pull.get("base_sha"),
+                "association": "head",
+            }
+        )
+    return records
+
+
+def _resolve_pr(
+    head_sha: str, probe: dict[str, Any] | None
+) -> tuple[str, list[int], str | None]:
+    if not isinstance(probe, dict):
+        return "unverified_pr", [], None
+    records = _pull_records(probe)
+    matching = [
+        row
+        for row in records
+        if row.get("association") == "head"
+        or (row.get("association") == "commit_member" and row.get("commits_complete"))
+    ]
+    if not matching:
+        # The planning snapshot stored a branch lookup only as a weak hint.
+        return "unverified_pr", [], None
+
+    non_spam = [row for row in matching if not _is_spam(row)]
+    if not non_spam:
+        return (
+            "excluded_spam",
+            sorted(
+                {
+                    row["number"]
+                    for row in matching
+                    if isinstance(row.get("number"), int)
+                }
+            ),
+            None,
+        )
+
+    if any(
+        row.get("base_repo") != EXPECTED_REPO or row.get("base_ref") != "main"
+        for row in non_spam
+    ):
+        return (
+            "excluded_wrong_base",
+            sorted(
+                {
+                    row["number"]
+                    for row in non_spam
+                    if isinstance(row.get("number"), int)
+                }
+            ),
+            None,
+        )
+
+    kinds = {
+        "pr_tip" if row.get("head_sha") == head_sha else "pr_intermediate"
+        for row in non_spam
+    }
+    base_contexts = {
+        (row.get("base_repo"), row.get("base_ref"), row.get("base_sha"))
+        for row in non_spam
+    }
+    if len(kinds) != 1 or len(base_contexts) != 1:
+        return "unverified_pr", [], None
+    return (
+        "confirmed_pr",
+        sorted(
+            {row["number"] for row in non_spam if isinstance(row.get("number"), int)}
+        ),
+        next(iter(kinds)),
+    )
+
+
+def _git_provenance(
+    repo: Path, upstream_main: str, head_sha: str
+) -> tuple[str, str | None]:
+    if not repo.exists():
+        return "git_objects_missing", None
+    for revision in (upstream_main, head_sha):
+        check = subprocess.run(
+            ["git", "-C", str(repo), "cat-file", "-e", f"{revision}^{{commit}}"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if check.returncode:
+            return "git_objects_missing", None
+    result = subprocess.run(
+        ["git", "-C", str(repo), "merge-base", "--all", upstream_main, head_sha],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode:
+        return "git_objects_missing", None
+    bases = sorted(set(result.stdout.split()))
+    if len(bases) != 1:
+        return "ambiguous_base", None
+    if bases[0] == head_sha:
+        return "already_in_main", bases[0]
+    return "ready", bases[0]
+
+
 def inventory(
     snapshot: dict[str, Any],
     prior_heads: set[str],
     *,
     source_sha256: str | None = None,
+    repo: str | Path | None = None,
 ) -> dict[str, Any]:
     """Classify frozen or fresh failure-run metadata without network access.
 
@@ -111,12 +239,14 @@ def inventory(
         by_attempt[key] = run
 
     latest_by_id: dict[int, tuple[int, dict[str, Any]]] = {}
+    heads_by_id: dict[int, str] = {}
     for (run_id, attempt), run in by_attempt.items():
+        prior_sha = heads_by_id.setdefault(run_id, run["head_sha"])
+        if prior_sha != run["head_sha"]:
+            raise ValueError(f"run {run_id} has different head SHAs across attempts")
         current = latest_by_id.get(run_id)
         if current is None or attempt > current[0]:
             latest_by_id[run_id] = (attempt, run)
-        elif run["head_sha"] != current[1]["head_sha"]:
-            raise ValueError(f"run {run_id} has different head SHAs across attempts")
 
     latest_runs = [value[1] for value in latest_by_id.values()]
     by_head: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -139,6 +269,35 @@ def inventory(
         else:
             ci_reason = _target_ci_reason(runs)
         reason_counts[ci_reason] += 1
+        provenance_reason = None
+        pr_numbers: list[int] = []
+        head_kind = None
+        base = None
+        replay_eligible = False
+        if ci_reason == "eligible_test_step":
+            if snapshot.get("capture_status", "complete") != "complete" or snapshot.get(
+                "previous_snapshot_incomplete", False
+            ):
+                provenance_reason = "source_incomplete"
+            else:
+                provenance_reason, pr_numbers, head_kind = _resolve_pr(
+                    sha, snapshot.get("provenance_probes", {}).get(sha)
+                )
+                if provenance_reason == "confirmed_pr":
+                    if repo is None:
+                        provenance_reason = "needs_git"
+                    else:
+                        upstream = snapshot.get("upstream_main")
+                        if not isinstance(upstream, str) or not _SHA_RE.fullmatch(
+                            upstream
+                        ):
+                            provenance_reason = "git_objects_missing"
+                        else:
+                            git_reason, base = _git_provenance(
+                                Path(repo), upstream, sha
+                            )
+                            provenance_reason = git_reason
+                            replay_eligible = git_reason == "ready"
         representative = runs[-1]
         rows.append(
             {
@@ -155,11 +314,11 @@ def inventory(
                 "representative_run_attempt": representative["run_attempt"],
                 "representative_created_at": representative["created_at"],
                 "ci_reason": ci_reason,
-                "provenance_reason": None,
-                "pr_numbers": [],
-                "base": None,
-                "head_kind": None,
-                "replay_eligible": False,
+                "provenance_reason": provenance_reason,
+                "pr_numbers": pr_numbers,
+                "base": base,
+                "head_kind": head_kind,
+                "replay_eligible": replay_eligible,
             }
         )
 
@@ -172,7 +331,7 @@ def inventory(
         "eligible_test_step": reason_counts["eligible_test_step"],
         "ci_evidence_unknown": reason_counts["ci_evidence_unknown"],
         "other_job_or_step": reason_counts["other_job_or_step"],
-        "replay_ready": 0,
+        "replay_ready": sum(row["replay_eligible"] for row in rows),
     }
     source_bytes = json.dumps(snapshot, sort_keys=True, separators=(",", ":")).encode()
     if source_sha256 is None:

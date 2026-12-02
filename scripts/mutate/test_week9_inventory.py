@@ -2,6 +2,7 @@ import copy
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 
 import pytest
 
@@ -39,6 +40,13 @@ def test_frozen_snapshot_inventory_matches_preregistered_counts():
         "replay_ready": 0,
     }
     assert sum(row["ci_reason"] == "eligible_test_step" for row in result["heads"]) == 2
+    candidates = {
+        row["head"]: row["provenance_reason"]
+        for row in result["heads"]
+        if row["ci_reason"] == "eligible_test_step"
+    }
+    assert candidates["5932ab0222b701614c0efe095a5e564a4f2d900c"] == "excluded_spam"
+    assert candidates["c1552d03eec2a3e1b08019854cde75e92deb890e"] == "unverified_pr"
 
 
 def test_duplicate_page_entries_are_idempotent_and_attempts_keep_latest_observed():
@@ -215,6 +223,29 @@ def test_prior_inventory_digest_must_match_content():
         inventory(snapshot, prior_heads)
 
 
+def test_run_attempts_cannot_change_head_sha():
+    snapshot = {
+        "repo": "pallets/jinja",
+        "workflow_id": 1367522,
+        "prior_heads_file": "prior.txt",
+        "prior_heads_sha256": hashlib.sha256(b"").hexdigest(),
+        "runs": [
+            {
+                "id": 2,
+                "run_attempt": attempt,
+                "head_sha": sha,
+                "created_at": "2026-12-01T10:00:00Z",
+                "event": "pull_request",
+                "conclusion": "failure",
+            }
+            for attempt, sha in ((1, "a" * 40), (2, "b" * 40))
+        ],
+    }
+
+    with pytest.raises(ValueError, match="different head SHAs across attempts"):
+        inventory(snapshot, set())
+
+
 def test_head_rows_have_stable_order_and_all_run_refs():
     snapshot, prior_heads = _inputs()
     snapshot = copy.deepcopy(snapshot)
@@ -283,3 +314,298 @@ def test_inventory_cli_rejects_corrupt_prior_file_without_writing_output(
     assert result == 2
     assert "SHA256 mismatch" in capsys.readouterr().err
     assert not output.exists()
+
+
+def test_proven_pr_without_clone_is_marked_needs_git():
+    snapshot = {
+        "repo": "pallets/jinja",
+        "workflow_id": 1367522,
+        "prior_heads_file": "prior.txt",
+        "prior_heads_sha256": hashlib.sha256(b"").hexdigest(),
+        "upstream_main": "c" * 40,
+        "provenance_probes": {
+            "a" * 40: {
+                "pull_matches": [
+                    {
+                        "number": 22,
+                        "title": "fix behavior",
+                        "labels": [],
+                        "association": "commit_member",
+                        "commits_complete": True,
+                        "base_repo": "pallets/jinja",
+                        "base_ref": "main",
+                        "head_sha": "d" * 40,
+                    }
+                ]
+            }
+        },
+        "runs": [
+            {
+                "id": 22,
+                "run_attempt": 1,
+                "head_sha": "a" * 40,
+                "created_at": "2026-12-01T10:00:00Z",
+                "event": "pull_request",
+                "conclusion": "failure",
+                "jobs": [
+                    {
+                        "name": "3.13",
+                        "labels": ["ubuntu-latest"],
+                        "conclusion": "failure",
+                        "failed_steps": ["uv run --locked tox run -e py3.13"],
+                    }
+                ],
+            }
+        ],
+    }
+
+    result = inventory(snapshot, set())
+
+    assert result["heads"][0]["provenance_reason"] == "needs_git"
+    assert result["heads"][0]["head_kind"] == "pr_intermediate"
+    assert result["heads"][0]["pr_numbers"] == [22]
+    assert result["heads"][0]["replay_eligible"] is False
+
+
+def test_pr_on_stable_branch_is_not_an_eligible_source():
+    snapshot = {
+        "repo": "pallets/jinja",
+        "workflow_id": 1367522,
+        "prior_heads_file": "prior.txt",
+        "prior_heads_sha256": hashlib.sha256(b"").hexdigest(),
+        "provenance_probes": {
+            "a" * 40: {
+                "pull_matches": [
+                    {
+                        "number": 23,
+                        "title": "Fix issue",
+                        "labels": [],
+                        "association": "head",
+                        "base_repo": "pallets/jinja",
+                        "base_ref": "stable/3.1.x",
+                        "head_sha": "a" * 40,
+                    }
+                ]
+            }
+        },
+        "runs": [
+            {
+                "id": 23,
+                "run_attempt": 1,
+                "head_sha": "a" * 40,
+                "created_at": "2026-12-01T10:00:00Z",
+                "event": "pull_request",
+                "conclusion": "failure",
+                "jobs": [
+                    {
+                        "name": "3.13",
+                        "labels": ["ubuntu-latest"],
+                        "conclusion": "failure",
+                        "failed_steps": ["tox run -e py3.13"],
+                    }
+                ],
+            }
+        ],
+    }
+
+    result = inventory(snapshot, set())
+
+    assert result["heads"][0]["provenance_reason"] == "excluded_wrong_base"
+    assert result["heads"][0]["pr_numbers"] == [23]
+
+
+def test_overlapping_prs_with_conflicting_bases_remain_unverified():
+    snapshot = {
+        "repo": "pallets/jinja",
+        "workflow_id": 1367522,
+        "prior_heads_file": "prior.txt",
+        "prior_heads_sha256": hashlib.sha256(b"").hexdigest(),
+        "provenance_probes": {
+            "a" * 40: {
+                "pull_matches": [
+                    {
+                        "number": 25,
+                        "title": "Change one",
+                        "labels": [],
+                        "association": "head",
+                        "base_repo": "pallets/jinja",
+                        "base_ref": "main",
+                        "base_sha": "b" * 40,
+                        "head_sha": "a" * 40,
+                    },
+                    {
+                        "number": 26,
+                        "title": "Change two",
+                        "labels": [],
+                        "association": "commit_member",
+                        "commits_complete": True,
+                        "base_repo": "pallets/jinja",
+                        "base_ref": "main",
+                        "base_sha": "c" * 40,
+                        "head_sha": "d" * 40,
+                    },
+                ]
+            }
+        },
+        "runs": [
+            {
+                "id": 25,
+                "run_attempt": 1,
+                "head_sha": "a" * 40,
+                "created_at": "2026-12-01T10:00:00Z",
+                "event": "pull_request",
+                "conclusion": "failure",
+                "jobs": [
+                    {
+                        "name": "3.13",
+                        "labels": ["ubuntu-latest"],
+                        "conclusion": "failure",
+                        "failed_steps": ["tox run -e py3.13"],
+                    }
+                ],
+            }
+        ],
+    }
+
+    result = inventory(snapshot, set())
+
+    assert result["heads"][0]["provenance_reason"] == "unverified_pr"
+    assert result["heads"][0]["pr_numbers"] == []
+
+
+def test_git_merge_base_is_verified_against_pinned_main(tmp_path):
+    repo = tmp_path / "jinja"
+    repo.mkdir()
+
+    def git(*args):
+        return subprocess.run(
+            ["git", "-C", str(repo), *args],
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+
+    git("init", "-q")
+    git("config", "user.email", "week9@example.test")
+    git("config", "user.name", "Week 9 test")
+    (repo / "file.txt").write_text("base\n")
+    git("add", "file.txt")
+    git("commit", "-q", "-m", "base")
+    main_sha = git("rev-parse", "HEAD")
+    git("checkout", "-q", "-b", "feature")
+    (repo / "file.txt").write_text("head\n")
+    git("commit", "-qam", "head")
+    head_sha = git("rev-parse", "HEAD")
+    snapshot = {
+        "repo": "pallets/jinja",
+        "workflow_id": 1367522,
+        "prior_heads_file": "prior.txt",
+        "prior_heads_sha256": hashlib.sha256(b"").hexdigest(),
+        "upstream_main": main_sha,
+        "provenance_probes": {
+            head_sha: {
+                "pull_matches": [
+                    {
+                        "number": 8,
+                        "title": "fix",
+                        "labels": [],
+                        "association": "head",
+                        "base_repo": "pallets/jinja",
+                        "base_ref": "main",
+                        "head_sha": head_sha,
+                    }
+                ]
+            }
+        },
+        "runs": [
+            {
+                "id": 8,
+                "run_attempt": 1,
+                "head_sha": head_sha,
+                "created_at": "2026-12-01T10:00:00Z",
+                "event": "pull_request",
+                "conclusion": "failure",
+                "jobs": [
+                    {
+                        "name": "3.13",
+                        "labels": ["ubuntu-latest"],
+                        "conclusion": "failure",
+                        "failed_steps": ["tox run -e py3.13"],
+                    }
+                ],
+            }
+        ],
+    }
+
+    result = inventory(snapshot, set(), repo=repo)
+
+    assert result["heads"][0]["base"] == main_sha
+    assert result["heads"][0]["head_kind"] == "pr_tip"
+    assert result["heads"][0]["replay_eligible"] is True
+
+
+def test_head_already_on_pinned_main_is_excluded(tmp_path):
+    repo = tmp_path / "jinja"
+    repo.mkdir()
+    subprocess.run(["git", "-C", str(repo), "init", "-q"], check=True)
+    subprocess.run(
+        ["git", "-C", str(repo), "config", "user.email", "week9@example.test"],
+        check=True,
+    )
+    subprocess.run(
+        ["git", "-C", str(repo), "config", "user.name", "Week 9 test"], check=True
+    )
+    (repo / "file.txt").write_text("main\n")
+    subprocess.run(["git", "-C", str(repo), "add", "file.txt"], check=True)
+    subprocess.run(["git", "-C", str(repo), "commit", "-q", "-m", "main"], check=True)
+    head_sha = subprocess.run(
+        ["git", "-C", str(repo), "rev-parse", "HEAD"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    snapshot = {
+        "repo": "pallets/jinja",
+        "workflow_id": 1367522,
+        "prior_heads_file": "prior.txt",
+        "prior_heads_sha256": hashlib.sha256(b"").hexdigest(),
+        "upstream_main": head_sha,
+        "provenance_probes": {
+            head_sha: {
+                "pull_matches": [
+                    {
+                        "number": 24,
+                        "title": "Fix issue",
+                        "labels": [],
+                        "association": "head",
+                        "base_repo": "pallets/jinja",
+                        "base_ref": "main",
+                        "head_sha": head_sha,
+                    }
+                ]
+            }
+        },
+        "runs": [
+            {
+                "id": 24,
+                "run_attempt": 1,
+                "head_sha": head_sha,
+                "created_at": "2026-12-01T10:00:00Z",
+                "event": "pull_request",
+                "conclusion": "failure",
+                "jobs": [
+                    {
+                        "name": "3.13",
+                        "labels": ["ubuntu-latest"],
+                        "conclusion": "failure",
+                        "failed_steps": ["tox run -e py3.13"],
+                    }
+                ],
+            }
+        ],
+    }
+
+    result = inventory(snapshot, set(), repo=repo)
+
+    assert result["heads"][0]["provenance_reason"] == "already_in_main"
+    assert result["heads"][0]["replay_eligible"] is False

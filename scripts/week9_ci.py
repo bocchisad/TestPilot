@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from week9_inventory import inventory
+from week9_github import GitHubClient, collect_snapshot
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,10 +74,45 @@ def _inventory_command(args: argparse.Namespace) -> int:
     snapshot, source_sha256 = _read_json(args.snapshot)
     prior_path = args.prior_heads or DEFAULT_PRIOR_HEADS
     prior_heads = _load_prior_heads(prior_path, snapshot.get("prior_heads_sha256", ""))
-    result = inventory(snapshot, prior_heads, source_sha256=source_sha256)
+    result = inventory(
+        snapshot,
+        prior_heads,
+        source_sha256=source_sha256,
+        repo=args.repo,
+    )
     _atomic_json(args.out, result)
     print(json.dumps(result["counts"], sort_keys=True))
     return 0
+
+
+def _snapshot_command(args: argparse.Namespace) -> int:
+    frozen, _ = _read_json(
+        ROOT / "docs/measurements/week9/jinja-ci-planning-snapshot.json"
+    )
+    prior_heads = _load_prior_heads(DEFAULT_PRIOR_HEADS, frozen["prior_heads_sha256"])
+    previous = None
+    if args.previous_snapshot:
+        previous, _ = _read_json(args.previous_snapshot)
+    snapshot = collect_snapshot(
+        since=args.since,
+        until=args.until,
+        prior_heads=prior_heads,
+        client=GitHubClient(),
+        previous_snapshot=previous,
+    )
+    _atomic_json(args.out, snapshot)
+    print(
+        json.dumps(
+            {
+                "capture_status": snapshot["capture_status"],
+                "counts": snapshot["counts"],
+                "request_errors": len(snapshot["request_errors"]),
+                "open_run_ids": snapshot["open_run_ids"],
+            },
+            sort_keys=True,
+        )
+    )
+    return 0 if snapshot["capture_status"] == "complete" else 2
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -88,8 +124,18 @@ def build_parser() -> argparse.ArgumentParser:
     )
     inventory_parser.add_argument("--snapshot", type=Path, required=True)
     inventory_parser.add_argument("--prior-heads", type=Path)
+    inventory_parser.add_argument("--repo", type=Path)
     inventory_parser.add_argument("--out", type=Path, required=True)
     inventory_parser.set_defaults(handler=_inventory_command)
+
+    snapshot_parser = commands.add_parser(
+        "snapshot", help="capture bounded GitHub Actions metadata"
+    )
+    snapshot_parser.add_argument("--since", required=True)
+    snapshot_parser.add_argument("--until", required=True)
+    snapshot_parser.add_argument("--previous-snapshot", type=Path)
+    snapshot_parser.add_argument("--out", type=Path, required=True)
+    snapshot_parser.set_defaults(handler=_snapshot_command)
     return parser
 
 
