@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import contextlib
 import hashlib
+import os
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
@@ -50,17 +51,18 @@ def collect_gitinfo(cwd: Path | None = None) -> GitInfo:
     h.update(tracked.encode("utf-8", errors="surrogateescape"))
     h.update(b"\0untracked\0")
     # B14: list every untracked file (including under dirs) only when dirty
-    others = _run(
-        ["git", "ls-files", "--others", "--exclude-standard"],
-        root,
+    others = subprocess.run(
+        ["git", "ls-files", "--others", "--exclude-standard", "-z"],
+        cwd=root,
         check=False,
-    )
-    for rel in sorted(others.splitlines()):
-        rel = rel.strip().strip('"')
+        capture_output=True,
+    ).stdout
+    for rel_bytes in sorted(part for part in others.split(b"\0") if part):
+        rel = os.fsdecode(rel_bytes)
         if not rel or _ignored_for_dirty(rel):
             continue
         p = root / rel
-        h.update(rel.encode())
+        h.update(os.fsencode(rel))
         h.update(b"\0")
         if p.is_file():
             h.update(p.read_bytes())

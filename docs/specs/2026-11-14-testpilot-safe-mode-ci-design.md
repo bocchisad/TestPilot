@@ -20,7 +20,7 @@ Ship a **fail-safe** path from “ranked subset” to “what CI actually runs�
 | DB v7 | Table **`test_run_selection`** (not a column on `test_results`). |
 | Action binary | **Cargo build + rust-cache** for W5; prefer input `testpilot-bin` / env `TESTPILOT_BIN` if present. Releases download = W8. |
 | Snapshot / bad model | **Hard error** from select (nonzero exit). **Not** `fallback_all`. Plugin fail-opens to all tests. |
-| Partial runs (P1) | `test_runs.partial`: select (not shadow, not fallback_all, not plugin_error) → `partial=1`. History / base_run / recent_fail use **only** `partial=0`. |
+| Partial runs (P1) | `test_runs.partial=1` for successful select subsets and manually restricted pytest runs; full runs and fail-open runs stay `0`. History / base_run / recent_fail use **only** `partial=0`. |
 | Plugin timeout (P7) | `--testpilot-select-timeout` default **10s**; sleep-11 test uses default. |
 | Auto-index (P6) | `--testpilot-auto-index` default **off**; without index, local select always fail-opens. |
 
@@ -221,16 +221,17 @@ Invoke: `testpilot select --format json …` with timeout `--testpilot-select-ti
 ### 3.4 Collection / deselect
 
 - Hook: `pytest_collection_modifyitems`.
-- Match select `test_id` to nodeids; **bare** id matches all parametrized children.
+- Select JSON schema v3 includes the exact `candidate_ids`; the plugin validates the payload and only deselects collected items whose exact IDs are candidates but were not selected.
+- Match selected `test_id` to nodeids; **bare** id matches all parametrized children.
 - **Unknown to select** (collected item with no matching select id): **keep / run**, reason tracked as `unknown_to_select`, counted in summary. Never silently drop.
 - Deselected → `config.hook.pytest_deselected`. **Do not write deselected tests into `test_results`** (not even as `skip`) (P1).
 - `--testpilot-order`: reorder kept items by select rank (unknowns after ranked, stable by nodeid).
 
-**xdist:** run select **once on controller**; workers receive the already-filtered/ordered item set (or equivalent gateway broadcast). Test with `-n 2`.
+**xdist:** `--testpilot-select` and `--testpilot-shadow` currently warn and fail open to the full suite. A shared controller selection plan is not implemented; the plugin must not silently present an unfiltered xdist run as selected.
 
 ### 3.5 Fail-open (plugin_error)
 
-On: missing binary, model error, snapshot error, nonzero exit, timeout (`--testpilot-select-timeout`, default 10s), JSON parse error → run **all** collected tests; warning; summary `fallback=plugin_error(<kind>)` where `kind ∈ {no_bin, model, snapshot, exit, timeout, json, …}`.  
+On: missing binary, model error, snapshot error, nonzero exit, timeout (`--testpilot-select-timeout`, default 10s), JSON parse error, or schema validation error → run **all** collected tests; warning; summary `fallback=plugin_error(<kind>)` where `kind ∈ {no_bin, model, snapshot, exit, timeout, json, schema, …}.
 Never select zero silently. Select failures do **not** fail the pytest session (strict flag remains for DB record path only).
 
 **`plugin_error` + DB (P5):** `mode` would have been `select`, but **do not write any `test_run_selection` rows**; set `test_runs.meta.plugin_error=<kind>`; set **`partial=0`** (full suite ran).
@@ -299,11 +300,13 @@ partial INTEGER NOT NULL DEFAULT 0 CHECK (partial IN (0,1))
 
 | Run kind | `partial` | `test_run_selection` |
 |----------|-----------|----------------------|
-| Full pytest without `--testpilot-select` | `0` | none |
+| Full pytest without test filters | `0` | none |
 | `--testpilot-select` success, **not** shadow, **not** select `fallback_all`, **not** `plugin_error` | **`1`** | all collected, selected 0/1 |
 | `--testpilot-shadow` | `0` | all collected, selected 0/1 |
 | Select `fallback_all` (ran all candidates / effectively full) | `0` | as select mode rows |
 | `plugin_error` fail-open (ran all) | `0` | **no rows**; `meta.plugin_error` |
+| Manual run with a node ID, test path, filter, or `--maxfail` | **`1`** | none |
+| xdist select/shadow fail-open (ran all) | `0` | none; `meta.plugin_error=xdist` |
 
 **Consumers that must ignore `partial=1`:** `base_run` / last-clean-run, features dump / snapshots history, `recent_fail` / `flaky` (P2), coverage-for-history paths (same as synthetic exclusion).
 
@@ -502,7 +505,7 @@ On click & jinja `HEAD~1..HEAD` (or merge-base..HEAD):
 | Time budget vs safe | Safe/force not charged |
 | Selection storage | `test_run_selection` with rank/score/budget/model/safe/mode |
 | Select mode rows | All collected, selected 0/1; deselected absent from `test_results` |
-| Partial runs | `partial=1` for successful subset select; ignored by history |
+| Partial runs | `partial=1` for successful subset select and manually restricted pytest; ignored by history |
 | recent_fail | Last K finished real non-partial runs ≤base, **including failing runs** |
 | non_py_source | fallback_all; default on; extensible allowlist |
 | plugin_error DB | No selection rows; `meta.plugin_error`; `partial=0` |

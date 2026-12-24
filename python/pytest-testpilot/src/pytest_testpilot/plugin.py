@@ -18,7 +18,6 @@ from pytest_testpilot.select import (
     SELECT_TIMEOUT_DEFAULT,
     SelectPlan,
     apply_order,
-    bare_test_id,
     build_select_cmd,
     compute_shadow_meta,
     format_select_summary_line,
@@ -29,6 +28,7 @@ from pytest_testpilot.select import (
     run_auto_index,
     selection_rows_for_db,
     validate_budget_options,
+    validate_select_payload,
 )
 from pytest_testpilot.store import Store, StoreError
 
@@ -149,6 +149,53 @@ def pytest_configure(config: pytest.Config) -> None:
     config.pluginmanager.register(plugin, "testpilot-plugin")
 
 
+def _pytest_run_is_partial(config: pytest.Config, exitstatus: int) -> bool:
+    """Return whether pytest options can omit tests from a normal full run."""
+    option = config.option
+    if any(
+        getattr(option, name, None)
+        for name in (
+            "keyword",
+            "markexpr",
+            "deselect",
+            "ignore",
+            "ignore_glob",
+            "lf",
+            "ff",
+            "nf",
+            "stepwise",
+            "stepwise_skip",
+            "collectonly",
+            "usepdb",
+            "pyargs",
+        )
+    ):
+        return True
+    if int(getattr(option, "maxfail", 0) or 0) > 0:
+        return True
+    if exitstatus not in (int(pytest.ExitCode.OK), int(pytest.ExitCode.TESTS_FAILED)):
+        return True
+
+    test_args = getattr(option, "file_or_dir", None)
+    if test_args is None:
+        args_source = getattr(config, "args_source", None)
+        args_source_type = getattr(pytest.Config, "ArgsSource", None)
+        explicit_source = getattr(args_source_type, "ARGS", None)
+        if args_source is not None and explicit_source is not None and args_source == explicit_source:
+            test_args = getattr(config, "args", ())
+        else:
+            test_args = ()
+    for raw_arg in test_args:
+        if not isinstance(raw_arg, str) or raw_arg.startswith("-"):
+            continue
+        if "::" in raw_arg:
+            return True
+        path = Path(raw_arg)
+        if path.exists() and (path.is_dir() or path.suffix == ".py"):
+            return True
+    return False
+
+
 @dataclass
 class Attempt:
     outcome: str
@@ -192,12 +239,15 @@ class TestPilotPlugin:
     def pytest_collection_modifyitems(
         self, session: pytest.Session, config: pytest.Config, items: list[pytest.Item]
     ) -> None:
-        if self.worker or not (
-            config.getoption("--testpilot-select") or config.getoption("--testpilot-shadow")
-        ):
+        if self.worker or not self._selection_requested():
+            return
+        if self._is_xdist_controller():
             return
         self._all_collected_items = list(items)
         self.select_plan = self._run_select_modifyitems(session, items)
+
+    def _selection_requested(self) -> bool:
+        return bool(self.config.getoption("--testpilot-select") or self.config.getoption("--testpilot-shadow"))
 
     def _run_select_modifyitems(
         self, session: pytest.Session, items: list[pytest.Item]
@@ -262,6 +312,13 @@ class TestPilotPlugin:
             self.errors.append(f"testpilot select: fail-open ({plan.plugin_error})")
             return plan
 
+        protocol_error = validate_select_payload(payload)
+        if protocol_error:
+            plan.plugin_error = protocol_error
+            plan.kept = list(items)
+            self.errors.append(f"testpilot select: fail-open ({protocol_error})")
+            return plan
+
         plan = plan_selection(
             items,
             payload,
@@ -296,6 +353,8 @@ class TestPilotPlugin:
         self.started_at = time.time()
         self.repo_root = self._resolve_repo_root(session)
         self.repo_root_str = str(self.repo_root)
+        if self._selection_requested() and self._is_xdist_controller():
+            self.errors.append("selection unavailable under pytest-xdist; running the full suite")
         try:
             # B6: xdist controller must NOT create Coverage
             if self.worker or not self._is_xdist_controller():
@@ -684,7 +743,7 @@ class TestPilotPlugin:
                 return
         finished = int(time.time())
         meta_obj: dict[str, Any] | None = None
-        partial = False
+        partial = _pytest_run_is_partial(self.config, exitstatus)
         plan = self.select_plan
         if plan is not None:
             meta_obj = {"select": plan.summary}
@@ -694,21 +753,10 @@ class TestPilotPlugin:
                 meta_obj["plugin_error"] = plan.plugin_error
             if plan.shadow and plan.payload:
                 would = {
-                    bare_test_id(r["test_id"])
-                    for r in (plan.payload.get("tests") or [])
-                    if isinstance(r.get("test_id"), str)
+                    str(meta["test_id"])
+                    for meta in plan.per_item.values()
+                    if meta.get("selected") == 1 and isinstance(meta.get("test_id"), str)
                 }
-                for r in plan.payload.get("tests") or []:
-                    tid = r.get("test_id")
-                    if isinstance(tid, str):
-                        would.add(tid)
-                # fallback_all means the suite would have run every candidate;
-                # for shadow metrics treat kept/collected as would-select.
-                if plan.fallback_all:
-                    for item in self._all_collected_items:
-                        tid = self._test_id(item)
-                        would.add(tid)
-                        would.add(bare_test_id(tid))
                 shadow_meta = compute_shadow_meta(
                     self._db_path(),
                     plan.base.sha if plan.base else info.sha,
@@ -724,6 +772,8 @@ class TestPilotPlugin:
                 and plan.ok
             ):
                 partial = True
+        elif self._selection_requested() and self._is_xdist_controller():
+            meta_obj = {"plugin_error": "xdist"}
         meta_json = json.dumps(meta_obj) if meta_obj else None
 
         run_id = self.store.insert_run(

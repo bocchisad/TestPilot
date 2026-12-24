@@ -228,6 +228,10 @@ fn dry_run_backfill_commits_consistent_b_set() {
 fn dry_run_does_not_remove_stale_wt_or_change_files() {
     let tmp = seed_repo();
     let root = tmp.path();
+    // Background Git maintenance is allowed to rewrite .git while the command
+    // runs, which makes a read-only dry-run snapshot flaky on busy repos.
+    git(root, &["config", "gc.auto", "0"]);
+    git(root, &["config", "maintenance.auto", "false"]);
     let wt = root.join(".testpilot/bootstrap/wt-stale");
     fs::create_dir_all(&wt).unwrap();
     fs::write(wt.join("x"), "y").unwrap();
