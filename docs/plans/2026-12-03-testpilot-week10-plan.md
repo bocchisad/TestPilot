@@ -33,7 +33,8 @@
 
 ## Task 2 · Pilot PR #818 — один pair, до 5 минут
 
-- [ ] В одноразовом checkout получить base `3fc9e561ea7e72a95549673d79ebdaf4a9fae829` и head `73d51663b7d560079492f4e0cf0cd86a141ad061`.
+- [x] В отдельном checkout получены base `3fc9e561ea7e72a95549673d79ebdaf4a9fae829` и head `73d51663b7d560079492f4e0cf0cd86a141ad061`.
+  2026-12-26 при подготовке пилота PR #818 открыт. Оба checkout чистые, пять путей diff совпали с `runner-preflight/pair.json`. Полная копия в `.cache/week10/pluggy-full-818` заменяет частичный клон для пилота. Проверены размеры и SHA256 всех 10 файлов из двух манифестов, digest локального Ubuntu PyPy совпал с сохранённым. Прогоны ещё не начаты.
 - [ ] Запустить Ubuntu PyPy CI-equivalent env (`pypy3-coverage`): base ×2, head ×2. Windows job в этот пилот не включать. Проверить локальную фактическую длительность; остановиться на 300s для pair или при ошибке установки/сборки.
 - [ ] После завершения независимо пересчитать stable shared-test positives из четырёх JUnit. Сопоставить IDs с изменёнными/новыми функциями в `testing/test_helpers.py` и `testing/test_pluginmanager.py`; новые тесты не считать.
 - [ ] Показать `test_modified_in_head`, число shared стабильных failures, количество пар с падениями только в изменённых тестовых функциях, и результат по неизменённым тестовым функциям.
