@@ -1138,7 +1138,6 @@ fn fallback_all_reasons<R: GitRepo>(
     }
     let changed_src = src_files(hunks);
     let mut all_paths = repo.list_paths_at_rev(head)?;
-    all_paths.extend(repo.list_paths_at_rev(base)?);
     let n_all_src_py = all_paths
         .iter()
         .filter(|p| p.ends_with(".py") && !is_test_path(p))
@@ -1150,6 +1149,13 @@ fn fallback_all_reasons<R: GitRepo>(
         }
     }
     if safe.non_py_source {
+        // Only package detection needs paths removed since base.
+        if hunks
+            .iter()
+            .any(|h| h.change_type == 'D' || h.old_path.is_some())
+        {
+            all_paths.extend(repo.list_paths_at_rev(base)?);
+        }
         let non_py_hit = hunks.iter().any(|h| {
             [Some(h.path.as_str()), h.old_path.as_deref()]
                 .into_iter()

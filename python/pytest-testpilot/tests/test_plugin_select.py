@@ -239,8 +239,8 @@ def test_param_bare_expands(tmp_path: Path) -> None:
     payload = {
         "model_sha256": "d",
         "schema_version": 3,
-        "n_candidates": 2,
-        "candidate_ids": ["tests/test_p.py::test_p[1]", "tests/test_p.py::test_p[2]"],
+        "n_candidates": 1,
+        "candidate_ids": ["tests/test_p.py::test_p"],
         "n_selected": 1,
         "budget": {"kind": "count", "value": 1},
         "safe": {"enabled": True, "fallback_all": False, "reasons": []},
@@ -259,6 +259,7 @@ def test_param_bare_expands(tmp_path: Path) -> None:
     assert proc.returncode == 0
     db = sqlite3.connect(root / ".testpilot" / "db.sqlite")
     ids = {r[0] for r in db.execute("SELECT t.test_id FROM test_results tr JOIN tests t ON t.id=tr.test_pk")}
+    assert db.execute("SELECT COUNT(*) FROM test_run_selection WHERE selected=1").fetchone()[0] == 2
     assert ids == {"tests/test_p.py::test_p[1]", "tests/test_p.py::test_p[2]"}
 
 

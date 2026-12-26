@@ -231,7 +231,7 @@ Invoke: `testpilot select --format json …` with timeout `--testpilot-select-ti
 
 ### 3.5 Fail-open (plugin_error)
 
-On: missing binary, model error, snapshot error, nonzero exit, timeout (`--testpilot-select-timeout`, default 10s), JSON parse error, or schema validation error → run **all** collected tests; warning; summary `fallback=plugin_error(<kind>)` where `kind ∈ {no_bin, model, snapshot, exit, timeout, json, schema, …}.
+On: missing binary, model error, snapshot error, nonzero exit, timeout (`--testpilot-select-timeout`, default 10s), JSON parse error, or schema validation error → run **all** collected tests; warning; summary `fallback=plugin_error(<kind>)` where `kind ∈ {no_bin, model, snapshot, exit, timeout, json, schema, …}`.
 Never select zero silently. Select failures do **not** fail the pytest session (strict flag remains for DB record path only).
 
 **`plugin_error` + DB (P5):** `mode` would have been `select`, but **do not write any `test_run_selection` rows**; set `test_runs.meta.plugin_error=<kind>`; set **`partial=0`** (full suite ran).
