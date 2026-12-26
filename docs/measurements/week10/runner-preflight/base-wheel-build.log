@@ -1,0 +1,18 @@
+Processing ./.
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: pluggy
+  Building wheel for pluggy (pyproject.toml): started
+  Building wheel for pluggy (pyproject.toml): finished with status 'done'
+  Created wheel for pluggy: filename=pluggy-1.7.1.dev10+g3fc9e561e-py3-none-any.whl size=27449 sha256=b4feebee6c11f75d39f8514a818c4665a0235eaf8041d39a05353990c377d23d
+  Stored in directory: /tmp/pip-ephem-wheel-cache-nc483lny/wheels/41/5a/8c/96dadbb2abff5c68e137bf004a445ed0fb08966a3e62cb6fba
+Successfully built pluggy
+
+--- stderr ---
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: /opt/pypy-env/bin/python -m pip install --upgrade pip

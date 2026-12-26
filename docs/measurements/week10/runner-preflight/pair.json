@@ -1,0 +1,97 @@
+{
+  "base": "3fc9e561ea7e72a95549673d79ebdaf4a9fae829",
+  "base_head_changed_paths": [
+    "changelog/817.bugfix.rst",
+    "src/pluggy/_decorators.py",
+    "src/pluggy/_impl.py",
+    "testing/test_helpers.py",
+    "testing/test_pluginmanager.py"
+  ],
+  "ci_tools": [
+    "4.65.0 from /opt/pypy-env/lib/pypy3.10/site-packages/tox/__init__.py",
+    "Coverage.py, version 7.16.2 without C extension\nFull documentation is at https://coverage.readthedocs.io/en/7.16.2"
+  ],
+  "head": "73d51663b7d560079492f4e0cf0cd86a141ad061",
+  "head_changed_paths": [
+    "changelog/817.bugfix.rst",
+    "src/pluggy/_decorators.py",
+    "src/pluggy/_impl.py",
+    "testing/test_helpers.py",
+    "testing/test_pluginmanager.py"
+  ],
+  "host_platform": "Linux-6.12.76-linuxkit-x86_64-with-glibc2.43",
+  "network_isolation": "unshare --net",
+  "pair_timeout_s": 300,
+  "pr_number": 818,
+  "pytest_started": false,
+  "python": {
+    "implementation": "PyPy",
+    "version": [
+      3,
+      10,
+      16
+    ],
+    "version_string": "3.10.16 (64367dfeb263, Feb 24 2025, 17:31:14)\n[PyPy 7.3.19 with GCC 10.2.1 20210130 (Red Hat 10.2.1-11)]"
+  },
+  "runner_sha256": "dd5a50038feab6f3dabb78e4afcb84e044f490f5d4fd70805de311d5a57e067a",
+  "schema_version": 1,
+  "script_provenance": {
+    "week10_pair_replay.py": {
+      "git_blob_sha1": "810f4017f252bb3ddea59f44bb0d06517ab45872",
+      "sha256": "dd5a50038feab6f3dabb78e4afcb84e044f490f5d4fd70805de311d5a57e067a"
+    },
+    "week9_pytest_observer.py": {
+      "git_blob_sha1": "64ed40e83950f246de74f894c0f4d4c5d148004b",
+      "sha256": "befaf9aa03f06957693a43674a008b6cee50fd2a1011fd67fc56f580738bf85d"
+    }
+  },
+  "setup_steps": [
+    {
+      "exit_code": 0,
+      "name": "base-worktree",
+      "wall_seconds": 0.141
+    },
+    {
+      "exit_code": 0,
+      "name": "head-worktree",
+      "wall_seconds": 0.142
+    },
+    {
+      "exit_code": 0,
+      "name": "runtime-tools",
+      "wall_seconds": 9.7
+    },
+    {
+      "exit_code": 0,
+      "name": "base-wheel",
+      "wall_seconds": 7.608
+    },
+    {
+      "exit_code": 0,
+      "name": "head-wheel",
+      "wall_seconds": 7.068
+    },
+    {
+      "exit_code": 0,
+      "name": "base-tox-setup",
+      "wall_seconds": 12.333
+    },
+    {
+      "exit_code": 0,
+      "name": "head-tox-setup",
+      "wall_seconds": 8.441
+    }
+  ],
+  "setup_wall_seconds": 47.556,
+  "source": "pytest-dev/pluggy",
+  "status": "prepared_no_tests",
+  "wall_seconds": 47.556,
+  "wheel_sha256": {
+    "base": "b4feebee6c11f75d39f8514a818c4665a0235eaf8041d39a05353990c377d23d",
+    "head": "ca0e075311f87a3a9d8e3eea405665d54af60897b286cefff021542fed393ce1"
+  },
+  "worktree_shas": {
+    "base": "3fc9e561ea7e72a95549673d79ebdaf4a9fae829",
+    "head": "73d51663b7d560079492f4e0cf0cd86a141ad061"
+  }
+}

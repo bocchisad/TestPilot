@@ -1,0 +1,1483 @@
+{
+  "alternative_failure_job_audit": {
+    "errors": [],
+    "query_window": {
+      "event": "pull_request",
+      "since": "2026-09-04T00:00:00Z",
+      "until": "2026-12-03T07:38:32Z"
+    },
+    "workflow_failures": [
+      {
+        "failed_jobs": [
+          {
+            "completed_at": "2026-11-02T07:25:23Z",
+            "failed_steps": [
+              "Test with coverage"
+            ],
+            "job": "test (ubuntu-pypy3)",
+            "started_at": "2026-11-02T07:24:26Z"
+          },
+          {
+            "completed_at": "2026-11-02T07:25:23Z",
+            "failed_steps": [
+              "Test without coverage"
+            ],
+            "job": "test (windows-pypy3)",
+            "started_at": "2026-11-02T07:24:22Z"
+          }
+        ],
+        "head_branch": "fix/partial-extra-arguments",
+        "head_repository": "HocVoNgThai/pluggy",
+        "head_sha": "73d51663b7d560079492f4e0cf0cd86a141ad061",
+        "pull_numbers": [],
+        "repo": "pytest-dev/pluggy",
+        "run_attempt": 1,
+        "run_id": 41406047681
+      },
+      {
+        "failed_jobs": [
+          {
+            "completed_at": "2026-10-31T06:32:18Z",
+            "failed_steps": [
+              "Test without coverage"
+            ],
+            "job": "test (ubuntu-benchmark)",
+            "started_at": "2026-10-31T06:31:52Z"
+          }
+        ],
+        "head_branch": "tejesh/fix-historic-registration-cancellation",
+        "head_repository": "tridev-tej/pluggy",
+        "head_sha": "f7e1c4641b272aaaf280433baaf4c13b2732fc82",
+        "pull_numbers": [],
+        "repo": "pytest-dev/pluggy",
+        "run_attempt": 1,
+        "run_id": 41176964513
+      },
+      {
+        "failed_jobs": [
+          {
+            "completed_at": "2026-10-28T16:13:51Z",
+            "failed_steps": [
+              "Test without coverage"
+            ],
+            "job": "test (ubuntu-benchmark)",
+            "started_at": "2026-10-28T16:13:30Z"
+          }
+        ],
+        "head_branch": "fix/monitor-undo-order-20261028",
+        "head_repository": "rupayon123/pluggy",
+        "head_sha": "56db3b71670eac9c32841d0d32a516638e571166",
+        "pull_numbers": [],
+        "repo": "pytest-dev/pluggy",
+        "run_attempt": 1,
+        "run_id": 40723779020
+      },
+      {
+        "failed_jobs": [
+          {
+            "completed_at": "2026-10-28T12:49:11Z",
+            "failed_steps": [
+              "Test without coverage"
+            ],
+            "job": "test (ubuntu-benchmark)",
+            "started_at": "2026-10-28T12:48:50Z"
+          }
+        ],
+        "head_branch": "fix/monitor-undo-order-20261028",
+        "head_repository": "rupayon123/pluggy",
+        "head_sha": "310ebd576e419a63df2541a85748d051c3d24f70",
+        "pull_numbers": [],
+        "repo": "pytest-dev/pluggy",
+        "run_attempt": 1,
+        "run_id": 40690864570
+      },
+      {
+        "failed_jobs": [
+          {
+            "completed_at": "2026-10-28T12:44:44Z",
+            "failed_steps": [
+              "Test without coverage"
+            ],
+            "job": "test (ubuntu-benchmark)",
+            "started_at": "2026-10-28T12:44:21Z"
+          }
+        ],
+        "head_branch": "fix/monitor-undo-order-20261028",
+        "head_repository": "rupayon123/pluggy",
+        "head_sha": "7d7cf40c9302261febbb146654f212cb61c5669a",
+        "pull_numbers": [],
+        "repo": "pytest-dev/pluggy",
+        "run_attempt": 1,
+        "run_id": 40690237256
+      },
+      {
+        "failed_jobs": [],
+        "head_branch": "docs/directory-plugin-example-258",
+        "head_repository": "starx710/pluggy",
+        "head_sha": "90e19c2d62cf7019603e9b75c8d7d4381fa1b469",
+        "pull_numbers": [],
+        "repo": "pytest-dev/pluggy",
+        "run_attempt": 1,
+        "run_id": 38526870622
+      },
+      {
+        "failed_jobs": [],
+        "head_branch": "fix-hookspec-validation-761",
+        "head_repository": "starx710/pluggy",
+        "head_sha": "ba8d5820d0b8ae3a803b4df4b4e0ff7dc279a796",
+        "pull_numbers": [],
+        "repo": "pytest-dev/pluggy",
+        "run_attempt": 1,
+        "run_id": 38495743761
+      },
+      {
+        "failed_jobs": [],
+        "head_branch": "fix-hookspec-validation-761",
+        "head_repository": "starx710/pluggy",
+        "head_sha": "1c62d196d2111dc7d36b638bbb551b507e8aa4a9",
+        "pull_numbers": [],
+        "repo": "pytest-dev/pluggy",
+        "run_attempt": 1,
+        "run_id": 38495177557
+      },
+      {
+        "failed_jobs": [
+          {
+            "completed_at": "2026-09-22T20:25:44Z",
+            "failed_steps": [
+              "Test without coverage"
+            ],
+            "job": "test (ubuntu-benchmark)",
+            "started_at": "2026-09-22T20:25:23Z"
+          }
+        ],
+        "head_branch": "default-precedence",
+        "head_repository": "bluetech/pluggy",
+        "head_sha": "6555949386e208a9e3e5e0e4e55f0df251632cbc",
+        "pull_numbers": [],
+        "repo": "pytest-dev/pluggy",
+        "run_attempt": 1,
+        "run_id": 35780131175
+      },
+      {
+        "failed_jobs": [],
+        "head_branch": "save",
+        "head_repository": "pallets/werkzeug",
+        "head_sha": "bf09200ef65bf9f4be5f0222b44e51980b7db6aa",
+        "pull_numbers": [],
+        "repo": "pallets/werkzeug",
+        "run_attempt": 1,
+        "run_id": 42672144325
+      },
+      {
+        "failed_jobs": [
+          {
+            "completed_at": "2026-11-09T01:42:19Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run"
+            ],
+            "job": "Mac",
+            "started_at": "2026-11-09T01:27:59Z"
+          }
+        ],
+        "head_branch": "macos",
+        "head_repository": "pallets/werkzeug",
+        "head_sha": "31fd4162f35665a764004043a3773cec4b40b8bb",
+        "pull_numbers": [],
+        "repo": "pallets/werkzeug",
+        "run_attempt": 1,
+        "run_id": 42545684045
+      },
+      {
+        "failed_jobs": [
+          {
+            "completed_at": "2026-10-14T15:36:46Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run -e typing"
+            ],
+            "job": "typing",
+            "started_at": "2026-10-14T15:36:28Z"
+          }
+        ],
+        "head_branch": "dev-server-close",
+        "head_repository": "pallets/werkzeug",
+        "head_sha": "ccf50ac1ec68b70b6aece10e28c0aa7ccfad61a2",
+        "pull_numbers": [],
+        "repo": "pallets/werkzeug",
+        "run_attempt": 1,
+        "run_id": 38590812997
+      },
+      {
+        "failed_jobs": [
+          {
+            "completed_at": "2026-10-13T22:44:12Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run -e typing"
+            ],
+            "job": "typing",
+            "started_at": "2026-10-13T22:43:58Z"
+          }
+        ],
+        "head_branch": "cleanup-response",
+        "head_repository": "pallets/werkzeug",
+        "head_sha": "a17d05a3d7f1fa48b10e343ae9a6c647ed199e78",
+        "pull_numbers": [],
+        "repo": "pallets/werkzeug",
+        "run_attempt": 1,
+        "run_id": 38479725181
+      },
+      {
+        "failed_jobs": [
+          {
+            "completed_at": "2026-09-25T17:03:28Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run -e typing"
+            ],
+            "job": "typing",
+            "started_at": "2026-09-25T17:03:15Z"
+          }
+        ],
+        "head_branch": "deprecate-populate_request",
+        "head_repository": "pallets/werkzeug",
+        "head_sha": "8f2771a13fa090ec87e29add513535ae6cb8d5da",
+        "pull_numbers": [],
+        "repo": "pallets/werkzeug",
+        "run_attempt": 1,
+        "run_id": 36164674192
+      },
+      {
+        "failed_jobs": [
+          {
+            "completed_at": "2026-09-24T20:53:37Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run"
+            ],
+            "job": "3.11",
+            "started_at": "2026-09-24T20:53:16Z"
+          },
+          {
+            "completed_at": "2026-09-24T20:53:47Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run"
+            ],
+            "job": "3.14",
+            "started_at": "2026-09-24T20:53:16Z"
+          },
+          {
+            "completed_at": "2026-09-24T20:53:59Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run"
+            ],
+            "job": "PyPy",
+            "started_at": "2026-09-24T20:53:16Z"
+          },
+          {
+            "completed_at": "2026-09-24T20:53:40Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run"
+            ],
+            "job": "Mac",
+            "started_at": "2026-09-24T20:53:20Z"
+          },
+          {
+            "completed_at": "2026-09-24T20:54:09Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run"
+            ],
+            "job": "Windows",
+            "started_at": "2026-09-24T20:53:18Z"
+          },
+          {
+            "completed_at": "2026-09-24T20:53:37Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run"
+            ],
+            "job": "3.13",
+            "started_at": "2026-09-24T20:53:16Z"
+          },
+          {
+            "completed_at": "2026-09-24T20:53:33Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run"
+            ],
+            "job": "3.10",
+            "started_at": "2026-09-24T20:53:16Z"
+          },
+          {
+            "completed_at": "2026-09-24T20:53:56Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run"
+            ],
+            "job": "3.15",
+            "started_at": "2026-09-24T20:53:17Z"
+          },
+          {
+            "completed_at": "2026-09-24T20:53:46Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run"
+            ],
+            "job": "3.14t",
+            "started_at": "2026-09-24T20:53:16Z"
+          },
+          {
+            "completed_at": "2026-09-24T20:53:37Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run"
+            ],
+            "job": "3.12",
+            "started_at": "2026-09-24T20:53:17Z"
+          }
+        ],
+        "head_branch": "etag",
+        "head_repository": "pallets/werkzeug",
+        "head_sha": "1cad723f9602da5609caf60ae0b1d3329a2157a2",
+        "pull_numbers": [],
+        "repo": "pallets/werkzeug",
+        "run_attempt": 1,
+        "run_id": 36057874306
+      },
+      {
+        "failed_jobs": [
+          {
+            "completed_at": "2026-09-13T00:09:26Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run"
+            ],
+            "job": "3.13",
+            "started_at": "2026-09-13T00:09:05Z"
+          },
+          {
+            "completed_at": "2026-09-13T00:09:36Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run"
+            ],
+            "job": "3.15",
+            "started_at": "2026-09-13T00:09:05Z"
+          },
+          {
+            "completed_at": "2026-09-13T00:09:26Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run"
+            ],
+            "job": "3.14",
+            "started_at": "2026-09-13T00:09:05Z"
+          },
+          {
+            "completed_at": "2026-09-13T00:09:38Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run"
+            ],
+            "job": "3.14t",
+            "started_at": "2026-09-13T00:09:05Z"
+          },
+          {
+            "completed_at": "2026-09-13T00:09:35Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run"
+            ],
+            "job": "Mac",
+            "started_at": "2026-09-13T00:09:11Z"
+          },
+          {
+            "completed_at": "2026-09-13T00:09:28Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run"
+            ],
+            "job": "3.10",
+            "started_at": "2026-09-13T00:09:05Z"
+          },
+          {
+            "completed_at": "2026-09-13T00:09:49Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run"
+            ],
+            "job": "Windows",
+            "started_at": "2026-09-13T00:09:06Z"
+          },
+          {
+            "completed_at": "2026-09-13T00:09:25Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run"
+            ],
+            "job": "3.12",
+            "started_at": "2026-09-13T00:09:05Z"
+          },
+          {
+            "completed_at": "2026-09-13T00:09:26Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run"
+            ],
+            "job": "3.11",
+            "started_at": "2026-09-13T00:09:05Z"
+          },
+          {
+            "completed_at": "2026-09-13T00:09:49Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run"
+            ],
+            "job": "PyPy",
+            "started_at": "2026-09-13T00:09:05Z"
+          }
+        ],
+        "head_branch": "test/http-accept-mimetype-matching",
+        "head_repository": "gcoinstash-cmd/werkzeug",
+        "head_sha": "bb9c27fb2d425c70977b304b18b448d6525c800f",
+        "pull_numbers": [],
+        "repo": "pallets/werkzeug",
+        "run_attempt": 1,
+        "run_id": 34727229122
+      },
+      {
+        "failed_jobs": [
+          {
+            "completed_at": "2026-10-07T13:48:25Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run"
+            ],
+            "job": "Development Versions",
+            "started_at": "2026-10-07T13:48:13Z"
+          }
+        ],
+        "head_branch": "drop-eol-python",
+        "head_repository": "pallets/flask",
+        "head_sha": "7689f98403e2c0b0bc8d1031e60f8cff2620e86a",
+        "pull_numbers": [],
+        "repo": "pallets/flask",
+        "run_attempt": 1,
+        "run_id": 37631414474
+      },
+      {
+        "failed_jobs": [
+          {
+            "completed_at": "2026-09-13T00:08:58Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run"
+            ],
+            "job": "Development Versions",
+            "started_at": "2026-09-13T00:08:42Z"
+          }
+        ],
+        "head_branch": "test/json-response-header-invariants",
+        "head_repository": "gcoinstash-cmd/flask",
+        "head_sha": "afe8961b7cb16262aec39d141452918147ec3af7",
+        "pull_numbers": [],
+        "repo": "pallets/flask",
+        "run_attempt": 1,
+        "run_id": 34727211010
+      },
+      {
+        "failed_jobs": [
+          {
+            "completed_at": "2026-09-11T04:14:43Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run"
+            ],
+            "job": "Development Versions",
+            "started_at": "2026-09-11T04:14:26Z"
+          }
+        ],
+        "head_branch": "fix/add-cloudflare-hosting-docs",
+        "head_repository": "Spidy092/flask",
+        "head_sha": "b9c4d39ed7ded2a7f2ab2ad1aa9c33dd147c82cd",
+        "pull_numbers": [],
+        "repo": "pallets/flask",
+        "run_attempt": 1,
+        "run_id": 34561453561
+      },
+      {
+        "failed_jobs": [
+          {
+            "completed_at": "2026-09-08T16:28:44Z",
+            "failed_steps": [
+              "Run uv run --locked --no-default-groups --group dev tox run"
+            ],
+            "job": "Development Versions",
+            "started_at": "2026-09-08T16:28:32Z"
+          }
+        ],
+        "head_branch": "docs/session-g-rst-markup",
+        "head_repository": "simpleqt/flask",
+        "head_sha": "baa684c39c5a27568fc202d681744e2c02d87ea8",
+        "pull_numbers": [],
+        "repo": "pallets/flask",
+        "run_attempt": 1,
+        "run_id": 34251262977
+      },
+      {
+        "failed_jobs": [
+          {
+            "completed_at": "2026-09-08T12:55:30Z",
+            "failed_steps": [
+              "Run uv run --locked tox run -e typing"
+            ],
+            "job": "typing",
+            "started_at": "2026-09-08T12:55:07Z"
+          }
+        ],
+        "head_branch": "archeo-fix/complexity-851886928bd3",
+        "head_repository": "GabrielMella/itsdangerous",
+        "head_sha": "974a575337fd10f03e812fd0586bcc32affd3805",
+        "pull_numbers": [],
+        "repo": "pallets/itsdangerous",
+        "run_attempt": 1,
+        "run_id": 34228828441
+      },
+      {
+        "failed_jobs": [
+          {
+            "completed_at": "2026-09-08T12:54:41Z",
+            "failed_steps": [
+              "Run uv run --locked tox run -e typing"
+            ],
+            "job": "typing",
+            "started_at": "2026-09-08T12:54:13Z"
+          }
+        ],
+        "head_branch": "archeo-fix/complexity-851886928bd3",
+        "head_repository": "GabrielMella/itsdangerous",
+        "head_sha": "871c3641d2b1ef6d6e406fa748c0194a648e122e",
+        "pull_numbers": [],
+        "repo": "pallets/itsdangerous",
+        "run_attempt": 1,
+        "run_id": 34228740862
+      }
+    ]
+  },
+  "alternative_workflow_activity": [
+    {
+      "all_runs_paginated": true,
+      "conclusions": {
+        "failure": 9,
+        "success": 254
+      },
+      "repo": "pytest-dev/pluggy",
+      "returned": 263,
+      "total_count": 263,
+      "unique_heads": 261,
+      "window_end": "2026-12-03T07:38:32Z",
+      "window_start": "2026-09-04T00:00:00Z",
+      "workflow_id": 40560114
+    },
+    {
+      "all_runs_paginated": true,
+      "conclusions": {
+        "cancelled": 12,
+        "failure": 7,
+        "success": 63
+      },
+      "repo": "pallets/werkzeug",
+      "returned": 82,
+      "total_count": 82,
+      "unique_heads": 82,
+      "window_end": "2026-12-03T07:38:32Z",
+      "window_start": "2026-09-04T00:00:00Z",
+      "workflow_id": 1319837
+    },
+    {
+      "all_runs_paginated": true,
+      "conclusions": {
+        "failure": 4,
+        "success": 2
+      },
+      "repo": "pallets/flask",
+      "returned": 6,
+      "total_count": 6,
+      "unique_heads": 6,
+      "window_end": "2026-12-03T07:38:32Z",
+      "window_start": "2026-09-04T00:00:00Z",
+      "workflow_id": 1367898
+    },
+    {
+      "all_runs_paginated": true,
+      "conclusions": {
+        "failure": 2,
+        "success": 3
+      },
+      "repo": "pallets/itsdangerous",
+      "returned": 5,
+      "total_count": 5,
+      "unique_heads": 5,
+      "window_end": "2026-12-03T07:38:32Z",
+      "window_start": "2026-09-04T00:00:00Z",
+      "workflow_id": 1278724
+    }
+  ],
+  "captured_at_utc": "2026-12-03T07:38:32Z",
+  "interpretation": "Run conclusions and failed tox steps are screening signals only. They are not confirmed positive labels; exact PR membership, test replay, and review remain required.",
+  "jinja": {
+    "fresh_query": {
+      "query": "repos/pallets/jinja/actions/workflows/1367522/runs?event=pull_request&created=2026-12-02T21:06:16Z..2026-12-03T07:38:32Z",
+      "total_count": 0
+    },
+    "input_query": "repos/pallets/jinja/actions/workflows/1367522/runs?event=pull_request&status=failure&per_page=100",
+    "input_snapshot": "docs/measurements/week9/jinja-ci-planning-snapshot.json",
+    "new_failure_heads": [
+      {
+        "head_branch": "fix/issue-2180-xrepo",
+        "head_repository": "sanyamk23/jinja",
+        "head_sha": "a8db1e620a8ca227283219b2385ce8d314b135a4",
+        "prior_w7": true,
+        "pull_request_refs": [],
+        "pulls_by_fork_branch": [
+          {
+            "base_sha": "5ef70112a1ff19c05324ff889dd30405b1002044",
+            "head_sha": "fd2b23bcb60b53f8a5cd3e543dcdbeaff0d98601",
+            "labels": [
+              "rejected AI"
+            ],
+            "membership": "commit_member",
+            "merged_at": null,
+            "number": 2256,
+            "state": "closed",
+            "title": "[rejected AI] LRUCache TypeError on Python 3.14 with unhashable keys"
+          }
+        ],
+        "runs": [
+          {
+            "failed_test_jobs": [
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.13"
+                ],
+                "job_name": "3.13"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.12"
+                ],
+                "job_name": "3.12"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e pypy3.11"
+                ],
+                "job_name": "PyPy"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.13"
+                ],
+                "job_name": "Mac"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.13"
+                ],
+                "job_name": "Windows"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.11"
+                ],
+                "job_name": "3.11"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.10"
+                ],
+                "job_name": "3.10"
+              }
+            ],
+            "run_attempt": 1,
+            "run_id": 33426271547,
+            "url": "https://github.com/pallets/jinja/actions/runs/33426271547"
+          }
+        ]
+      },
+      {
+        "head_branch": "fix/lrucache-python-3.14",
+        "head_repository": "sanyamk23/jinja",
+        "head_sha": "c1552d03eec2a3e1b08019854cde75e92deb890e",
+        "prior_w7": false,
+        "pull_request_refs": [],
+        "pulls_by_fork_branch": [
+          {
+            "base_sha": "5ef70112a1ff19c05324ff889dd30405b1002044",
+            "head_sha": "25a4fa8cda83c9beb3d096176d0830eed72ad198",
+            "labels": [
+              "rejected AI"
+            ],
+            "membership": "branch_only",
+            "merged_at": null,
+            "number": 2255,
+            "state": "closed",
+            "title": "[rejected AI] LRUCache TypeError on Python 3.14 with unhashable keys"
+          }
+        ],
+        "runs": [
+          {
+            "failed_test_jobs": [
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.12"
+                ],
+                "job_name": "3.12"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.13"
+                ],
+                "job_name": "Mac"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.13"
+                ],
+                "job_name": "Windows"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e pypy3.11"
+                ],
+                "job_name": "PyPy"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.11"
+                ],
+                "job_name": "3.11"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.13"
+                ],
+                "job_name": "3.13"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.10"
+                ],
+                "job_name": "3.10"
+              }
+            ],
+            "run_attempt": 1,
+            "run_id": 33423637833,
+            "url": "https://github.com/pallets/jinja/actions/runs/33423637833"
+          }
+        ]
+      },
+      {
+        "head_branch": "fix/safe-const-repr",
+        "head_repository": "truongsontung/jinja",
+        "head_sha": "8055700d5273351b18cb3567e7173a7809794cda",
+        "prior_w7": true,
+        "pull_request_refs": [],
+        "pulls_by_fork_branch": [
+          {
+            "base_sha": "5ef70112a1ff19c05324ff889dd30405b1002044",
+            "head_sha": "60a14127966e787c09373b81ace69e8467896f71",
+            "labels": [],
+            "membership": "commit_member",
+            "merged_at": null,
+            "number": 2242,
+            "state": "closed",
+            "title": "fix: prevent code injection via unsafe __repr__ in Const and TemplateData nodes"
+          }
+        ],
+        "runs": [
+          {
+            "failed_test_jobs": [
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.12"
+                ],
+                "job_name": "3.12"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.13"
+                ],
+                "job_name": "Windows"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.11"
+                ],
+                "job_name": "3.11"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.13"
+                ],
+                "job_name": "3.13"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.13"
+                ],
+                "job_name": "Mac"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.10"
+                ],
+                "job_name": "3.10"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e pypy3.11"
+                ],
+                "job_name": "PyPy"
+              }
+            ],
+            "run_attempt": 1,
+            "run_id": 32722085712,
+            "url": "https://github.com/pallets/jinja/actions/runs/32722085712"
+          }
+        ]
+      },
+      {
+        "head_branch": "fix/safe-const-repr",
+        "head_repository": "truongsontung/jinja",
+        "head_sha": "e80befd76eccaa0e50bf97efc2f83ae2130955b5",
+        "prior_w7": true,
+        "pull_request_refs": [],
+        "pulls_by_fork_branch": [
+          {
+            "base_sha": "5ef70112a1ff19c05324ff889dd30405b1002044",
+            "head_sha": "60a14127966e787c09373b81ace69e8467896f71",
+            "labels": [],
+            "membership": "commit_member",
+            "merged_at": null,
+            "number": 2242,
+            "state": "closed",
+            "title": "fix: prevent code injection via unsafe __repr__ in Const and TemplateData nodes"
+          }
+        ],
+        "runs": [
+          {
+            "failed_test_jobs": [
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.11"
+                ],
+                "job_name": "3.11"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.12"
+                ],
+                "job_name": "3.12"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.13"
+                ],
+                "job_name": "Mac"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.13"
+                ],
+                "job_name": "3.13"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e pypy3.11"
+                ],
+                "job_name": "PyPy"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.13"
+                ],
+                "job_name": "Windows"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.10"
+                ],
+                "job_name": "3.10"
+              }
+            ],
+            "run_attempt": 1,
+            "run_id": 32722017307,
+            "url": "https://github.com/pallets/jinja/actions/runs/32722017307"
+          }
+        ]
+      },
+      {
+        "head_branch": "fix/2092-compile-syntaxerror",
+        "head_repository": "stantheman0128/jinja",
+        "head_sha": "3dc80efcb9b45ec057a8c755a8dbc4eb73752d54",
+        "prior_w7": true,
+        "pull_request_refs": [],
+        "pulls_by_fork_branch": [
+          {
+            "base_sha": "5ef70112a1ff19c05324ff889dd30405b1002044",
+            "head_sha": "caa6c66812f4865cd2187e0483d387291d4ff418",
+            "labels": [],
+            "membership": "commit_member",
+            "merged_at": null,
+            "number": 2240,
+            "state": "closed",
+            "title": "wrap generated SyntaxError as TemplateSyntaxError"
+          }
+        ],
+        "runs": [
+          {
+            "failed_test_jobs": [
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e pypy3.11"
+                ],
+                "job_name": "PyPy"
+              }
+            ],
+            "run_attempt": 1,
+            "run_id": 32680541073,
+            "url": "https://github.com/pallets/jinja/actions/runs/32680541073"
+          }
+        ]
+      },
+      {
+        "head_branch": "fix/slice-filter-extra-fill-item",
+        "head_repository": "xbrxr03/jinja",
+        "head_sha": "5932ab0222b701614c0efe095a5e564a4f2d900c",
+        "prior_w7": false,
+        "pull_request_refs": [],
+        "pulls_by_fork_branch": [
+          {
+            "base_sha": "5ef70112a1ff19c05324ff889dd30405b1002044",
+            "head_sha": "5932ab0222b701614c0efe095a5e564a4f2d900c",
+            "labels": [],
+            "membership": "head",
+            "merged_at": null,
+            "number": 2196,
+            "state": "closed",
+            "title": "AI spam"
+          }
+        ],
+        "runs": [
+          {
+            "failed_test_jobs": [
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.11"
+                ],
+                "job_name": "3.11"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.13"
+                ],
+                "job_name": "Windows"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e pypy3.11"
+                ],
+                "job_name": "PyPy"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.10"
+                ],
+                "job_name": "3.10"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.12"
+                ],
+                "job_name": "3.12"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.13"
+                ],
+                "job_name": "3.13"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.13"
+                ],
+                "job_name": "Mac"
+              }
+            ],
+            "run_attempt": 1,
+            "run_id": 27934105498,
+            "url": "https://github.com/pallets/jinja/actions/runs/27934105498"
+          }
+        ]
+      },
+      {
+        "head_branch": "fix/issue-1156",
+        "head_repository": "manupareekk/jinja",
+        "head_sha": "adb14260df3f39bc6124d6f57b900f8565f6a25e",
+        "prior_w7": true,
+        "pull_request_refs": [],
+        "pulls_by_fork_branch": [
+          {
+            "base_sha": "5ef70112a1ff19c05324ff889dd30405b1002044",
+            "head_sha": "adb14260df3f39bc6124d6f57b900f8565f6a25e",
+            "labels": [],
+            "membership": "head",
+            "merged_at": null,
+            "number": 2189,
+            "state": "closed",
+            "title": "AI slop"
+          }
+        ],
+        "runs": [
+          {
+            "failed_test_jobs": [
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.13"
+                ],
+                "job_name": "Windows"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e pypy3.11"
+                ],
+                "job_name": "PyPy"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.12"
+                ],
+                "job_name": "3.12"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.11"
+                ],
+                "job_name": "3.11"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.13"
+                ],
+                "job_name": "3.13"
+              },
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.10"
+                ],
+                "job_name": "3.10"
+              }
+            ],
+            "run_attempt": 1,
+            "run_id": 27648328713,
+            "url": "https://github.com/pallets/jinja/actions/runs/27648328713"
+          }
+        ]
+      },
+      {
+        "head_branch": "fix/issue-1156",
+        "head_repository": "manupareekk/jinja",
+        "head_sha": "d8b0b8863f0453e723c452c6489b9ce416c35a5f",
+        "prior_w7": true,
+        "pull_request_refs": [],
+        "pulls_by_fork_branch": [
+          {
+            "base_sha": "5ef70112a1ff19c05324ff889dd30405b1002044",
+            "head_sha": "adb14260df3f39bc6124d6f57b900f8565f6a25e",
+            "labels": [],
+            "membership": "commit_member",
+            "merged_at": null,
+            "number": 2189,
+            "state": "closed",
+            "title": "AI slop"
+          }
+        ],
+        "runs": [
+          {
+            "failed_test_jobs": [
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e py3.13"
+                ],
+                "job_name": "Windows"
+              }
+            ],
+            "run_attempt": 1,
+            "run_id": 27648278786,
+            "url": "https://github.com/pallets/jinja/actions/runs/27648278786"
+          }
+        ]
+      },
+      {
+        "head_branch": "harden-workflow-security",
+        "head_repository": "Alb3e3/jinja",
+        "head_sha": "1a563d1d0d500233ef967093825e7e0e87840c61",
+        "prior_w7": false,
+        "pull_request_refs": [],
+        "pulls_by_fork_branch": [
+          {
+            "base_sha": "5ef70112a1ff19c05324ff889dd30405b1002044",
+            "head_sha": "1a563d1d0d500233ef967093825e7e0e87840c61",
+            "labels": [],
+            "membership": "head",
+            "merged_at": null,
+            "number": 2184,
+            "state": "closed",
+            "title": "AI spam"
+          }
+        ],
+        "runs": [
+          {
+            "failed_test_jobs": [
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e pypy3.11"
+                ],
+                "job_name": "PyPy"
+              }
+            ],
+            "run_attempt": 1,
+            "run_id": 27339646104,
+            "url": "https://github.com/pallets/jinja/actions/runs/27339646104"
+          }
+        ]
+      },
+      {
+        "head_branch": "fix-indent-empty-first-2176",
+        "head_repository": "wayyoungboy/jinja",
+        "head_sha": "a15b318bea0951d1b47758c222c81e69e134a261",
+        "prior_w7": false,
+        "pull_request_refs": [],
+        "pulls_by_fork_branch": [
+          {
+            "base_sha": "5ef70112a1ff19c05324ff889dd30405b1002044",
+            "head_sha": "a15b318bea0951d1b47758c222c81e69e134a261",
+            "labels": [],
+            "membership": "head",
+            "merged_at": null,
+            "number": 2183,
+            "state": "closed",
+            "title": "AI spam"
+          }
+        ],
+        "runs": [
+          {
+            "failed_test_jobs": [
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e pypy3.11"
+                ],
+                "job_name": "PyPy"
+              }
+            ],
+            "run_attempt": 1,
+            "run_id": 27074945381,
+            "url": "https://github.com/pallets/jinja/actions/runs/27074945381"
+          }
+        ]
+      },
+      {
+        "head_branch": "fix/string-regex-backtracking",
+        "head_repository": "goingforstudying-ctrl/jinja",
+        "head_sha": "e1e14e0cce0f77d8907c36c42892ba4c3241ffbe",
+        "prior_w7": true,
+        "pull_request_refs": [],
+        "pulls_by_fork_branch": [
+          {
+            "base_sha": "5ef70112a1ff19c05324ff889dd30405b1002044",
+            "head_sha": "e1e14e0cce0f77d8907c36c42892ba4c3241ffbe",
+            "labels": [],
+            "membership": "head",
+            "merged_at": null,
+            "number": 2182,
+            "state": "closed",
+            "title": "AI spam"
+          }
+        ],
+        "runs": [
+          {
+            "failed_test_jobs": [
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e pypy3.11"
+                ],
+                "job_name": "PyPy"
+              }
+            ],
+            "run_attempt": 1,
+            "run_id": 27060603318,
+            "url": "https://github.com/pallets/jinja/actions/runs/27060603318"
+          }
+        ]
+      },
+      {
+        "head_branch": "fix/string-regex-backtracking",
+        "head_repository": "goingforstudying-ctrl/jinja",
+        "head_sha": "bbe3b8441a1c98f551d5b631d6889a34f6f44cd3",
+        "prior_w7": true,
+        "pull_request_refs": [],
+        "pulls_by_fork_branch": [
+          {
+            "base_sha": "5ef70112a1ff19c05324ff889dd30405b1002044",
+            "head_sha": "e1e14e0cce0f77d8907c36c42892ba4c3241ffbe",
+            "labels": [],
+            "membership": "commit_member",
+            "merged_at": null,
+            "number": 2182,
+            "state": "closed",
+            "title": "AI spam"
+          }
+        ],
+        "runs": [
+          {
+            "failed_test_jobs": [
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e pypy3.11"
+                ],
+                "job_name": "PyPy"
+              }
+            ],
+            "run_attempt": 1,
+            "run_id": 27060428056,
+            "url": "https://github.com/pallets/jinja/actions/runs/27060428056"
+          }
+        ]
+      },
+      {
+        "head_branch": "fix/string-regex-backtracking",
+        "head_repository": "goingforstudying-ctrl/jinja",
+        "head_sha": "86dd7d372f0d189952f5a50fec8dad0a9b633550",
+        "prior_w7": true,
+        "pull_request_refs": [],
+        "pulls_by_fork_branch": [
+          {
+            "base_sha": "5ef70112a1ff19c05324ff889dd30405b1002044",
+            "head_sha": "e1e14e0cce0f77d8907c36c42892ba4c3241ffbe",
+            "labels": [],
+            "membership": "commit_member",
+            "merged_at": null,
+            "number": 2182,
+            "state": "closed",
+            "title": "AI spam"
+          }
+        ],
+        "runs": [
+          {
+            "failed_test_jobs": [
+              {
+                "failed_steps": [
+                  "Run uv run --locked tox run -e pypy3.11"
+                ],
+                "job_name": "PyPy"
+              }
+            ],
+            "run_attempt": 1,
+            "run_id": 27060413350,
+            "url": "https://github.com/pallets/jinja/actions/runs/27060413350"
+          }
+        ]
+      }
+    ],
+    "new_vs_w7_inventory": 4,
+    "repo": "pallets/jinja",
+    "unique_heads": 48,
+    "unique_heads_with_failed_tox_test_step": 13,
+    "workflow_id": 1367522,
+    "workflow_runs": 49
+  },
+  "local_replay_environment": {
+    "checked_at_utc": "2026-12-03T17:00:56Z",
+    "coverage": "7.16.2",
+    "docker_cli_available": true,
+    "docker_daemon_available": true,
+    "docker_host_architecture": "linux/aarch64",
+    "docker_server_version": "29.6.2",
+    "host_pypy3_available": false,
+    "isolated_pypy_runtime_available": true,
+    "network_namespace_preflight": "passed: unshare --net",
+    "pytest_replay_performed": false,
+    "python3_13_available": true,
+    "python3_13_version": "3.13.18",
+    "replay_architecture": "linux/amd64 (emulated)",
+    "runtime_image": {
+      "base_image": "ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd",
+      "image_digest": "sha256:5af692b6b5206da1a4a5fd4ede96ea1cabe723b22f051d30d34a0743f0dd0b19",
+      "pypy": "3.10.16 / PyPy 7.3.19",
+      "pypy_source_image": "pypy:3.10-slim@sha256:5d18aa0232059c991ff8d52f1b528a6ff8f55c86154ba248a270a6eb90975f3a",
+      "recipe_path": "runner-preflight/Dockerfile",
+      "recipe_sha256": "2ab5370d6e2f3096cfa005def0382420025bc7bfcb0d54b8609859926d91e1ff",
+      "sqlite_runtime": "libsqlite3-0 3.46.1-9ubuntu0.5",
+      "tag": "testpilot-week10-ubuntu-pypy:local"
+    },
+    "setup_only_run": {
+      "artifact_path": "runner-preflight/",
+      "manifest_verified": true,
+      "pip_cache_warm": true,
+      "pytest_started": false,
+      "status": "prepared_no_tests",
+      "wall_seconds": 47.556
+    },
+    "static_preflight": {
+      "artifact_path": "runner-static-preflight/",
+      "pytest_started": false,
+      "status": "preflight_ready",
+      "wall_seconds": 0.582
+    },
+    "tox": "4.65.0",
+    "uv_available": false
+  },
+  "schema_version": 1,
+  "selected_pilot_candidate": {
+    "changed_paths": [
+      "changelog/817.bugfix.rst",
+      "src/pluggy/_decorators.py",
+      "src/pluggy/_impl.py",
+      "testing/test_helpers.py",
+      "testing/test_pluginmanager.py"
+    ],
+    "ci_failure_audit": {
+      "all_failed_functions_added_in_head": true,
+      "classification_note": "All failed IDs from the Ubuntu PyPy CI run belong to functions absent in base and added in head. This is one CI run, not a four-run replay label.",
+      "failed_test_count": 20,
+      "failed_test_ids": [
+        "testing/test_helpers.py::test_varnames_partial[positional]",
+        "testing/test_helpers.py::test_varnames_partial[keyword]",
+        "testing/test_helpers.py::test_varnames_partial_middle_keyword",
+        "testing/test_helpers.py::test_varnames_partial_decorator",
+        "testing/test_helpers.py::test_varnames_partial_wrapper_metadata",
+        "testing/test_helpers.py::test_varnames_partial_bound_method",
+        "testing/test_helpers.py::test_varnames_signature_error[function1-ValueError]",
+        "testing/test_pluginmanager.py::test_call_extra_partial_signature[False-False-positional]",
+        "testing/test_pluginmanager.py::test_call_extra_partial_signature[False-False-keyword]",
+        "testing/test_pluginmanager.py::test_call_extra_partial_signature[False-False-middle_keyword]",
+        "testing/test_pluginmanager.py::test_call_extra_partial_signature[False-True-positional]",
+        "testing/test_pluginmanager.py::test_call_extra_partial_signature[False-True-keyword]",
+        "testing/test_pluginmanager.py::test_call_extra_partial_signature[False-True-middle_keyword]",
+        "testing/test_pluginmanager.py::test_call_extra_partial_signature[True-False-positional]",
+        "testing/test_pluginmanager.py::test_call_extra_partial_signature[True-False-keyword]",
+        "testing/test_pluginmanager.py::test_call_extra_partial_signature[True-False-middle_keyword]",
+        "testing/test_pluginmanager.py::test_call_extra_partial_signature[True-True-positional]",
+        "testing/test_pluginmanager.py::test_call_extra_partial_signature[True-True-keyword]",
+        "testing/test_pluginmanager.py::test_call_extra_partial_signature[True-True-middle_keyword]",
+        "testing/test_pluginmanager.py::test_call_extra_uninspectable_signature"
+      ],
+      "function_presence": [
+        {
+          "function": "test_call_extra_partial_signature",
+          "present_in_base": false,
+          "present_in_head": true
+        },
+        {
+          "function": "test_call_extra_uninspectable_signature",
+          "present_in_base": false,
+          "present_in_head": true
+        },
+        {
+          "function": "test_varnames_partial",
+          "present_in_base": false,
+          "present_in_head": true
+        },
+        {
+          "function": "test_varnames_partial_bound_method",
+          "present_in_base": false,
+          "present_in_head": true
+        },
+        {
+          "function": "test_varnames_partial_decorator",
+          "present_in_base": false,
+          "present_in_head": true
+        },
+        {
+          "function": "test_varnames_partial_middle_keyword",
+          "present_in_base": false,
+          "present_in_head": true
+        },
+        {
+          "function": "test_varnames_partial_wrapper_metadata",
+          "present_in_base": false,
+          "present_in_head": true
+        },
+        {
+          "function": "test_varnames_signature_error",
+          "present_in_base": false,
+          "present_in_head": true
+        }
+      ],
+      "job_id": 125148301034,
+      "job_name": "test (ubuntu-pypy3)",
+      "job_run_id": 41406047681,
+      "new_failed_test_function_count": 8,
+      "new_failed_test_id_count": 20,
+      "pytest_replay_performed": false,
+      "shared_failed_test_count": 0,
+      "shared_failed_test_ids": [],
+      "test_summary": "20 failed, 230 passed, 1 skipped in 13.27s",
+      "unique_failed_functions": [
+        "test_call_extra_partial_signature",
+        "test_call_extra_uninspectable_signature",
+        "test_varnames_partial",
+        "test_varnames_partial_bound_method",
+        "test_varnames_partial_decorator",
+        "test_varnames_partial_middle_keyword",
+        "test_varnames_partial_wrapper_metadata",
+        "test_varnames_signature_error"
+      ]
+    },
+    "fixed_main_sha": "38e558f33f11065c7437d4cf420e675cd1b62660",
+    "head_sha": "73d51663b7d560079492f4e0cf0cd86a141ad061",
+    "interpretation": "PR #818 remains the pinned pilot lead, but its Ubuntu PyPy CI log has 20 failed IDs in 8 functions, all absent in base and added in head; shared failing IDs in that run are 0. The red CI status is not a positive. Static preflight and tox --notest setup succeeded locally; no four-run pytest replay has been performed.",
+    "merge_base_sha": "3fc9e561ea7e72a95549673d79ebdaf4a9fae829",
+    "new_tests_must_not_count_as_positives": true,
+    "pr_base_sha": "3fc9e561ea7e72a95549673d79ebdaf4a9fae829",
+    "pr_head_matches_exactly": true,
+    "pr_head_sha": "73d51663b7d560079492f4e0cf0cd86a141ad061",
+    "pr_number": 818,
+    "pr_state_at_capture": "open",
+    "pr_title": "Fix argument forwarding to partial callbacks",
+    "repo": "pytest-dev/pluggy",
+    "run_attempt": 1,
+    "runtime_forecast": {
+      "base_ci_source": "pytest-dev/pluggy run 40457086342 job 122032962464; tox summary 25.36s = setup 10.77s + cmd 14.60s",
+      "base_test_phase_observed_s": 14.6,
+      "environment": "ubuntu-pypy3, pypy3-coverage",
+      "estimate_formula": "47.556 + 2*14.60 + 2*16.46",
+      "estimate_note": "About 110s from measured local setup plus one observed CI command phase for each base/head run; not a p90 or guarantee. amd64 emulation may change wall time; stop at 300s.",
+      "estimated_full_pair_s": 109.676,
+      "four_ci_jobs_rough_total_s": 228,
+      "head_ci_source": "pytest-dev/pluggy run 41406047681 job 125148301034; tox summary 27.35s = setup 10.89s + cmd 16.46s",
+      "head_test_phase_observed_s": 16.46,
+      "observed_pair_setup_s": 47.556,
+      "observer_git_blob_sha1": "64ed40e83950f246de74f894c0f4d4c5d148004b",
+      "observer_sha256": "befaf9aa03f06957693a43674a008b6cee50fd2a1011fd67fc56f580738bf85d",
+      "per_pair_timeout_s": 300,
+      "runner_git_blob_sha1": "810f4017f252bb3ddea59f44bb0d06517ab45872",
+      "runner_sha256": "dd5a50038feab6f3dabb78e4afcb84e044f490f5d4fd70805de311d5a57e067a",
+      "setup_source": "runner-preflight/pair.json; setup-only, warm pip cache, pytest_started=false",
+      "single_head_job_observed_s": 57
+    },
+    "test_failed_jobs": [
+      {
+        "duration_s": 57,
+        "failed_step": "Test with coverage",
+        "name": "test (ubuntu-pypy3)"
+      },
+      {
+        "duration_s": 61,
+        "failed_step": "Test without coverage",
+        "name": "test (windows-pypy3)"
+      }
+    ],
+    "workflow_command": "tox run --installpkg dist/*.whl",
+    "workflow_env_versions": {
+      "coverage": "7.16.2",
+      "pip": "26.2.2",
+      "python": "PyPy 3.10.16",
+      "setuptools": "84.2.1",
+      "source": "Ubuntu PyPy job log 125148301034, run 41406047681",
+      "tox": "4.65.0"
+    },
+    "workflow_environment_variable": {
+      "TOX_ENV": "pypy3-coverage"
+    },
+    "workflow_file": "https://github.com/pytest-dev/pluggy/blob/main/.github/workflows/test.yml",
+    "workflow_id": 40560114,
+    "workflow_name": "test",
+    "workflow_run_id": 41406047681,
+    "workflow_setup": [
+      "actions/setup-python with python-version pypy3.10",
+      "python -m pip install --upgrade pip setuptools",
+      "python -m pip install tox coverage"
+    ]
+  }
+}
