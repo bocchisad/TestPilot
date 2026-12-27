@@ -465,6 +465,13 @@ def test_p(x):\n\
     );
     // Bare name must not be forced as "new" when `[…]` children exist in base.
     assert_eq!(out.payload.n_forced, 0);
+    assert_eq!(out.payload.candidate_ids.len(), out.payload.n_candidates);
+    assert!(
+        out.payload
+            .candidate_ids
+            .iter()
+            .any(|id| id == "tests/test_param.py::test_p[1]")
+    );
     assert!(!selected.iter().any(|t| *t == "tests/test_param.py::test_p"));
 }
 
@@ -801,6 +808,7 @@ fn no_safe_json_week4_keys_plus_safe_block_only() {
         "head",
         "base_run_sha",
         "n_candidates",
+        "candidate_ids",
         "n_selected",
         "n_forced",
         "budget",
@@ -823,7 +831,7 @@ fn no_safe_json_week4_keys_plus_safe_block_only() {
         assert!(ok, "unexpected JSON key {k}");
     }
     assert_eq!(obj.get("ranker").and_then(|x| x.as_str()), Some("model"));
-    assert_eq!(obj.get("schema_version").and_then(|x| x.as_u64()), Some(2));
+    assert_eq!(obj.get("schema_version").and_then(|x| x.as_u64()), Some(3));
     // Older consumers continue to read the stable keys and ignore the additive schema fields.
     assert_eq!(
         obj.get("n_selected").and_then(|x| x.as_u64()),
@@ -870,7 +878,7 @@ fn explain_json_has_top_three_reconstructable_raw_contributions() {
     }
 
     let json = serde_json::to_value(&out.payload).unwrap();
-    assert_eq!(json["schema_version"], 2);
+    assert_eq!(json["schema_version"], 3);
     assert_eq!(
         json["tests"][0]["explanation"]["top_contributions"]
             .as_array()
@@ -962,6 +970,81 @@ fn fallback_all_config_surface() {
     );
     assert_eq!(out.payload.n_selected, out.payload.n_candidates);
     assert!(out.payload.tests.iter().all(|t| t.reason == "fallback_all"));
+}
+
+#[test]
+fn fallback_all_deleted_config_surface() {
+    let booster = load_model_dir(&fixture_model()).unwrap();
+    let (repo, store) = seed_snapshot_repo(120);
+    let hunk = DiffHunk {
+        path: "tests/conftest.py".into(),
+        old_path: None,
+        change_type: 'D',
+        old_line_ranges: vec![LineRange { start: 1, end: 10 }],
+        new_line_ranges: vec![],
+        is_binary: false,
+    };
+    let out = run_fixture_select(
+        &repo,
+        &store,
+        &booster,
+        &Sha::from_hex("0099"),
+        &Sha::from_hex("0100"),
+        &[hunk],
+        &Budget::Count(3),
+        &SafeOpts {
+            min_candidates: 1,
+            src_frac_threshold: 1.0,
+            ..SafeOpts::default()
+        },
+    );
+    assert!(
+        out.payload
+            .safe
+            .reasons
+            .contains(&"config_surface".to_string()),
+        "{:?}",
+        out.payload.safe.reasons
+    );
+    assert!(out.payload.safe.fallback_all);
+}
+
+#[test]
+fn fallback_all_deleted_non_py_source_resource() {
+    let booster = load_model_dir(&fixture_model()).unwrap();
+    let (mut repo, store) = seed_snapshot_repo(120);
+    repo.insert_file("0099", "pkg/templates/page.html", "<p>base</p>\n");
+    let hunk = DiffHunk {
+        path: "pkg/templates/page.html".into(),
+        old_path: None,
+        change_type: 'D',
+        old_line_ranges: vec![LineRange { start: 1, end: 1 }],
+        new_line_ranges: vec![],
+        is_binary: false,
+    };
+    let out = run_fixture_select(
+        &repo,
+        &store,
+        &booster,
+        &Sha::from_hex("0099"),
+        &Sha::from_hex("0100"),
+        &[hunk],
+        &Budget::Count(3),
+        &SafeOpts {
+            min_candidates: 1,
+            src_frac_threshold: 1.0,
+            ..SafeOpts::default()
+        },
+    );
+    assert!(
+        out.payload
+            .safe
+            .reasons
+            .contains(&"non_py_source".to_string()),
+        "{:?}",
+        out.payload.safe.reasons
+    );
+    assert!(out.payload.safe.fallback_all);
 }
 
 #[test]

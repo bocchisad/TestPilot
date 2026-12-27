@@ -146,6 +146,8 @@ pytest ... --testpilot-select-timeout 10   # default 10s
 pytest ... --testpilot-shadow              # run all; record would-select
 ```
 
+With pytest-xdist (`-n`), select and shadow currently warn and fail open to the full suite. The plugin does not silently report a selected subset when workers cannot share one selection plan.
+
 Composite Action: [`.github/actions/testpilot/`](.github/actions/testpilot/) — example workflow [`docs/examples/testpilot-ci.yml`](docs/examples/testpilot-ci.yml). On **push to main**: full pytest → `collect git` → `features dump` → save DB cache under `testpilot-db-<repo>-${{ github.sha }}-${{ github.run_attempt }}`. On **PR**: restore cache + `--testpilot-select` (no save). Model is not part of the DB cache.
 
 For another repository, see the [external Action example](docs/examples/testpilot-external-action.yml). The caller must separately check out TestPilot, install its pytest plugin, build or provide the CLI binary, and supply a compatible model directory; pin both TestPilot references to the same reviewed 40-character commit SHA. The Action is not published to GitHub Marketplace. Package/build publication status and supported artifact platforms are tracked in the [Week 8 release readiness report](docs/measurements/week8/release-readiness.md).
@@ -159,7 +161,7 @@ Source of truth: [`crates/testpilot-core/schema.sql`](crates/testpilot-core/sche
 | `commits` | Commit metadata; `oversized=1` means the diff exceeded `--max-files-per-commit` and **no** `file_changes` were stored |
 | `commit_parents` | Parent SHAs (`parent_idx=0` is first parent / merge base for diffs) |
 | `file_changes` | Per-commit path changes (`A/M/D/R`), line counts, `is_binary` |
-| `test_runs` | One row per pytest/JUnit ingest; `dirty` + `diff_hash` for unclean trees; `input_hash` for JUnit dedup; `synthetic=1` for mutant bootstrap; `partial=1` for successful select subsets (excluded from base_run / dump / recent_fail) |
+| `test_runs` | One row per pytest/JUnit ingest; `dirty` + `diff_hash` for unclean trees; `input_hash` for JUnit dedup; `synthetic=1` for mutant bootstrap; `partial=1` for incomplete pytest runs (excluded from base_run / dump / recent_fail) |
 | `tests` | Dictionary of unique `test_id` strings (`id` referenced elsewhere) |
 | `test_results` | Outcomes (`pass/fail/error/skip`), duration, `flaky`, `attempts` (via `test_pk`); deselected tests are **not** written |
 | `test_coverage` | Per `(run_id, test_pk, path)` coverage blob (`WITHOUT ROWID`) |

@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 from pytest_testpilot.codec import decode_lines
+from pytest_testpilot.gitinfo import collect_gitinfo
 
 
 @pytest.fixture
@@ -136,7 +137,47 @@ def test_outcomes_duration_coverage(git_repo: Path) -> None:
     assert "test_fail" in by_test
     assert by_test["test_pass"] != by_test["test_fail"]
     # Isolation: pass must not contain fail-only lines and vice versa
-    assert not (by_test["test_pass"] <= by_test["test_fail"] and by_test["test_fail"] <= by_test["test_pass"])
+    assert not (
+        by_test["test_pass"] <= by_test["test_fail"]
+        and by_test["test_fail"] <= by_test["test_pass"]
+    )
+
+
+def test_keyword_filtered_run_is_recorded_partial(git_repo: Path) -> None:
+    full = _run_pytest(git_repo, "--testpilot")
+    assert full.returncode == 1, full.stdout + full.stderr
+    subset = _run_pytest(git_repo, "-k", "test_pass", "--testpilot")
+    assert subset.returncode == 0, subset.stdout + subset.stderr
+
+    rows = _db(git_repo).execute("SELECT partial FROM test_runs ORDER BY id").fetchall()
+    assert [row[0] for row in rows] == [0, 1]
+
+
+@pytest.mark.parametrize(
+    ("args", "exitstatus"),
+    [
+        (("tests/test_sample.py::test_pass",), 0),
+        (("tests", "-x"), 1),
+    ],
+)
+def test_explicit_nodeid_and_maxfail_runs_are_partial(git_repo: Path, args: tuple[str, ...], exitstatus: int) -> None:
+    proc = _run_pytest(git_repo, *args, "--testpilot")
+    assert proc.returncode == exitstatus, proc.stdout + proc.stderr
+    partial = _db(git_repo).execute("SELECT partial FROM test_runs").fetchone()[0]
+    assert partial == 1
+
+
+def test_explicit_directory_run_is_partial(git_repo: Path) -> None:
+    target = git_repo / "tests" / "focused"
+    target.mkdir()
+    (target / "test_focused.py").write_text("def test_focused():\n    assert True\n", encoding="utf-8")
+    proc = _run_pytest(git_repo, "tests/focused", "--testpilot")
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    conn = _db(git_repo)
+    partial = conn.execute("SELECT partial FROM test_runs ORDER BY id DESC LIMIT 1").fetchone()[0]
+    n_results = conn.execute("SELECT COUNT(*) FROM test_results").fetchone()[0]
+    assert partial == 1
+    assert n_results == 1
 
 
 def test_untracked_dirty(git_repo: Path) -> None:
@@ -154,6 +195,16 @@ def test_untracked_dirty(git_repo: Path) -> None:
     ).fetchone()
     assert dirty == 1
     assert diff_hash is not None
+
+
+def test_untracked_unicode_content_changes_diff_hash(git_repo: Path) -> None:
+    path = git_repo / "café.txt"
+    path.write_text("first", encoding="utf-8")
+    first = collect_gitinfo(git_repo).diff_hash
+    path.write_text("second", encoding="utf-8")
+    second = collect_gitinfo(git_repo).diff_hash
+    assert first is not None and second is not None
+    assert first != second
 
 
 def test_untracked_dir_contents_in_diff_hash(git_repo: Path) -> None:
