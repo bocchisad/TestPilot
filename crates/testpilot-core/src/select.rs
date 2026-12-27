@@ -16,7 +16,7 @@ use crate::lgbm::{Booster, Ranker, predict_contrib, predict_raw};
 use crate::store::{Store, TestResultRow};
 
 const BASE_RUN_LAG_WARN: i64 = 20;
-pub const SELECT_SCHEMA_VERSION: u32 = 2;
+pub const SELECT_SCHEMA_VERSION: u32 = 3;
 
 /// Per-test reason precedence: fallback_all > new_or_changed > recent_fail > flaky > covered > ranked.
 #[derive(Debug, Clone)]
@@ -149,6 +149,7 @@ pub struct SelectJson {
     pub head: String,
     pub base_run_sha: String,
     pub n_candidates: usize,
+    pub candidate_ids: Vec<String>,
     pub n_selected: usize,
     pub n_forced: usize,
     pub n_safe_added: usize,
@@ -303,6 +304,7 @@ pub fn run_select_with_explain<R: GitRepo>(
             head: head_label.to_string(),
             base_run_sha: String::new(),
             n_candidates: 0,
+            candidate_ids: Vec::new(),
             n_selected: 0,
             n_forced: 0,
             n_safe_added: 0,
@@ -456,7 +458,7 @@ pub fn run_select_with_explain<R: GitRepo>(
     let n_forced = forced_ids.len();
 
     let fallback_reasons = if safe.enabled {
-        fallback_all_reasons(repo, head, hunks, n_candidates, safe)?
+        fallback_all_reasons(repo, base, head, hunks, n_candidates, safe)?
     } else {
         vec![]
     };
@@ -581,6 +583,10 @@ pub fn run_select_with_explain<R: GitRepo>(
         head: head_label.to_string(),
         base_run_sha,
         n_candidates,
+        candidate_ids: scored
+            .iter()
+            .map(|candidate| candidate.test_id.clone())
+            .collect(),
         n_selected: tests_json.len(),
         n_forced,
         n_safe_added,
@@ -1112,23 +1118,26 @@ fn is_inside_source_package(path: &str, all_paths: &[String]) -> bool {
 
 fn fallback_all_reasons<R: GitRepo>(
     repo: &R,
+    base: &Sha,
     head: &Sha,
     hunks: &[DiffHunk],
     n_candidates: usize,
     safe: &SafeOpts,
 ) -> Result<Vec<String>> {
     let mut reasons = Vec::new();
-    if hunks
-        .iter()
-        .any(|h| h.change_type != 'D' && path_matches_config_surface(&h.path))
-    {
+    if hunks.iter().any(|h| {
+        [Some(h.path.as_str()), h.old_path.as_deref()]
+            .into_iter()
+            .flatten()
+            .any(path_matches_config_surface)
+    }) {
         reasons.push("config_surface".into());
     }
     if n_candidates < safe.min_candidates {
         reasons.push("few_candidates".into());
     }
     let changed_src = src_files(hunks);
-    let all_paths = repo.list_paths_at_rev(head)?;
+    let mut all_paths = repo.list_paths_at_rev(head)?;
     let n_all_src_py = all_paths
         .iter()
         .filter(|p| p.ends_with(".py") && !is_test_path(p))
@@ -1140,19 +1149,26 @@ fn fallback_all_reasons<R: GitRepo>(
         }
     }
     if safe.non_py_source {
+        // Only package detection needs paths removed since base.
+        if hunks
+            .iter()
+            .any(|h| h.change_type == 'D' || h.old_path.is_some())
+        {
+            all_paths.extend(repo.list_paths_at_rev(base)?);
+        }
         let non_py_hit = hunks.iter().any(|h| {
-            if h.change_type == 'D' {
-                return false;
-            }
-            let p = normalize_path(&h.path);
-            // Do not double-count config_surface paths as non_py_source.
-            if path_matches_config_surface(&p) {
-                return false;
-            }
-            !is_test_path(&p)
-                && !p.ends_with(".py")
-                && !path_on_docs_allowlist(&p, &safe.non_py_allowlist)
-                && is_inside_source_package(&p, &all_paths)
+            [Some(h.path.as_str()), h.old_path.as_deref()]
+                .into_iter()
+                .flatten()
+                .any(|raw_path| {
+                    let p = normalize_path(raw_path);
+                    // Do not double-count config_surface paths as non_py_source.
+                    !path_matches_config_surface(&p)
+                        && !is_test_path(&p)
+                        && !p.ends_with(".py")
+                        && !path_on_docs_allowlist(&p, &safe.non_py_allowlist)
+                        && is_inside_source_package(&p, &all_paths)
+                })
         });
         if non_py_hit {
             reasons.push("non_py_source".into());

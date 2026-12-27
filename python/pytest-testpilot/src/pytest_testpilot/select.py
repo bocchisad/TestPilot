@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import shutil
@@ -17,6 +18,7 @@ import pytest
 from pytest_testpilot.gitinfo import _run
 
 SELECT_TIMEOUT_DEFAULT = 10.0
+SELECT_SCHEMA_VERSION = 3
 
 
 @dataclass
@@ -259,22 +261,21 @@ def plan_selection(
         if isinstance(tid, str):
             by_id[tid] = row
 
-    n_candidates = int(payload.get("n_candidates") or 0)
-    n_selected = int(payload.get("n_selected") or len(tests_json))
-    n_deselect = max(0, n_candidates - n_selected)
+    candidate_ids = set(payload["candidate_ids"])
 
-    matched: list[pytest.Item] = []
-    not_matched: list[pytest.Item] = []
+    not_selected_candidates: list[pytest.Item] = []
+    unknown_items: list[pytest.Item] = []
     for item in items:
         tid = test_id_fn(item)
         if match_selected_entry(tid, by_id) is not None:
-            matched.append(item)
+            continue
+        elif tid in candidate_ids:
+            not_selected_candidates.append(item)
         else:
-            not_matched.append(item)
+            unknown_items.append(item)
 
-    not_matched_sorted = sorted(not_matched, key=lambda it: it.nodeid)
-    deselect_these = not_matched_sorted[:n_deselect]
-    unknown_these = not_matched_sorted[n_deselect:]
+    deselect_these = not_selected_candidates
+    unknown_these = unknown_items
     plan.unknown_count = len(unknown_these)
 
     if plan.fallback_all or shadow:
@@ -333,6 +334,65 @@ def plan_selection(
         "safe_enabled": safe_enabled,
     }
     return plan
+
+
+def validate_select_payload(payload: dict[str, Any]) -> str | None:
+    """Return a plugin error when the selection protocol is incomplete/invalid."""
+    if payload.get("schema_version") != SELECT_SCHEMA_VERSION:
+        return "schema"
+
+    candidate_ids = payload.get("candidate_ids")
+    if not isinstance(candidate_ids, list) or any(
+        not isinstance(test_id, str) or not test_id for test_id in candidate_ids
+    ):
+        return "schema"
+    if len(set(candidate_ids)) != len(candidate_ids):
+        return "schema"
+
+    n_candidates = payload.get("n_candidates")
+    n_selected = payload.get("n_selected")
+    tests = payload.get("tests")
+    if (
+        type(n_candidates) is not int
+        or n_candidates < 0
+        or n_candidates != len(candidate_ids)
+        or type(n_selected) is not int
+        or n_selected < 0
+        or not isinstance(tests, list)
+        or n_selected != len(tests)
+    ):
+        return "schema"
+    selected_ids: list[str] = []
+    for row in tests:
+        if not isinstance(row, dict) or not isinstance(row.get("test_id"), str):
+            return "schema"
+        selected_ids.append(row["test_id"])
+        if not isinstance(row.get("reason"), str):
+            return "schema"
+        if type(row.get("rank")) is not int or row["rank"] < 0:
+            return "schema"
+        if type(row.get("dur")) is not int:
+            return "schema"
+        score = row.get("score")
+        if type(score) not in (int, float) or not math.isfinite(score):
+            return "schema"
+    if len(set(selected_ids)) != len(selected_ids) or not set(selected_ids) <= set(candidate_ids):
+        return "schema"
+
+    safe = payload.get("safe")
+    budget = payload.get("budget")
+    if not isinstance(safe, dict) or type(safe.get("enabled")) is not bool:
+        return "schema"
+    if type(safe.get("fallback_all")) is not bool or not isinstance(safe.get("reasons"), list):
+        return "schema"
+    if not isinstance(budget, dict) or not isinstance(budget.get("kind"), str):
+        return "schema"
+    budget_value = budget.get("value")
+    if type(budget_value) not in (int, float) or not math.isfinite(budget_value):
+        return "schema"
+    if budget_value < 0:
+        return "schema"
+    return None
 
 
 def apply_order(plan: SelectPlan, test_id_fn: Any) -> None:
@@ -408,17 +468,22 @@ def compute_shadow_meta(
             """,
             (base_sha,),
         ).fetchone()
-        if row:
-            run_id = int(row[0])
-            for r in conn.execute(
-                """
-                SELECT t.test_id FROM test_results tr
-                JOIN tests t ON t.id = tr.test_pk
-                WHERE tr.run_id = ? AND tr.outcome IN ('fail', 'error')
-                """,
-                (run_id,),
-            ):
-                base_fails.add(str(r[0]))
+        if row is None:
+            return {
+                "shadow_new_fails": None,
+                "shadow_caught": None,
+                "shadow_caught_fail": None,
+            }
+        run_id = int(row[0])
+        for r in conn.execute(
+            """
+            SELECT t.test_id FROM test_results tr
+            JOIN tests t ON t.id = tr.test_pk
+            WHERE tr.run_id = ? AND tr.outcome IN ('fail', 'error')
+            """,
+            (run_id,),
+        ):
+            base_fails.add(str(r[0]))
     finally:
         conn.close()
 
@@ -432,7 +497,7 @@ def compute_shadow_meta(
         if tid not in base_fails:
             new_fails.append(tid)
 
-    caught = [t for t in new_fails if t in would_select or bare_test_id(t) in would_select]
+    caught = [t for t in new_fails if t in would_select]
     denom = len(new_fails)
     ratio = (len(caught) / denom) if denom else None
     return {
