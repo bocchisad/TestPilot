@@ -1,0 +1,35 @@
+{
+  "base": "3fc9e561ea7e72a95549673d79ebdaf4a9fae829",
+  "head": "73d51663b7d560079492f4e0cf0cd86a141ad061",
+  "host_platform": "Linux-6.12.76-linuxkit-x86_64-with-glibc2.43",
+  "network_isolation": "unshare --net",
+  "pair_timeout_s": 300,
+  "pr_number": 818,
+  "pytest_started": false,
+  "python": {
+    "implementation": "PyPy",
+    "version": [
+      3,
+      10,
+      16
+    ],
+    "version_string": "3.10.16 (64367dfeb263, Feb 24 2025, 17:31:14)\n[PyPy 7.3.19 with GCC 10.2.1 20210130 (Red Hat 10.2.1-11)]"
+  },
+  "reason": "explicit_run_tests_flag_required",
+  "runner_sha256": "dd5a50038feab6f3dabb78e4afcb84e044f490f5d4fd70805de311d5a57e067a",
+  "schema_version": 1,
+  "script_provenance": {
+    "week10_pair_replay.py": {
+      "git_blob_sha1": "810f4017f252bb3ddea59f44bb0d06517ab45872",
+      "sha256": "dd5a50038feab6f3dabb78e4afcb84e044f490f5d4fd70805de311d5a57e067a"
+    },
+    "week9_pytest_observer.py": {
+      "git_blob_sha1": "64ed40e83950f246de74f894c0f4d4c5d148004b",
+      "sha256": "befaf9aa03f06957693a43674a008b6cee50fd2a1011fd67fc56f580738bf85d"
+    }
+  },
+  "setup_steps": [],
+  "source": "pytest-dev/pluggy",
+  "status": "preflight_ready",
+  "wall_seconds": 0.582
+}

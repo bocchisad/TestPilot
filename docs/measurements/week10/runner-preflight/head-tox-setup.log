@@ -1,0 +1,7 @@
+pypy3-coverage: install_deps> python -I -m pip install coverage
+pypy3-coverage: install_dependency-groups> python -I -m pip install coverage pytest-benchmark 'pytest>=8'
+pypy3-coverage: install_package> python -I -m pip install --force-reinstall --no-deps /out/wheels/head/pluggy-1.7.1.dev12+g73d51663b-py3-none-any.whl
+  pypy3-coverage: OK (7.60 seconds)
+  congratulations :) (7.69 seconds)
+
+--- stderr ---

@@ -1,0 +1,46 @@
+Collecting pip==26.2.2
+  Using cached pip-26.2.2-py3-none-any.whl (1.8 MB)
+Collecting setuptools==84.2.1
+  Using cached setuptools-84.2.1-py3-none-any.whl (876 kB)
+Collecting tox==4.65.0
+  Using cached tox-4.65.0-py3-none-any.whl (238 kB)
+Collecting coverage==7.16.2
+  Using cached coverage-7.16.2-py3-none-any.whl (215 kB)
+Collecting cachetools>=7.0.3
+  Using cached cachetools-7.3.6-py3-none-any.whl (20 kB)
+Collecting colorama>=0.4.6
+  Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Collecting filelock>=3.25
+  Using cached filelock-4.1.0-py3-none-any.whl (133 kB)
+Collecting packaging>=26
+  Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Collecting platformdirs>=4.9.4
+  Using cached platformdirs-4.12.4-py3-none-any.whl (32 kB)
+Collecting pluggy>=1.6
+  Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Collecting pyproject-api>=1.10
+  Using cached pyproject_api-1.11.4-py3-none-any.whl (13 kB)
+Collecting python-discovery>=1.4.4
+  Using cached python_discovery-1.9.9-py3-none-any.whl (100 kB)
+Collecting tomli-w>=1.2
+  Using cached tomli_w-1.2.0-py3-none-any.whl (6.7 kB)
+Collecting tomli>=2.4
+  Using cached tomli-2.5.0-py3-none-any.whl (14 kB)
+Collecting typing-extensions>=4.15
+  Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Collecting virtualenv>=21.1
+  Using cached virtualenv-21.15.14-py3-none-any.whl (5.8 MB)
+Collecting distlib<1,>=0.4.3
+  Using cached distlib-0.4.4-py2.py3-none-any.whl (472 kB)
+Installing collected packages: distlib, typing-extensions, tomli-w, tomli, setuptools, pluggy, platformdirs, pip, packaging, filelock, coverage, colorama, cachetools, python-discovery, pyproject-api, virtualenv, tox
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 65.5.0
+    Uninstalling setuptools-65.5.0:
+      Successfully uninstalled setuptools-65.5.0
+  Attempting uninstall: pip
+    Found existing installation: pip 23.0.1
+    Uninstalling pip-23.0.1:
+      Successfully uninstalled pip-23.0.1
+Successfully installed cachetools-7.3.6 colorama-0.4.6 coverage-7.16.2 distlib-0.4.4 filelock-4.1.0 packaging-26.4 pip-26.2.2 platformdirs-4.12.4 pluggy-1.7.0 pyproject-api-1.11.4 python-discovery-1.9.9 setuptools-84.2.1 tomli-2.5.0 tomli-w-1.2.0 tox-4.65.0 typing-extensions-4.16.0 virtualenv-21.15.14
+
+--- stderr ---

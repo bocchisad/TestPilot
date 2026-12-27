@@ -1,0 +1,50 @@
+{
+  "files": [
+    {
+      "path": "Dockerfile",
+      "sha256": "2ab5370d6e2f3096cfa005def0382420025bc7bfcb0d54b8609859926d91e1ff",
+      "size_bytes": 591
+    },
+    {
+      "path": "base-tox-setup.log",
+      "sha256": "0f5c15782ad2ce400b323867f78ae2c37eacbf1fcb092aff209421134eafd49b",
+      "size_bytes": 410
+    },
+    {
+      "path": "base-wheel-build.log",
+      "sha256": "766d642bd44f28d23e2d018d3e0bbfbefce5cb1d91dfb0a4ef304d9a760e3a6a",
+      "size_bytes": 994
+    },
+    {
+      "path": "head-tox-setup.log",
+      "sha256": "d2bb2068c8d62f19d3fe87be8b476649609b766cd8c52ca6fc6da272f8e1ad7b",
+      "size_bytes": 408
+    },
+    {
+      "path": "head-wheel-build.log",
+      "sha256": "b25e7d84b78970cdc12be4a2a33eaca7b16eebae49c34e66ebe1e0c05a0cbaf9",
+      "size_bytes": 994
+    },
+    {
+      "path": "pair.json",
+      "sha256": "1c8f7706e5ecfde8a1418b110e8a77b1eb6f11b0343ea3792c1854a6e96a229f",
+      "size_bytes": 2764
+    },
+    {
+      "path": "runtime-install.log",
+      "sha256": "8147930756298dd5dd6cb14ca68711d1e0897c06028c0acb35f0b3752bb283a3",
+      "size_bytes": 2296
+    },
+    {
+      "path": "wheels/base/pluggy-1.7.1.dev10+g3fc9e561e-py3-none-any.whl",
+      "sha256": "b4feebee6c11f75d39f8514a818c4665a0235eaf8041d39a05353990c377d23d",
+      "size_bytes": 27449
+    },
+    {
+      "path": "wheels/head/pluggy-1.7.1.dev12+g73d51663b-py3-none-any.whl",
+      "sha256": "ca0e075311f87a3a9d8e3eea405665d54af60897b286cefff021542fed393ce1",
+      "size_bytes": 27888
+    }
+  ],
+  "schema_version": 1
+}
