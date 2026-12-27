@@ -204,8 +204,18 @@ def _validate_run_record(
     observer = record.get("observer")
     if not isinstance(observer, dict):
         return {}, [f"missing_observer:{label}"]
-    if record.get("complete") is not True or record.get("exit_code") not in {0, 1}:
+    tox_exit = record.get("exit_code")
+    pytest_exit = observer.get("exit_status")
+    if (
+        record.get("complete") is not True
+        or type(tox_exit) is not int
+        or tox_exit not in (0, 1)
+    ):
         reasons.append(f"incomplete_pytest:{label}")
+    if type(pytest_exit) is not int or pytest_exit not in (0, 1):
+        reasons.append(f"invalid_pytest_exit:{label}")
+    elif pytest_exit != tox_exit:
+        reasons.append(f"tox_pytest_exit_mismatch:{label}")
     if not observer.get("collection_finished"):
         reasons.append(f"collection_not_finished:{label}")
     if observer.get("collection_errors"):
@@ -224,6 +234,8 @@ def _validate_run_record(
         junit = parse_junit(xml_path)
     except (OSError, ET.ParseError, ValueError) as exc:
         return {}, [*reasons, f"invalid_junit:{label}:{type(exc).__name__}"]
+    if pytest_exit != int(any(value in ("fail", "error") for value in junit.values())):
+        reasons.append(f"pytest_junit_exit_mismatch:{label}")
     if set(junit) != set(collected):
         reasons.append(f"collection_junit_mismatch:{label}")
     if set(observer_outcomes) != set(junit):
@@ -462,7 +474,6 @@ def _call_and_save(
     *,
     command: list[str],
     tree: Path,
-    python: Path,
     pair_dir: Path,
     label: str,
     deadline: float,
@@ -520,7 +531,7 @@ def _call_and_save(
         record = {
             "schema_version": 1,
             "attempt": label,
-            "argv": [str(python), *command],
+            "argv": actual_command,
             "exit_code": result.returncode,
             "wall_seconds": round(time.monotonic() - started, 3),
             "complete": result.returncode in {0, 1}
@@ -563,7 +574,7 @@ def _call_and_save(
         record = {
             "schema_version": 1,
             "attempt": label,
-            "argv": [str(python), *command],
+            "argv": actual_command,
             "exit_code": None,
             "wall_seconds": round(time.monotonic() - started, 3),
             "complete": False,
@@ -575,6 +586,33 @@ def _call_and_save(
     finally:
         shutil.rmtree(home, ignore_errors=True)
         shutil.rmtree(temp, ignore_errors=True)
+
+
+def _finalize_pair(
+    out_dir: Path, result: dict[str, Any], started: float, deadline: float
+) -> None:
+    def check_time() -> float:
+        now = time.monotonic()
+        if now >= deadline:
+            raise subprocess.TimeoutExpired("evidence audit", deadline - started)
+        return now
+
+    check_time()
+    _atomic_json(out_dir / "pair.json", result)
+    seal_manifest(out_dir)
+    check_time()
+    audit = audit_evidence(out_dir)
+    result["wall_seconds"] = round(check_time() - started, 3)
+    result["evidence_audit"] = audit
+    result["test_modified_in_head"] = audit.get("test_modified_in_head")
+    result["test_modified_by_id"] = audit.get("test_modified_by_id", {})
+    if audit["status"] in {"evidence_invalid", "no_stable_tests"}:
+        result["status"] = audit["status"]
+        result["positive"] = None if audit["status"] == "evidence_invalid" else False
+        result["raw_positive_ids"] = audit.get("raw_positive_ids", [])
+    _atomic_json(out_dir / "pair.json", result)
+    seal_manifest(out_dir)
+    check_time()
 
 
 def replay_pair(
@@ -599,6 +637,10 @@ def replay_pair(
     python = Path(os.path.abspath(python))
     out_dir = Path(out_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
+    if any(out_dir.iterdir()):
+        raise FileExistsError(f"Use a new or empty output directory: {out_dir}")
+    # Reserve an empty bind mount exclusively, even for simultaneous starts.
+    (out_dir / "pair.json").touch(exist_ok=False)
     started = time.monotonic()
     deadline = started + min(max(timeout_s, 1), PAIR_TIMEOUT_S)
     result: dict[str, Any] = {
@@ -813,7 +855,6 @@ def replay_pair(
             run = _call_and_save(
                 command=command,
                 tree=trees[tree_name],
-                python=python,
                 pair_dir=out_dir,
                 label=label,
                 deadline=deadline,
@@ -840,28 +881,19 @@ def replay_pair(
                 runs=runs,
                 evidence={"run_labels": list(RUN_LABELS)},
             )
-            _atomic_json(out_dir / "pair.json", result)
-            seal_manifest(out_dir)
-            audit = audit_evidence(out_dir)
-            result["evidence_audit"] = audit
-            result["test_modified_in_head"] = audit.get("test_modified_in_head")
-            result["test_modified_by_id"] = audit.get("test_modified_by_id", {})
-            if audit["status"] in {"evidence_invalid", "no_stable_tests"}:
-                result["status"] = audit["status"]
-                result["positive"] = (
-                    None if audit["status"] == "evidence_invalid" else False
-                )
-                result["raw_positive_ids"] = audit.get("raw_positive_ids", [])
-            result["wall_seconds"] = round(time.monotonic() - started, 3)
-            _atomic_json(out_dir / "pair.json", result)
-            seal_manifest(out_dir)
+            _finalize_pair(out_dir, result, started, deadline)
         else:
             result["runs"] = runs
             result["wall_seconds"] = round(time.monotonic() - started, 3)
             _atomic_json(out_dir / "pair.json", result)
             seal_manifest(out_dir)
     except subprocess.TimeoutExpired:
-        result.update(status="timeout", reason="pair_timeout")
+        # An overrun invalidates any provisional verdict, even after sealing.
+        for key in ("evidence_audit", "test_modified_in_head", "test_modified_by_id"):
+            result.pop(key, None)
+        result.update(
+            status="timeout", reason="pair_timeout", positive=None, raw_positive_ids=[]
+        )
         result["wall_seconds"] = round(time.monotonic() - started, 3)
         _atomic_json(out_dir / "pair.json", result)
         seal_manifest(out_dir)
@@ -908,6 +940,8 @@ def main(argv: list[str] | None = None) -> int:
         help="build both wheels and tox environments without running pytest",
     )
     args = parser.parse_args(argv)
+    if args.out.exists() and (not args.out.is_dir() or any(args.out.iterdir())):
+        parser.error("--out must be a new or empty directory")
     result = replay_pair(
         args.repo,
         args.python,
